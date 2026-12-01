@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>직캠 AI ② 학습·평가 학습지</title>
+<link rel="icon" href="img/mingti-pixel.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:"BM Kkubulim";src:url("fonts/BMKkubulim.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:"ChosunMyungjoEmbed";src:url("fonts/ChosunilboMyungjo.woff") format("woff");font-display:swap}
+@font-face{font-family:"KkubulimLocal";src:local("꾸불림체"),local("꾸불림"),local("Kkubulim")}
+/* Layout: 1·2번 학습지와 같은 A4 종이 한 장. 객체 탐지 3부작(4·5·6)이 같은 스타일을 쓴다. */
+:root{
+  color-scheme:light;
+  --desk:#e4e8eb; --paper:#ffffff; --ink:#1c2830; --muted:#5f6d75; --rule:#cfd7dc;
+  --orange:#d4621a; --orange-soft:#fdeee3; --teal:#17697a; --teal-soft:#e2f0f2;
+  --ok-soft:#e5f3e8; --no-soft:#fbe7e1; --memo:#fff7d6;
+  --w-data:#f6b26b; --w-vis:#f4a6a6; --w-model:#e8a3d6; --w-eval:#9fd8e0;
+  --hand:"BM Kkubulim","꾸불림체","Gaegu","ChosunMyungjoEmbed",cursive;
+  --serif:"조선일보명조","Chosunilbo_myungjo","ChosunMyungjoEmbed","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(env(safe-area-inset-top,0px) + 28px) calc(env(safe-area-inset-bottom,0px) + 64px)}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:0 1px 3px rgba(20,30,40,.12),0 12px 32px rgba(20,30,40,.08);padding:clamp(20px,5vw,56px);display:grid;gap:44px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;margin:0;text-wrap:balance;line-height:1.25}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--teal-soft);color:var(--teal);padding:0 5px;border-radius:3px}
+a{color:var(--teal)}
+
+.head{display:grid;gap:18px;border-bottom:3px double var(--ink);padding-bottom:22px}
+.course{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.home{color:var(--teal);text-decoration:none;font-family:var(--hand);font-size:1.05rem}
+.home:hover{text-decoration:underline}
+.head h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+.head h1 small{display:block;font-size:.5em;color:var(--orange);margin-bottom:4px}
+.idrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.idrow label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:8px;font-size:.92rem}
+.idrow input{border:0;border-bottom:1.5px solid var(--ink);font:inherit;font-family:var(--hand);font-size:1.2rem;padding:0 4px;min-width:0;background:transparent;color:var(--ink)}
+.goals{background:var(--orange-soft);border-radius:6px;padding:14px 18px;display:grid;gap:6px}
+.goals b{font-family:var(--hand);font-size:1.2rem;color:var(--orange)}
+.goals ul{margin:0;padding-left:1.2em}
+
+.act{display:grid;gap:16px}
+.act-h{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;flex-wrap:wrap}
+.act-h .no{font-family:var(--hand);font-size:1.05rem;color:#fff;background:var(--orange);padding:0 12px;border-radius:999px;white-space:nowrap}
+.act-h h2{font-size:1.65rem}
+.act-h .tool{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.read{display:grid;gap:10px}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:6px}
+ol.steps li::marker{font-family:var(--hand);color:var(--orange);font-weight:700}
+.q{display:grid;gap:10px;padding:14px 0 4px;border-top:1px dashed var(--rule)}
+.q .qt{font-weight:700}
+.q .qt::before{content:attr(data-n);font-family:var(--hand);color:var(--orange);font-size:1.25rem;margin-right:6px}
+textarea{width:100%;min-height:92px;font:inherit;font-family:var(--hand);font-size:1.2rem;line-height:32px;padding:0 8px;border:1px solid var(--rule);border-radius:4px;resize:vertical;color:var(--ink);
+  background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px),var(--paper);background-attachment:local}
+input.blank{font:inherit;font-family:var(--hand);font-size:1.2rem;width:7em;max-width:100%;border:0;border-bottom:1.5px solid var(--ink);text-align:center;background:transparent;color:var(--ink);padding:0 4px}
+select{font:inherit;font-size:.92rem;padding:3px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);max-width:100%}
+textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ok{background:var(--ok-soft)!important}
+.no-{background:var(--no-soft)!important}
+.check{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-family:var(--hand);font-size:1.1rem;padding:2px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+button.pdf{background:var(--orange);border-color:var(--orange);color:#fff}
+button.pdf:hover{background:#b8520f;border-color:#b8520f}
+button:disabled{opacity:.6;cursor:wait}
+.result{font-size:.9rem;color:var(--muted)}
+details.hint{background:var(--memo);border-radius:4px;padding:8px 14px;font-size:.92rem}
+details.hint summary{cursor:pointer;font-family:var(--hand);font-size:1.1rem;color:var(--orange)}
+details.hint[open] summary{margin-bottom:6px}
+.tick{display:grid;gap:6px}
+.tick label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tick input{accent-color:var(--orange);margin-top:6px;width:18px;height:18px;flex:none}
+
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{background:#f2f5f7;font-weight:700;font-size:.82rem}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td input.blank{width:5.5em}
+.tag{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+
+.concept{border:1.5px solid var(--teal);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.concept h3{font-size:1.35rem;color:var(--teal)}
+
+/* 오렌지3 화면 그림 */
+.mock{border:1px solid var(--rule);border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.78rem}
+.mock .bar{background:#eef1f3;padding:4px 10px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.mock .body{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);min-height:230px}
+.mock .pal{background:#f7f8f9;border-right:1px solid var(--rule);padding:8px;display:grid;gap:4px;align-content:start}
+.mock .pal div{padding:3px 8px;border-radius:3px;display:flex;align-items:center;gap:6px}
+.mock .pal i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mock .canvas{position:relative;background:radial-gradient(#e3e8eb 1px,transparent 1.2px) 0 0/14px 14px;padding:10px;min-width:0}
+.mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--hand);font-size:1rem;font-weight:700}
+.flow{overflow-x:auto}
+.flow svg{display:block;min-width:520px;width:100%;height:auto}
+.flow text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+
+.fig{margin:0;display:grid;gap:6px;min-width:0}
+.fig img{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px}
+.fig figcaption{font-size:.8rem;color:var(--muted)}
+.fig.narrow{max-width:520px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+code{overflow-wrap:anywhere}
+a.dl{display:inline-block;font-family:var(--hand);font-size:1.15rem;color:#fff;background:var(--teal);padding:4px 18px;border-radius:999px;text-decoration:none}
+a.dl:hover{background:#0f5361}
+.pdfmode a.dl{background:none;color:var(--teal);padding:0}
+ul.plain{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.tip{background:var(--memo);border-radius:4px;padding:10px 14px;font-size:.95rem}
+.tip b:first-child{font-family:var(--hand);color:var(--orange);font-weight:400;font-size:1.1rem;margin-right:6px}
+.self{display:grid;gap:8px}
+.self .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding-bottom:6px}
+.stars{display:flex;gap:2px}
+.stars button{border:0;padding:0 2px;font-size:1.5rem;line-height:1;color:var(--rule);background:none}
+.stars button.on{color:var(--orange)}
+.stars button:hover{background:none;color:var(--orange)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:3px double var(--ink);padding-top:16px;font-size:.82rem;color:var(--muted)}
+.foot .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{font-family:var(--hand);font-size:1.1rem;color:#2c7a3f}
+
+.pdfmode .sheet{box-shadow:none;border-radius:0}
+.pdfmode .check,.pdfmode .foot .btns,.pdfmode details.hint,.pdfmode .home,.pdfmode .copyurl{display:none!important}
+.ta-print{min-height:64px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--hand);font-size:1.2rem;line-height:32px;padding:4px 10px;border:1px solid var(--rule);border-bottom:2px solid var(--ink);border-radius:4px;background:#fff}
+.sel-print{font-family:var(--hand);font-size:1.15rem;border-bottom:1.5px solid var(--ink);padding:0 6px}
+@media (max-width:640px){
+  .idrow{grid-template-columns:minmax(0,1fr)}
+  .act-h .tool{margin-left:0;width:100%}
+  .mock .body{grid-template-columns:minmax(0,1fr)}
+  .mock .pal{border-right:0;border-bottom:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ── 객체 인식 학습지 전용 ── */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.road a{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;background:var(--paper)}
+.road a:hover{background:var(--orange-soft)}
+.road b{font-family:var(--hand);font-weight:400;font-size:1.25rem;color:var(--orange)}
+.road span{font-size:.85rem}
+.road small{font-size:.75rem;color:var(--muted)}
+.lesson-h{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 18px;flex-wrap:wrap}
+.lesson-h b{font-family:var(--hand);font-weight:400;font-size:1.5rem}
+.lesson-h span{font-size:.88rem;opacity:.85}
+.lesson-h em{margin-left:auto;font-style:normal;font-family:var(--hand);font-size:1.05rem;background:var(--orange);padding:0 12px;border-radius:999px}
+.keyq{border-left:5px solid var(--orange);background:var(--orange-soft);padding:10px 16px;border-radius:0 6px 6px 0;font-weight:700}
+.keyq::before{content:"핵심 질문 ";font-family:var(--hand);font-weight:400;color:var(--orange);font-size:1.1rem}
+
+/* 사진 흉내: 손 카드 */
+.scene{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.scene .bar{background:#eef1f3;padding:4px 10px;color:var(--muted);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.78rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stage{position:relative;height:200px;background:linear-gradient(#f4efe6,#ebe3d4)}
+.hand{position:absolute;bottom:22px;width:15%;height:62%;display:grid;place-items:center;font-size:clamp(2rem,6vw,3.2rem);filter:grayscale(.15);transition:left .5s ease}
+.hand .jm{position:absolute;bottom:-20px;font-family:var(--hand);font-size:1rem;color:var(--muted)}
+.box{position:absolute;inset:-6px;border:3px solid var(--c,#d4621a);border-radius:3px;pointer-events:none}
+.box i{position:absolute;left:-3px;top:-24px;background:var(--c,#d4621a);color:#fff;font-style:normal;font-family:var(--mono);font-size:.72rem;padding:1px 6px;white-space:nowrap;border-radius:3px 3px 0 0}
+.box.off{display:none}
+.cls-label{position:absolute;inset:12px;display:grid;place-items:start;pointer-events:none}
+.cls-label span{background:var(--teal);color:#fff;font-family:var(--mono);font-size:.85rem;padding:3px 10px;border-radius:3px}
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.versus .cap{font-size:.85rem;color:var(--muted);padding:6px 10px}
+.versus .cap b{color:var(--ink)}
+
+/* 단어 만들기 시뮬레이터 */
+.sim{border:1.5px solid var(--teal);border-radius:6px;padding:16px;display:grid;gap:14px}
+.sim h3{color:var(--teal);font-size:1.35rem}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem}
+.sim .ctrl label{display:flex;gap:6px;align-items:center}
+.sim input[type=range]{accent-color:var(--teal);width:150px}
+.sim input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+.out{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.95rem}
+.out .word{font-family:var(--hand);font-size:2.2rem;line-height:1;color:var(--teal);background:var(--teal-soft);padding:6px 18px;border-radius:6px;min-width:3em;text-align:center}
+.out .order{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+tr.drop td{color:#a3adb3;text-decoration:line-through}
+
+pre.yolo{margin:0;font-family:var(--mono);font-size:.95rem;background:#1c2830;color:#e8eef1;padding:12px 16px;border-radius:6px;overflow-x:auto}
+pre.yolo .hl{color:#f6b26b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+
+.cases td:first-child{font-weight:700}
+.cases input[type=checkbox]{accent-color:var(--orange);width:18px;height:18px}
+.cases input.blank{width:6em}
+.err td:first-child{width:60%}
+.verify input.blank{width:100%;text-align:left}
+.verdict{font-family:var(--hand);font-size:1.2rem;color:var(--teal);min-height:1.6em}
+.shot{border:2px dashed var(--rule);border-radius:6px;padding:26px 14px;text-align:center;color:var(--muted);font-size:.85rem;background:#fafbfc}
+.plan{display:grid;gap:12px}
+.plan label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.plan input.line{font:inherit;font-family:var(--hand);font-size:1.2rem;border:0;border-bottom:1.5px solid var(--ink);padding:0 4px;background:transparent;color:var(--ink)}
+.plan .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pdfmode .road{display:none}
+@media (max-width:640px){
+  .road,.versus,.plan .two{grid-template-columns:minmax(0,1fr)}
+  .lesson-h em{margin-left:0}
+  .stage{height:170px}
+}
+/* ── 3장 공통 추가 ── */
+.link{border:1.5px dashed var(--teal);border-radius:6px;padding:12px 16px;display:grid;gap:8px;background:#f6fbfc}
+.link .from{font-family:var(--hand);color:var(--teal);font-size:1.15rem}
+.link .from::before{content:"↺ ";}
+.series{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem}
+.series a,.series span{border:1.5px solid var(--rule);border-radius:999px;padding:2px 12px;text-decoration:none;color:var(--muted)}
+.series .now{border-color:var(--orange);background:var(--orange-soft);color:var(--orange);font-weight:700}
+.match td:first-child{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fr{border:1.5px solid var(--rule);border-radius:6px;padding:8px 10px;display:grid;gap:2px;font-size:.85rem;background:#fff}
+.fr .ic{font-size:1.6rem;line-height:1.2}
+.fr .cf{font-family:var(--mono)}
+.fr.on{border-color:var(--teal);background:var(--teal-soft)}
+.fr.on .st::before{content:"■ 박스 그림";color:var(--teal);font-weight:700}
+.fr:not(.on) .st::before{content:"□ 박스 없음";color:var(--muted)}
+.cmx{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:4px;max-width:440px;font-size:.88rem}
+.cmx div{padding:8px 10px;border-radius:4px;background:#f2f5f7;text-align:center}
+.cmx .h{background:none;font-weight:700;font-size:.8rem;color:var(--muted)}
+.cmx .tp{background:var(--ok-soft)} .cmx .fp,.cmx .fn{background:var(--no-soft)}
+.cmx b{display:block;font-family:var(--mono);font-size:1.3rem}
+.metric{display:flex;flex-wrap:wrap;gap:10px}
+.metric div{border:1.5px solid var(--teal);border-radius:6px;padding:6px 14px;min-width:130px}
+.metric span{font-size:.8rem;color:var(--muted);display:block}
+.metric b{font-family:var(--mono);font-size:1.4rem;color:var(--teal)}
+.cm5 td,.cm5 th{text-align:center;font-family:var(--mono)}
+.cm5 td.hot{background:var(--no-soft);font-weight:700}
+.cm5 td.diag{background:var(--ok-soft)}
+pre.code{margin:0;font-family:var(--mono);font-size:.82rem;background:#1c2830;color:#e8eef1;padding:12px 16px;border-radius:6px;overflow-x:auto;white-space:pre}
+.pdfmode .series{display:none}
+.vdl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.vdl a.dl.off{background:#b8c4ca;pointer-events:none}
+
+/* ── 객체 탐지 테마: 모눈종이 · 얇은 선 · 파란색 한 계열 (Orange3 학습지의 주황과 구분) ── */
+:root{
+  --desk:#edf3f9; --ink:#1f3347; --muted:#64788b; --rule:#d5e1ec;
+  --orange:#2f6fb0; --orange-soft:#e7f0fa;   /* 주 포인트: 파랑 */
+  --teal:#1f4f80; --teal-soft:#e3ecf6;       /* 보조: 남색 */
+  --sky:#8fbbe6; --sky-soft:#eef5fc;         /* 장식: 하늘 */
+  --memo:#f2f7fd; --ok-soft:#e3f0fb; --no-soft:#fbe9ec;
+  --grid:rgba(47,111,176,.08); --grid2:rgba(47,111,176,.15);
+}
+body{background-color:var(--desk);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:18px 18px}
+.sheet{border-radius:2px;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(20,40,70,.06);
+  background-color:#fff;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:12px 12px,12px 12px,60px 60px,60px 60px;background-position:-1px -1px}
+.head{border-bottom:1px solid var(--ink);padding-bottom:20px;position:relative}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--ink)}
+.head h1{color:var(--teal)}
+.head h1 small{color:var(--orange);letter-spacing:.02em}
+.head h1 small::before{content:"OBJECT DETECTION · ";font-family:var(--mono);font-size:.62em;color:var(--sky);letter-spacing:.08em;vertical-align:middle}
+.home{color:var(--orange)}
+.goals{background:var(--orange-soft);border:1px solid #c9dcef;border-radius:2px}
+.goals b{color:var(--orange)}
+.act-h{border-bottom:1px solid var(--ink)}
+.act-h .no{background:none;color:var(--orange);border:1px solid var(--orange);border-radius:2px;padding:0 10px;font-size:1rem}
+.act-h h2{font-size:1.55rem;color:var(--teal)}
+ol.steps li::marker{color:var(--orange)}
+.lesson-h{background:none;color:var(--ink);border:1px solid var(--ink);border-left:6px solid var(--orange);border-radius:2px}
+.lesson-h em{background:var(--orange-soft);color:var(--orange)}
+.keyq{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 2px 2px 0}
+.keyq::before{color:var(--orange)}
+.concept{border:1px solid var(--teal);border-radius:2px;background:rgba(227,236,246,.6)}
+.concept h3{color:var(--teal)}
+.link{border:1px dashed var(--orange);border-radius:2px;background:rgba(238,245,252,.8)}
+.link .from{color:var(--orange)}
+.tip{border-radius:2px;border-left:3px solid var(--sky);background:var(--sky-soft)}
+.tip b:first-child{color:var(--orange)}
+details.hint{border-radius:2px;border:1px solid #cfe0f1;background:var(--sky-soft)}
+details.hint summary{color:var(--orange)}
+.q{border-top:1px dashed var(--rule)}
+.q .qt::before{color:var(--orange)}
+.tbl,.scene,.sim,.shot{border-radius:2px}
+.tbl{border-color:var(--rule);background:#fff}
+th{background:#f1f6fb}
+.sim{border:1px solid var(--teal);background:#fff}
+.sim h3{color:var(--teal)}
+textarea{border-radius:2px;background-color:rgba(255,255,255,.85)}
+button{border-width:1px}
+button.pdf{background:var(--orange);border-color:var(--orange)}
+button.pdf:hover{background:#255a90;border-color:#255a90}
+a.dl{background:var(--teal);border-radius:2px}
+a.dl:hover{background:#163c63}
+.series .now{border-color:var(--orange);background:var(--orange-soft);color:var(--orange)}
+.series a,.series span{border-width:1px;border-radius:2px}
+.road a{border-width:1px;border-radius:2px}
+.foot{border-top:1px solid var(--ink)}
+.metric div{border-width:1px;border-radius:2px}
+.metric b,.verdict,.out .word{color:var(--teal)}
+pre.code,pre.yolo{border-radius:2px;background:#1f3347}
+.stars button.on{color:var(--orange)}
+.toast{color:var(--orange)}
+.pdfmode .sheet{background-image:none;border:0}
+/* 모델 설명용 */
+.iou{display:grid;gap:10px}
+.iou svg{width:100%;max-width:460px;height:auto;border:1px solid var(--rule);border-radius:2px;background:#fff}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow4 div{border:1px solid var(--rule);border-top:3px solid var(--orange);border-radius:2px;background:#fff;padding:8px 10px;font-size:.86rem;display:grid;gap:4px}
+.flow4 div::before{counter-increment:f;content:"STEP " counter(f);font-family:var(--mono);font-size:.72rem;color:var(--orange)}
+.flow4 b{color:var(--teal)}
+@media (max-width:640px){.flow4{grid-template-columns:minmax(0,1fr)}}
+/* 읽기 자료 */
+.reading{border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:2px;background:#fff;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.reading .kicker{font-family:var(--mono);font-size:.75rem;color:var(--orange);letter-spacing:.08em}
+.reading h2{font-size:1.7rem;color:var(--teal)}
+.reading h4{margin:6px 0 0;font-size:1.02rem;color:var(--orange)}
+.reading p{text-indent:1em;line-height:1.95}
+.reading .words{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}
+.reading .words span{border:1px solid var(--rule);border-radius:2px;padding:0 8px;background:var(--orange-soft);color:var(--teal)}
+.rq ol{margin:0;padding-left:1.4em;display:grid;gap:12px}
+.rq li p{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="head">
+  <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>Roboflow 실습 2/3</span></div>
+  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><a href="worksheet4.html">1 직캠 ① 데이터</a><span class="now">2 직캠 ② 학습·평가</span><a href="worksheet6.html">3 지화 단어 AI</a></nav>
+  <h1><small>활동 학습지 5 · 객체 탐지 2차시</small>아이유를 따라가자!<br>직캠 AI 학습시키고 평가하기</h1>
+  <div class="idrow">
+    <label for="sid">학번 <input id="sid" autocomplete="off"></label>
+    <label for="sname">이름 <input id="sname" autocomplete="off"></label>
+    <label for="sdate">날짜 <input id="sdate" autocomplete="off"></label>
+  </div>
+  <div class="goals">
+    <b>학습 목표</b>
+    <ul>
+      <li>Roboflow의 학습·추론 과정을 Orange3 워크플로와 짝지어 설명할 수 있다.</li>
+      <li>탐지 결과(좌표·신뢰도)를 읽고, 신뢰도 기준에 따라 <b>오탐·미탐</b>과 <b>Precision·Recall</b>이 어떻게 바뀌는지 설명할 수 있다.</li>
+      <li>새 장면에서 오류를 찾고, 데이터를 어떻게 보완할지 근거를 들어 제안할 수 있다.</li>
+      <li>모델과 에이전트의 역할을 구분하고, 탐지 결과로 화면을 자르는 규칙을 설계할 수 있다.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="reading" id="read" aria-labelledby="read-title">
+  <span class="kicker">READING · 10분</span>
+  <h2 id="read-title">AI의 성적표는 어떻게 읽을까?</h2>
+  <div class="words" aria-label="읽으며 찾을 낱말"><span>문제집 · 모의고사 · 수능</span><span>과적합</span><span>정밀도 · 재현율</span><span>모델 · 에이전트</span></div>
+  <h4>문제집, 모의고사, 수능</h4>
+  <p>AI가 데이터를 나눠 쓰는 방식은 수험생의 공부와 닮았어요. <b>학습 데이터</b>는 날마다 푸는 문제집, <b>검증 데이터</b>는 공부가 잘되고 있는지 중간에 보는 모의고사, <b>테스트 데이터</b>는 마지막에 딱 한 번 보는 수능이에요. 수능 문제를 미리 보고 공부한 학생의 점수는 실력이라고 할 수 없겠지요. 그래서 테스트 데이터는 학습에 절대 섞지 않아요.</p>
+  <h4>문제를 외워 버린 학생</h4>
+  <p>문제집을 너무 여러 번 풀면 답의 위치까지 외워 버려서, 같은 문제는 다 맞히지만 숫자만 바뀐 새 문제는 틀리는 학생이 있어요. AI에서는 이를 <b>과적합</b>이라고 불러요. 학습 데이터의 점수는 계속 오르는데 검증 데이터의 점수가 떨어지기 시작하면 과적합의 신호예요. 이때 학습을 멈추는 것을 <b>조기 종료</b>라고 해요.</p>
+  <h4>숫자 하나로는 부족해요</h4>
+  <p>탐지 모델의 틀림은 두 가지예요. 없는 것을 있다고 하는 <b>오탐</b>, 있는 것을 놓치는 <b>미탐</b>이지요. 오탐이 적을수록 <b>정밀도(Precision)</b>가 높고, 미탐이 적을수록 <b>재현율(Recall)</b>이 높아요. 그런데 둘은 시소처럼 움직이는 경우가 많아요. 신뢰도 기준을 높이면 확실한 것만 골라 오탐은 줄지만, 애매한 대상을 놓쳐 미탐이 늘어요.</p>
+  <p>어느 쪽이 더 중요한지는 쓰임에 따라 달라요. 화재 경보기는 가끔 잘못 울리더라도 진짜 불을 놓치면 안 되니 재현율이 중요해요. 스팸 메일 거르기는 중요한 메일을 스팸함에 넣으면 곤란하니 정밀도가 중요하지요. 그래서 성적표의 숫자 하나만 보고 ‘좋은 모델’이라고 말할 수 없어요.</p>
+  <h4>모델과 에이전트</h4>
+  <p>모델이 내놓는 것은 좌표와 신뢰도라는 숫자뿐이에요. 그 숫자로 화면에 상자를 그리고, 화면을 자르고, 알림을 보내는 것은 모델을 둘러싼 프로그램인 <b>에이전트</b>가 해요. 같은 모델이라도 에이전트를 어떻게 설계하느냐에 따라 직캠도, 출입 관리 시스템도 될 수 있어요. 그래서 에이전트의 규칙을 만드는 사람에게도 책임이 있어요.</p>
+
+  <p class="result" style="text-indent:0">다 읽었으면 맨 아래 ‘읽기 확인 퀴즈’를 먼저 풀어 봐도 좋아요.</p>
+</section>
+
+<section class="act" id="a0">
+  <div class="act-h"><span class="no">복습 연결</span><h2>Orange3 워크플로와 짝지어 보기</h2></div>
+  <div class="read"><p>Roboflow도 Orange3와 같은 순서로 일해요. 위젯 대신 메뉴를 누를 뿐이에요.</p></div>
+  <div class="q">
+    <p class="qt" data-n="Q1.">Roboflow의 단계마다 하는 일이 비슷한 Orange3 위젯·단계를 골라 봅시다.</p>
+    <div class="tbl match"><table>
+      <thead><tr><th>Roboflow</th><th>Orange3에서는</th></tr></thead>
+      <tbody>
+        <tr><td>Upload Data</td><td><select id="m-1" data-ans="File" aria-label="Upload Data 짝"><option value="">선택</option><option>File</option><option>Role을 target으로 정하기</option><option>모델 위젯(Random Forest 등)</option><option>Test and Score</option><option>Predictions</option></select></td></tr>
+        <tr><td>Annotate</td><td><select id="m-2" data-ans="Role을 target으로 정하기" aria-label="Annotate 짝"><option value="">선택</option><option>File</option><option>Role을 target으로 정하기</option><option>모델 위젯(Random Forest 등)</option><option>Test and Score</option><option>Predictions</option></select></td></tr>
+        <tr><td>Train Model</td><td><select id="m-3" data-ans="모델 위젯(Random Forest 등)" aria-label="Train Model 짝"><option value="">선택</option><option>File</option><option>Role을 target으로 정하기</option><option>모델 위젯(Random Forest 등)</option><option>Test and Score</option><option>Predictions</option></select></td></tr>
+        <tr><td>학습 결과 성적표<br>(mAP·Precision·Recall)</td><td><select id="m-4" data-ans="Test and Score" aria-label="성적표 짝"><option value="">선택</option><option>File</option><option>Role을 target으로 정하기</option><option>모델 위젯(Random Forest 등)</option><option>Test and Score</option><option>Predictions</option></select></td></tr>
+        <tr><td>새 사진 넣어 보기<br>(추론)</td><td><select id="m-5" data-ans="Predictions" aria-label="추론 짝"><option value="">선택</option><option>File</option><option>Role을 target으로 정하기</option><option>모델 위젯(Random Forest 등)</option><option>Test and Score</option><option>Predictions</option></select></td></tr>
+      </tbody>
+    </table></div>
+    <div class="check"><button type="button" data-check="m-1,m-2,m-3,m-4,m-5">정답 확인</button><span class="result" id="r-m-1"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a1">
+  <div class="act-h"><span class="no">활동 1</span><h2>모델 학습시키기</h2><span class="tool">8분 · Train Model</span></div>
+  <ol class="steps">
+    <li>지난 시간에 만든 데이터 버전에서 <b>학습(Train)</b> → <b>사용자 지정 학습(Custom Train)</b>을 누릅니다.</li>
+    <li>아키텍처(모델 종류)는 <b>RF-DETR</b>, 크기는 <b>Small</b>을 고릅니다. 1차시에서 본 모델 표를 떠올려 보세요.</li>
+    <li>학습이 도는 동안 아래 활동을 먼저 합니다. 오래 걸리면 선생님이 미리 만든 모델로 이어서 해요.</li>
+  </ol>
+  <div class="shot">[캡처 넣을 자리] 학습 모델 선택: RF-DETR · Small</div>
+  <div class="concept">
+    <h3>알아두기 · 모델 크기 = 파라미터(가중치) 수</h3>
+    <p>모델 안에는 학습하면서 조금씩 고쳐지는 숫자, <b>파라미터(가중치)</b>가 아주 많이 들어 있어요. Small·Medium·Large는 이 숫자가 몇 개인지의 차이예요. 파라미터가 많을수록 더 복잡한 규칙을 배울 수 있지만, 학습과 예측에 <b>시간과 컴퓨터 자원</b>이 더 많이 들어요.</p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q2.">수업 시간 50분 안에 학습을 끝내야 한다면 어떤 크기가 알맞을까요?</p>
+    <p><select id="msize" data-ans="Small" aria-label="모델 크기"><option value="">선택</option><option>Small</option><option>Large</option></select></p>
+    <div class="check"><button type="button" data-check="msize">정답 확인</button><span class="result" id="r-msize"></span></div>
+  </div>
+  <div class="read"><p>학습이 진행되면 그래프가 그려져요. <b>손실(loss)</b>은 모델이 틀린 정도라서 낮을수록 좋아요.</p></div>
+  <figure class="fig narrow">
+    <svg viewBox="0 0 420 228" role="img" aria-label="학습 손실과 검증 손실 그래프" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#fff">
+      <line x1="40" y1="190" x2="400" y2="190" stroke="#5f6d75"/><line x1="40" y1="20" x2="40" y2="190" stroke="#5f6d75"/>
+      <text x="220" y="222" font-size="11" text-anchor="middle" fill="#5f6d75">학습 횟수(epoch)</text>
+      <text x="14" y="105" font-size="11" fill="#5f6d75" transform="rotate(-90 14 105)" text-anchor="middle">손실</text>
+      <g font-size="10" fill="#5f6d75" text-anchor="middle"><text x="40" y="203">0</text><text x="112" y="203">5</text><text x="184" y="203">10</text><text x="256" y="203">15</text><text x="328" y="203">20</text><text x="400" y="203">25</text></g>
+      <polyline fill="none" stroke="#2f6fb0" stroke-width="2.5" points="40,40 69,70 98,95 126,115 155,130 184,142 213,151 242,158 270,164 299,169 328,173 357,176 386,178 400,179"/>
+      <polyline fill="none" stroke="#1f3347" stroke-width="2.5" stroke-dasharray="6 4" points="40,48 69,78 98,104 126,124 155,136 184,143 213,146 242,144 270,139 299,132 328,124 357,115 386,106 400,101"/>
+      <line x1="213" y1="25" x2="213" y2="190" stroke="#8fbbe6" stroke-dasharray="3 3"/>
+      <text x="216" y="34" font-size="11" fill="#8fbbe6">A</text>
+      <text x="300" y="186" font-size="11" fill="#2f6fb0">학습 손실</text><text x="300" y="120" font-size="11" fill="#1f3347">검증 손실</text>
+    </svg>
+    <figcaption>[그림] 학습 손실과 검증 손실 (예시)</figcaption>
+  </figure>
+  <div class="q">
+    <p class="qt" data-n="Q3.">그래프를 읽어 봅시다.</p>
+    <p>A(12번째쯤) 뒤로 학습 손실은 계속 <select id="lc-tr" data-ans="줄어드는데" aria-label="학습 손실 변화"><option value="">선택</option><option>줄어드는데</option><option>늘어나는데</option></select> 검증 손실은 <select id="lc-va" data-ans="늘어난다" aria-label="검증 손실 변화"><option value="">선택</option><option>줄어든다</option><option>늘어난다</option></select>. 학습 사진만 외우기 시작한 이 상태를 <input class="blank" id="lc-of" data-ans="과적합|오버피팅|overfitting" aria-label="이 상태의 이름">이라고 한다. 그래서 A 근처에서 학습을 멈추는데, 이를 <b>조기 종료(Early Stopping)</b>라고 한다.</p>
+    <div class="check"><button type="button" data-check="lc-tr,lc-va,lc-of">정답 확인</button><span class="result" id="r-lc-tr"></span></div>
+    <p class="result">검증용 사진은 이렇게 ‘언제 멈출지’와 ‘어떤 설정(학습률, 모델 크기 등)이 가장 좋은지’를 고를 때 써요.</p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q4.">Download Dataset 메뉴에는 <b>YOLOv8</b>이라는 이름도 보여요. 이것은 무엇일까요?</p>
+    <p><select id="yolo" data-ans="사진과 정답 상자를 내보내는 파일 형식" aria-label="YOLOv8의 뜻"><option value="">선택</option><option>우리가 학습시킨 모델의 이름</option><option>사진과 정답 상자를 내보내는 파일 형식</option></select></p>
+    <div class="check"><button type="button" data-check="yolo">정답 확인</button><span class="result" id="r-yolo"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a2">
+  <div class="act-h"><span class="no">활동 2</span><h2>모델이 알려 주는 숫자 읽기</h2><span class="tool">8분</span></div>
+  <div class="read"><p>학습이 끝난 모델에 사진을 넣으면, 찾은 상자마다 이런 결과를 돌려줘요. (사진 크기: 가로 1920 × 세로 1080 픽셀)</p></div>
+  <pre class="code">{
+  "x": 940, "y": 228, "width": 118, "height": 132,
+  "confidence": 0.92,
+  "class": "Object-Detection-IU", "class_id": 0,
+  "detection_id": "5ad67536-1…"
+}</pre>
+  <div class="q">
+    <p class="qt" data-n="Q5.">결과를 읽어 봅시다.</p>
+    <p>사진 왼쪽 위 모서리가 (0, 0)이고, x·y는 상자의 <select id="j-xy" data-ans="가운데" aria-label="x y의 뜻"><option value="">선택</option><option>왼쪽 위 모서리</option><option>가운데</option><option>오른쪽 아래 모서리</option></select> 위치이고, 단위는 <select id="j-unit" data-ans="픽셀" aria-label="단위"><option value="">선택</option><option>픽셀</option><option>0~1 비율</option></select>이다.</p>
+    <p>confidence 0.92는 <select id="j-conf" data-ans="이 상자 하나를 모델이 얼마나 확신하는지" aria-label="confidence의 뜻"><option value="">선택</option><option>모델 전체의 정확도가 92%</option><option>이 상자 하나를 모델이 얼마나 확신하는지</option></select>를 뜻한다.</p>
+    <p>class_id 0은 <select id="j-cid" data-ans="첫 번째 클래스의 번호" aria-label="class_id의 뜻"><option value="">선택</option><option>첫 번째 클래스의 번호</option><option>찾은 상자의 개수</option></select>, detection_id는 <select id="j-did" data-ans="이번 탐지 결과 하나를 구별하는 이름표" aria-label="detection_id의 뜻"><option value="">선택</option><option>모델의 이름</option><option>이번 탐지 결과 하나를 구별하는 이름표</option></select>이다.</p>
+    <div class="check"><button type="button" data-check="j-xy,j-unit,j-conf,j-cid,j-did">정답 확인</button><span class="result" id="r-j-xy"></span></div>
+  </div>
+  <div class="link">
+    <span class="from">학습지 2 · Predictions의 확률</span>
+    <p>태아 건강 Predictions에서 <b>0.00 : 1.00 : 0.00</b>은 그 태아 한 명이 정상·주의·나쁨일 확률이었어요. 모델 전체 성적(CA)과는 다른 숫자였지요. confidence도 같아요. <b>한 장면, 한 상자에 대한 확신</b>일 뿐이에요.</p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q6.">정답 파일(YOLO 형식)에는 좌표를 사진 크기로 나눈 <b>0~1 비율</b>로 적어요. x = 940을 비율로 바꿔 봅시다. (소수 둘째 자리까지)</p>
+    <p>940 ÷ 1920 ≈ <input class="blank" id="b-ratio" data-ans="0.49|.49|0.490|0.4896" inputmode="decimal" aria-label="x 비율"></p>
+    <div class="check"><button type="button" data-check="b-ratio">정답 확인</button><span class="result" id="r-b-ratio"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a3">
+  <div class="act-h"><span class="no">활동 3</span><h2>신뢰도 기준 실험실</h2><span class="tool">12분</span></div>
+  <div class="link">
+    <span class="from">학습지 2 · Confusion Matrix, Precision, Recall</span>
+    <p>Confusion Matrix에서 <b>실제</b>와 <b>예측</b>을 맞대어 보며 어디서 틀렸는지 찾았어요. 객체 탐지에서는 틀림이 두 가지로 나뉘어요.</p>
+    <ul class="plain">
+      <li><b>오탐</b>: 대상이 아닌데 상자를 그림 (예: 백댄서를 대상으로 착각) → <b>Precision</b>(정밀도)이 떨어져요.</li>
+      <li><b>미탐</b>: 대상이 있는데 상자를 못 그림 → <b>Recall</b>(재현율)이 떨어져요.</li>
+    </ul>
+  </div>
+  <div class="sim">
+    <h3>테스트 장면 9개</h3>
+    <p class="result">장면마다 모델이 찾은 가장 그럴듯한 상자와 신뢰도예요. <b>신뢰도 기준</b>보다 높은 상자만 화면에 그려요.</p>
+    <div class="ctrl"><label>신뢰도 기준 <input type="range" class="live" id="th" min="0.05" max="0.95" step="0.05" value="0.5" aria-label="신뢰도 기준"> <span class="mono" id="thV">0.50</span></label></div>
+    <div class="frames" id="frames"></div>
+    <div class="cmx" aria-label="Confusion Matrix">
+      <div class="h"></div><div class="h">예측: 상자 그림</div><div class="h">예측: 상자 없음</div>
+      <div class="h">실제: 대상 있음</div><div class="tp">맞힘<b id="cTP">0</b></div><div class="fn">미탐<b id="cFN">0</b></div>
+      <div class="h">실제: 대상 아님</div><div class="fp">오탐<b id="cFP">0</b></div><div>맞게 안 그림<b id="cTN">0</b></div>
+    </div>
+    <div class="metric"><div><span>Precision = 맞힘 ÷ 그린 상자</span><b id="mP">-</b></div><div><span>Recall = 맞힘 ÷ 실제 대상</span><b id="mR">-</b></div></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q7.">기준을 <b>0.50</b>에 두고 빈칸을 채워 봅시다.</p>
+    <p>오탐 <input class="blank" id="b-fp" data-ans="1|1개" inputmode="numeric" aria-label="0.5 오탐 수">개, 미탐 <input class="blank" id="b-fn" data-ans="2|2개" inputmode="numeric" aria-label="0.5 미탐 수">개, Precision <input class="blank" id="b-p" data-ans="0.8|0.80|.8|80%" inputmode="decimal" aria-label="0.5 Precision">, Recall <input class="blank" id="b-r" data-ans="0.67|0.667|0.66|.67|67%|2/3" inputmode="decimal" aria-label="0.5 Recall"></p>
+    <div class="check"><button type="button" data-check="b-fp,b-fn,b-p,b-r">정답 확인</button><span class="result" id="r-b-fp"></span></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q8.">기준을 0.80까지 올리면 어떻게 될까요?</p>
+    <p>Precision은 <select id="up-p" data-ans="올라간다" aria-label="기준 올리면 Precision"><option value="">선택</option><option>올라간다</option><option>내려간다</option></select>, Recall은 <select id="up-r" data-ans="내려간다" aria-label="기준 올리면 Recall"><option value="">선택</option><option>올라간다</option><option>내려간다</option></select>.</p>
+    <div class="check"><button type="button" data-check="up-p,up-r">정답 확인</button><span class="result" id="r-up-p"></span></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q9.">직캠 AI라면 기준을 얼마로 두겠어요? ‘엉뚱한 사람을 따라가는 것’과 ‘대상을 놓치는 것’ 중 무엇이 더 곤란한지 생각해서 까닭과 함께 써 봅시다.</p>
+    <p class="plan"><label>내가 고른 기준<input class="line" id="my-th" inputmode="decimal" aria-label="내가 고른 기준"></label></p>
+    <textarea id="q7" aria-label="Q7 까닭"></textarea>
+    <details class="hint"><summary>힌트</summary>학습지 2에서 ‘나쁨’인 태아를 ‘정상’으로 잘못 예측하면 왜 위험하다고 했는지 떠올려 보세요. 어떤 틀림이 더 큰 문제인지는 쓰임에 따라 달라요.</details>
+  </div>
+</section>
+
+<section class="act" id="a4">
+  <div class="act-h"><span class="no">활동 4</span><h2>성적표 100%, 믿어도 될까?</h2><span class="tool">10분</span></div>
+  <div class="read"><p>연수에서 50장으로 학습한 모델의 성적표에는 <b>mAP@50 · Precision · Recall이 모두 100%</b>로 나왔어요. 테스트 사진은 5장이었어요.</p></div>
+  <div class="shot">[캡처 넣을 자리] 학습 결과 성적표 (mAP@50 · Precision · Recall)</div>
+  <div class="q">
+    <p class="qt" data-n="Q10.">이 모델은 다른 공연 영상에서도 100% 찾아낼까요? ‘테스트 사진 수’와 ‘사진이 비슷한 정도’를 근거로 써 봅시다.</p>
+    <textarea id="q8" aria-label="Q8 답"></textarea>
+  </div>
+  <div class="link">
+    <span class="from">학습지 0 · 학습한 범위 밖의 예측</span>
+    <p>레모네이드 모델은 <b>20~24도</b>인 5일만 보고 배웠어요. 그래서 40도인 날의 예측은 믿기 어렵다고 했지요. 회귀선은 배운 범위 안에서 쓰는 것이 안전해요. 직캠 모델도 같아요. 한 뮤직비디오의 무대·조명·옷차림만 보고 배웠다면, 전혀 다른 공연은 <b>배운 범위 밖</b>이에요.</p>
+  </div>
+  <div class="link">
+    <span class="from">학습지 0 · 원인과 결과</span>
+    <p>두 값이 함께 변한다고 해서 하나가 다른 하나의 원인은 아니라고 배웠어요. 모델도 비슷한 실수를 해요. 학습 사진마다 대상이 같은 옷, 같은 무대, 같은 자리에 있었다면 모델은 <b>얼굴 대신 옷 색이나 무대 배경</b>을 단서로 외워 버릴 수 있어요.</p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q11.">우리 모델(또는 선생님 모델)에 <b>학습에 쓰지 않은 장면</b>을 넣어 시험하고 기록해 봅시다. 아래 시험용 영상의 장면을 써도 좋아요.</p>
+    <p class="vdl"><a class="dl" data-video="test" href="#" target="_blank" rel="noopener">시험용 영상 내려받기 ↓</a> <span class="result">10초 · 960×540 · 1초에 10장 · 약 2.6MB</span><span class="result vmsg"></span></p>
+    <div class="tbl verify"><table>
+      <thead><tr><th>시험한 장면</th><th>결과 (상자·신뢰도)</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>대상이 없는 장면</td><td><input class="blank" id="n1-r" aria-label="빈 장면 결과"></td><td><select id="n1-j" aria-label="빈 장면 판정"><option value="">선택</option><option>맞음</option><option>오탐</option><option>미탐</option></select></td></tr>
+        <tr><td>다른 사람만 나온 장면</td><td><input class="blank" id="n2-r" aria-label="다른 사람 결과"></td><td><select id="n2-j" aria-label="다른 사람 판정"><option value="">선택</option><option>맞음</option><option>오탐</option><option>미탐</option></select></td></tr>
+        <tr><td>조명·거리가 다른 장면</td><td><input class="blank" id="n3-r" aria-label="조명 거리 결과"></td><td><select id="n3-j" aria-label="조명 거리 판정"><option value="">선택</option><option>맞음</option><option>오탐</option><option>미탐</option></select></td></tr>
+        <tr><td><input class="blank" id="n4-c" placeholder="내가 고른 장면" style="width:100%;text-align:left" aria-label="추가 장면"></td><td><input class="blank" id="n4-r" aria-label="추가 장면 결과"></td><td><select id="n4-j" aria-label="추가 장면 판정"><option value="">선택</option><option>맞음</option><option>오탐</option><option>미탐</option></select></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q12.">가장 마음에 걸리는 오류 하나를 골라, 다음 버전에 <b>어떤 사진을 더 넣거나 어떤 라벨을 고칠지</b> 써 봅시다.</p>
+    <textarea id="q10" aria-label="Q10 답"></textarea>
+  </div>
+</section>
+
+<section class="act" id="a5">
+  <div class="act-h"><span class="no">활동 5</span><h2>탐지 결과를 행동으로: 직캠 화면 자르기</h2><span class="tool">7분</span></div>
+  <div class="read">
+    <p>모델은 상자의 좌표와 신뢰도라는 <b>숫자</b>만 알려 줘요. 그 숫자를 받아 화면에 상자를 <b>그리고</b>, <b>무엇을 할지</b> 정하는 것은 모델을 둘러싼 프로그램, 곧 <b>에이전트</b>예요. 바운딩 박스를 그리는 것도 모델이 아니라 에이전트가 하는 일이에요.</p>
+    <p>직캠 에이전트는 장면마다 대상 상자의 가운데(x)를 받아, 그 자리를 중심으로 <b>세로 화면(9:16)</b>을 잘라 내요. 가로 1920 × 세로 1080 영상에서 세로를 그대로 두면, 잘라 낼 화면의 너비는 약 <b>608픽셀</b>이에요.</p>
+  </div>
+  <figure class="fig narrow">
+    <svg viewBox="0 0 420 250" role="img" aria-label="1920×1080 화면에서 상자 중심을 기준으로 세로 화면을 잘라 내는 그림" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:4px;background:#fff">
+      <rect x="20" y="20" width="384" height="216" fill="#f4efe6" stroke="#5f6d75"/>
+      <rect x="147.2" y="20" width="121.6" height="216" fill="rgba(23,105,122,.15)" stroke="#1f3347" stroke-width="2.5"/>
+      <rect x="196.2" y="54" width="23.6" height="26.4" fill="none" stroke="#2f6fb0" stroke-width="2.5"/>
+      <line x1="208" y1="20" x2="208" y2="236" stroke="#2f6fb0" stroke-dasharray="3 3"/>
+      <text x="208" y="250" font-size="10" text-anchor="middle" fill="#2f6fb0">x = 940</text>
+      <text x="147" y="14" font-size="10" text-anchor="middle" fill="#1f3347">왼쪽 ?</text><text x="269" y="14" font-size="10" text-anchor="middle" fill="#1f3347">오른쪽 ?</text>
+      <text x="24" y="232" font-size="10" fill="#5f6d75">0</text><text x="400" y="232" font-size="10" text-anchor="end" fill="#5f6d75">1920</text>
+      <text x="208" y="160" font-size="11" text-anchor="middle" fill="#1f3347">잘라 낼 화면</text><text x="208" y="174" font-size="11" text-anchor="middle" fill="#1f3347">너비 608</text>
+    </svg>
+    <figcaption>[그림] 주황 상자: 모델이 찾은 대상 · 청록 영역: 에이전트가 잘라 낼 직캠 화면</figcaption>
+  </figure>
+  <div class="q">
+    <p class="qt" data-n="Q13.">활동 2의 결과(x = 940)로 잘라 낼 화면의 범위를 구해 봅시다.</p>
+    <p>왼쪽 끝 = 940 − 608 ÷ 2 = <input class="blank" id="cr-l" data-ans="636|636픽셀" inputmode="numeric" aria-label="왼쪽 끝">, 오른쪽 끝 = 940 + 608 ÷ 2 = <input class="blank" id="cr-r" data-ans="1244|1244픽셀" inputmode="numeric" aria-label="오른쪽 끝"></p>
+    <div class="check"><button type="button" data-check="cr-l,cr-r">정답 확인</button><span class="result" id="r-cr-l"></span></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q14.">에이전트의 규칙을 더 정해 봅시다.</p>
+    <p>① 대상이 화면 왼쪽 끝(x = 100)에 있으면 왼쪽 끝이 음수가 돼요. 어떻게 할까요?</p>
+    <textarea id="ag-edge" aria-label="화면 끝 규칙" style="min-height:64px"></textarea>
+    <p>② 어떤 장면에서 대상을 못 찾았다면(미탐) 화면을 어떻게 할까요?</p>
+    <textarea id="ag-miss" aria-label="미탐 장면 규칙" style="min-height:64px"></textarea>
+    <p>③ 대상과 백댄서, 상자가 두 개 나왔다면 어느 상자를 따라갈까요?</p>
+    <textarea id="ag-two" aria-label="상자 두 개 규칙" style="min-height:64px"></textarea>
+    <details class="hint"><summary>힌트</summary>①은 0보다 작아지지 않게 막고, ②는 바로 앞 장면의 위치를 그대로 쓰는 방법이 있어요. ③은 신뢰도를 비교해 볼 수 있겠지요?</details>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q15.">‘모델’이 하는 일과 ‘에이전트(프로그램)’가 하는 일을 나눠 써 봅시다.</p>
+    <textarea id="q11" aria-label="모델과 에이전트의 일" placeholder="모델: …&#10;에이전트: …"></textarea>
+  </div>
+</section>
+
+<section class="act rq" id="read-quiz">
+  <div class="act-h"><span class="no">읽기 확인</span><h2>읽기 자료 퀴즈</h2><span class="tool">5분</span></div>
+  <p class="result">맨 위 읽기 자료를 다시 보면서 풀어도 좋아요.</p>
+  <div class="q">
+    <ol>
+      <li><p>읽기 자료의 비유에서 ‘모의고사’에 해당하는 것은?</p><select id="rd1" data-ans="검증 데이터" aria-label="읽기 퀴즈 1"><option value="">선택</option><option>학습 데이터</option><option>검증 데이터</option><option>테스트 데이터</option></select></li>
+      <li><p>과적합의 신호로 알맞은 것은?</p><select id="rd2" data-ans="학습 점수는 오르는데 검증 점수가 떨어진다" aria-label="읽기 퀴즈 2"><option value="">선택</option><option>학습 점수와 검증 점수가 함께 오른다</option><option>학습 점수는 오르는데 검증 점수가 떨어진다</option><option>두 점수가 모두 떨어진다</option></select></li>
+      <li><p>신뢰도 기준을 높이면 대체로 어떻게 될까요?</p><select id="rd3" data-ans="오탐은 줄고 미탐은 는다" aria-label="읽기 퀴즈 3"><option value="">선택</option><option>오탐은 줄고 미탐은 는다</option><option>오탐은 늘고 미탐은 준다</option><option>둘 다 준다</option></select></li>
+      <li><p>화재 경보기에서 더 중요한 지표는?</p><select id="rd4" data-ans="재현율" aria-label="읽기 퀴즈 4"><option value="">선택</option><option>정밀도</option><option>재현율</option></select></li>
+      <li><p>화면에 상자를 그리고 화면을 자르는 일을 하는 것은?</p><select id="rd5" data-ans="에이전트" aria-label="읽기 퀴즈 5"><option value="">선택</option><option>모델</option><option>에이전트</option><option>데이터셋</option></select></li>
+    </ol>
+    <div class="check"><button type="button" data-check="rd1,rd2,rd3,rd4,rd5">정답 확인</button><span class="result" id="r-rd1"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a6">
+  <div class="act-h"><span class="no">정리하기</span><h2>오늘 배운 것</h2></div>
+  <div class="concept">
+    <h3>학습 → 결과 읽기(좌표·신뢰도) → 기준 정하기 → 처음 보는 장면으로 검증 → 에이전트로 행동하기</h3>
+    <p>다음 시간에는 같은 과정을 <b>손 모양(지화)</b>에 적용해, 손 여러 개를 찾아 단어를 읽는 AI를 만들어요.</p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q16.">Orange3의 분류 모델 평가와 오늘의 객체 탐지 평가에서 <b>같은 점</b>과 <b>다른 점</b>을 하나씩 써 봅시다.</p>
+    <textarea id="q12" aria-label="Q12 답"></textarea>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="자기평가">해당하는 만큼 별을 눌러 봅시다.</p>
+    <div class="self" id="self"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>밍티의 AI 교실 · 학습지 5 · 원자료: 연수 실습 「객체 인식 프로젝트 — 아이유를 따라가자! 직캠 만들기」 · 도구: Roboflow</span>
+  <div class="btns"><span class="toast" id="toast" aria-live="polite"></span><button type="button" id="pdfBtn" class="pdf">PDF로 내려받기</button><button type="button" id="copyAll">답안 복사하기</button><button type="button" id="clearAll">모두 지우기</button></div>
+</footer>
+
+</div>
+<script>
+window.PAGE={key:"od-ws5-v1",title:"직캠 AI ② 학습·평가",file:"직캠AI_2차시",
+  selfItems:["Roboflow 단계를 Orange3 워크플로와 짝지을 수 있다.","학습 그래프에서 과적합을 찾고 검증 데이터의 역할을 설명할 수 있다.","탐지 결과의 좌표와 신뢰도를 읽을 수 있다.","신뢰도 기준에 따라 오탐·미탐, Precision·Recall이 바뀌는 것을 설명할 수 있다.","처음 보는 장면으로 시험하고 데이터 보완 방법을 제안할 수 있다.","모델의 결과로 행동하는 에이전트의 규칙을 설계할 수 있다."],
+  init(){
+    const F=[{ic:"🎤",t:"대상 · 가까이",iu:1,c:.95},{ic:"🎤",t:"대상 · 옆모습",iu:1,c:.92},{ic:"🎤",t:"대상 · 멀리",iu:1,c:.88},
+      {ic:"🎤",t:"대상 · 어두운 조명",iu:1,c:.71},{ic:"💃",t:"백댄서 얼굴",iu:0,c:.62},{ic:"🎤",t:"대상 · 손으로 얼굴 가림",iu:1,c:.48},
+      {ic:"💡",t:"무대 조명",iu:0,c:.41},{ic:"🎤",t:"대상 · 아주 작게",iu:1,c:.33},{ic:"🧑",t:"관객 얼굴",iu:0,c:.27}];
+    const th=$("th");
+    const draw=()=>{
+      const t=+th.value;$("thV").textContent=t.toFixed(2);
+      let TP=0,FP=0,FN=0,TN=0;
+      $("frames").innerHTML=F.map((f,i)=>{const on=f.c>=t;if(f.iu&&on)TP++;else if(f.iu)FN++;else if(on)FP++;else TN++;
+        return `<div class="fr ${on?"on":""}"><span class="ic">${f.ic}</span><b>장면 ${i+1}</b><span>${f.t}</span><span class="cf">신뢰도 ${f.c.toFixed(2)}</span><span class="st"></span></div>`}).join("");
+      $("cTP").textContent=TP;$("cFP").textContent=FP;$("cFN").textContent=FN;$("cTN").textContent=TN;
+      $("mP").textContent=TP+FP?(TP/(TP+FP)).toFixed(2):"-";$("mR").textContent=(TP/(TP+FN)).toFixed(2);
+    };
+    th.addEventListener("input",draw);this._d=draw;
+  },
+  change(){this._d()}};
+</script>
+<script>
+(function(){
+  const P=window.PAGE;
+  const $=id=>document.getElementById(id);
+  window.$=$;
+  let store={};try{store=JSON.parse(localStorage.getItem(P.key)||"{}")}catch(e){}
+  window.STORE=store;
+  const save=()=>{try{localStorage.setItem(P.key,JSON.stringify(store))}catch(e){}};
+  const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,"").replace(/[,·→\-]/g,"");
+
+  if(P.init)P.init();
+  $("self").innerHTML=P.selfItems.map((t,i)=>`<div class="row"><span>${t}</span><div class="stars" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n}점">★</button>`).join("")}</div></div>`).join("");
+
+  const fields=()=>document.querySelectorAll(".sheet input, .sheet textarea, .sheet select");
+  const live=el=>el.classList.contains("live");
+  fields().forEach(el=>{
+    const k=el.id;if(!k)return;
+    if(k in store){el.type==="checkbox"?el.checked=!!store[k]:el.value=store[k];}
+    const ev=el.tagName==="SELECT"||el.type==="checkbox"?"change":"input";
+    el.addEventListener(ev,()=>{store[k]=el.type==="checkbox"?el.checked:el.value;el.classList.remove("ok","no-");save();if(P.change)P.change(k);});
+  });
+  if(P.change)P.change("*");
+  const paintStars=()=>document.querySelectorAll(".stars").forEach(s=>{const v=store["self"+s.dataset.i]||0;s.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n<=v))});
+  document.querySelectorAll(".stars").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;store["self"+s.dataset.i]=+b.dataset.n;save();paintStars();}));
+  paintStars();
+
+  const mark=(el,ok)=>{el.classList.toggle("ok",ok);el.classList.toggle("no-",!ok);return ok};
+  const report=(id,g,t)=>{$(id).textContent=`${t}개 중 ${g}개 맞았어요.`+(g===t?" 잘했어요!":" 빨간 칸을 다시 확인해 보세요.")};
+  const isRight=el=>el.dataset.ans.split("|").map(norm).includes(norm(el.value));
+  document.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>{
+    const ids=btn.dataset.check.split(",");let g=0;ids.forEach(id=>{if(mark($(id),isRight($(id))))g++});report("r-"+ids[0],g,ids.length);
+  }));
+
+
+  /* 영상 내려받기: config.json의 videos.train / videos.test 주소를 버튼에 연결 (구글 드라이브 공유 링크는 바로 받기 주소로 바꿈) */
+  const direct=u=>{const m=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);return m?`https://drive.google.com/uc?export=download&id=${m[1]}`:u};
+  const vbtns=document.querySelectorAll("a[data-video]");
+  if(vbtns.length){
+    const off=a=>{a.classList.add("off");a.removeAttribute("href");a.closest(".vdl").querySelector(".vmsg").textContent="· 선생님이 링크를 준비 중이에요"};
+    fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(c=>{
+      vbtns.forEach(a=>{const u=c.videos&&c.videos[a.dataset.video];if(u){a.href=direct(u);a.classList.remove("off")}else off(a)});
+    }).catch(()=>vbtns.forEach(off));
+  }
+  const toast=m=>{$("toast").textContent=m;setTimeout(()=>$("toast").textContent="",2500)};
+  $("copyAll").onclick=()=>{
+    const lines=[`[${P.title}] ${$("sid").value} ${$("sname").value} (${$("sdate").value})`];
+    fields().forEach(el=>{if(!el.id||["sid","sname","sdate"].includes(el.id)||live(el))return;
+      const label=el.getAttribute("aria-label")||el.id;
+      const v=el.type==="checkbox"?(el.checked?"예":"아니오"):el.value;if(v==="")return;lines.push(`${label}: ${v}`)});
+    lines.push("자기평가: "+P.selfItems.map((t,i)=>(store["self"+i]||0)+"점").join(", "));
+    const text=lines.join("\n");
+    const fallback=()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했어요")}catch(e){toast("복사가 안 되면 직접 선택해 주세요")}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(()=>toast("복사했어요. 제출 칸에 붙여 넣으세요"),fallback)}catch(e){fallback()}
+  };
+  let armed=false;
+  $("clearAll").onclick=()=>{
+    if(!armed){armed=true;$("clearAll").textContent="한 번 더 누르면 지워져요";setTimeout(()=>{armed=false;$("clearAll").textContent="모두 지우기"},3000);return}
+    Object.keys(store).forEach(k=>delete store[k]);save();
+    fields().forEach(el=>{if(live(el))return;el.type==="checkbox"?el.checked=false:el.value="";el.classList.remove("ok","no-")});
+    document.querySelectorAll(".result[id]").forEach(r=>r.textContent="");paintStars();if(P.change)P.change("*");
+    armed=false;$("clearAll").textContent="모두 지우기";toast("모두 지웠어요");
+  };
+  $("pdfBtn").onclick=async()=>{
+    const btn=$("pdfBtn");btn.disabled=true;btn.textContent="PDF 만드는 중…";
+    const who=[$("sid").value.trim(),$("sname").value.trim()].filter(Boolean).join("_")||"학습지";
+    const opt={margin:[10,8,10,8],filename:`${who}_${P.file}.pdf`,image:{type:"jpeg",quality:0.92},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,onclone:doc=>{
+        doc.body.classList.add("pdfmode");
+        doc.querySelectorAll("input").forEach(i=>{const o=document.getElementById(i.id);if(!o)return;if(i.type==="checkbox")i.checked=o.checked;else{i.value=o.value;i.setAttribute("value",o.value)}});
+        doc.querySelectorAll("textarea").forEach(t=>{const o=document.getElementById(t.id);const d=doc.createElement("div");d.className="ta-print";d.textContent=(o?o.value:t.value)||" ";t.replaceWith(d)});
+        doc.querySelectorAll("select").forEach(s=>{const o=document.getElementById(s.id);const sp=doc.createElement("span");sp.className="sel-print";sp.textContent=(o?o.value:s.value)||"(선택 안 함)";s.replaceWith(sp)});
+      }},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+      pagebreak:{mode:["css","legacy"],avoid:[".q",".concept",".link","tr",".act-h",".scene",".tip",".sim",".fr"]}};
+    try{
+      if(!window.html2pdf)throw new Error("no lib");
+      const sy=window.scrollY;window.scrollTo(0,0);
+      await html2pdf().set(opt).from(document.querySelector(".sheet")).save();
+      window.scrollTo(0,sy);toast("PDF를 내려받았어요");
+    }catch(e){toast("인쇄 창에서 'PDF로 저장'을 골라 주세요");try{window.print()}catch(_){}}
+    finally{btn.disabled=false;btn.textContent="PDF로 내려받기"}
+  };
+})();
+</script>
+
+</body>
+</html>

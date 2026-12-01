@@ -89,6 +89,13 @@ h1 .en{display:block;font-size:.4em;color:var(--blue-deep);text-shadow:none;lett
 .quest .go::before{content:"▶ ";color:var(--pink)}
 .locked{display:flex;gap:12px;align-items:center;padding:10px 18px;color:#7d93a6;font-size:.85rem;border:4px dashed #bcd3e2}
 
+.window.od .titlebar{background:var(--blue-deep)}
+.window.od .quest{box-shadow:0 -4px 0 0 var(--line),0 4px 0 0 var(--line),-4px 0 0 0 var(--line),4px 0 0 0 var(--line),6px 10px 0 0 var(--blue)}
+.window.od .quest .no{background:var(--blue-deep)}
+.window.od .quest:hover{background:#e6f2fb}
+.window.od .quest .go::before{color:var(--blue)}
+.window.od .intro{margin:0;padding:16px 20px 0;font-size:.85rem}
+.window.od .intro b{color:var(--brown)}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0 20px 20px;font-size:.82rem}
 .tips div{background:var(--white);padding:10px 12px;border-left:4px solid var(--blue)}
 .tips b{color:var(--brown)}
@@ -171,6 +178,47 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
       <div><b>저장</b> <br>적은 답은 이 브라우저에 자동으로 저장돼요.</div>
       <div><b>제출</b> <br>다 풀면 맨 아래 'PDF로 내려받기'를 눌러요.</div>
       <div><b>준비물</b> <br>Orange3 프로그램</div>
+    </div>
+  </section>
+
+
+  <section class="window od" aria-labelledby="od-title">
+    <div class="titlebar"><span id="od-title">객체 탐지 프로젝트 · Roboflow</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <p class="intro"><b>준비 1장 + 학습지 3장</b> Roboflow에 가입하고 직캠 AI로 데이터 만들기·학습·평가를 익힌 뒤, 같은 방법으로 지화 단어를 읽는 AI를 만들어요.</p>
+    <ul class="menu">
+      <li>
+        <a class="quest" href="roboflow0.html">
+          <span class="no">0</span>
+          <span class="t"><b>Roboflow 가입하고 둘러보기</b><span>가입 · 워크스페이스 만들기 · 메뉴 둘러보기 · 크레딧과 데이터 약속</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+      <li>
+        <a class="quest" href="worksheet4.html">
+          <span class="no">1</span>
+          <span class="t"><b>아이유를 따라가자! 직캠 AI의 데이터 만들기</b><span>객체 탐지 모델의 원리 · 영상에서 사진 뽑기 · Annotation · Train/Valid/Test</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+      <li>
+        <a class="quest" href="worksheet5.html">
+          <span class="no">2</span>
+          <span class="t"><b>직캠 AI 학습시키고 평가하기</b><span>과적합 · 신뢰도 기준 · 오탐·미탐 · Precision·Recall · 화면 자르기 에이전트</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+      <li>
+        <a class="quest" href="worksheet6.html">
+          <span class="no">3</span>
+          <span class="t"><b>손 모양으로 단어를 말하는 AI 만들기</b><span>지화 5클래스 탐지 · x좌표로 단어 만들기 · Confusion Matrix</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+    </ul>
+    <div class="tips">
+      <div><b>준비물</b> <br>Roboflow 계정 (0번에서 가입)</div>
+      <div><b>영상</b> <br>학습지 안의 버튼으로 내려받아요.</div>
+      <div><b>제출</b> <br>맨 아래 'PDF로 내려받기'를 눌러요.</div>
     </div>
   </section>
 

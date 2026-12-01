@@ -19,6 +19,10 @@
 4. **『도덕적인 AI』 찬반 토론** (선생님 전용 `debate.html`, 학생용 투표함 `vote.html`)
    Padlet 독서토론에서 고른 주제 4개(안전·프라이버시·공정성·책임)의 찬반 논거와 1:1 토론 순서 타이머입니다. 학생은 `vote.html`에서 원하는 주제·입장을 투표하고, 결과는 구글 시트(`apps-script/vote.gs`)에 쌓입니다. 학생 첫 화면의 '토론' 칸(수행 아래)은 늘 보이고, 투표를 받을지는 `config.json`의 `published.vote`, 시트 주소는 `voteUrl`로 정하며 선생님 화면에서 바꿉니다. 논제 문장을 고치면 `debate.html`과 `vote.html` 두 곳을 함께 고쳐야 합니다(학생 화면에 논거가 새지 않도록 따로 둠).
 
+5. **객체 탐지 프로젝트 · Roboflow** (`roboflow0.html`, `worksheet4.html`, `worksheet5.html`, `worksheet6.html`)
+   0번 Roboflow 가입·둘러보기 → 1번 직캠 AI 데이터 만들기(객체 탐지 모델의 원리, Annotation, Train/Valid/Test) → 2번 직캠 AI 학습·평가(과적합, 신뢰도 기준, Precision·Recall, 화면 자르기 에이전트) → 3번 지화 단어 AI(5클래스 탐지, x좌표로 단어 만들기, Confusion Matrix). 1~3번은 맨 위 읽기 자료와 맨 아래 읽기 확인 퀴즈가 있습니다. 파란 모눈종이 디자인으로 Orange3 학습지와 구분합니다.
+   학습지의 영상 내려받기 버튼은 `config.json`의 `videos.train`(1번, 학습용 뮤직비디오)과 `videos.test`(2번, 10초 시험용 영상)에 넣은 주소로 연결됩니다. 구글 드라이브 공유 링크를 넣으면 바로 받기 주소로 바뀌며, 비워 두면 '선생님이 링크를 준비 중이에요'가 뜹니다. 영상은 저작권 때문에 저장소에 올리지 않고, 학교 계정에만 공유한 드라이브에 둡니다.
+
 ## 파일
 
 - `index.html` 첫 화면 (학습지 목록)
