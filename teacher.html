@@ -157,6 +157,27 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     </div>
   </section>
 
+  <section class="window" aria-labelledby="t5">
+    <div class="titlebar" id="t5">객체 탐지 수업 영상 링크</div>
+    <div class="body">
+      <div class="row pub">
+        <span class="no alt">영상</span>
+        <div><b>학생 내려받기 버튼에 연결할 영상</b><small id="vidState">확인 중…</small></div>
+        <div style="grid-column:1/-1;display:grid;gap:8px">
+          <ol class="how">
+            <li>영상을 구글 드라이브에 올리고 [공유] → 일반 액세스를 ‘학교(조직) 안의 사용자’로 정합니다. 공식 뮤직비디오라 '링크가 있는 모든 사용자'로 열지 않아요.</li>
+            <li>[링크 복사]로 얻은 주소를 아래 칸에 붙여 넣고 '링크 저장'을 누릅니다. 학습지가 바로 받기 주소로 바꿔 줘요.</li>
+          </ol>
+          <label>학습용 영상 (학습지 1 · ‘너랑 나’ 뮤직비디오)<input type="text" id="vidTrain" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
+          <label>시험용 영상 (학습지 2 · 10초 클립)<input type="text" id="vidTest" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
+          <div class="inline"><button type="button" class="primary" id="vidSave">링크 저장</button></div>
+          <p class="pubmsg" id="vidMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="note">칸을 비우고 저장하면 학생 화면의 버튼이 회색으로 바뀌고 '선생님이 링크를 준비 중이에요'가 떠요.</p>
+    </div>
+  </section>
+
   <section class="window" aria-labelledby="t3">
     <div class="titlebar" id="t3">GitHub 연결</div>
     <div class="body">
@@ -260,6 +281,10 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     $("voteBtn").textContent=on?"투표함 닫기":"투표함 열기";$("voteBtn").classList.toggle("on",on);
     $("voteUrlState").textContent=cfg.voteUrl?"연결됨 · "+cfg.voteUrl.replace(/^https:\/\/script\.google\.com\/macros\/s\//,"…/").slice(0,40)+"…":"아직 연결 안 됨 (아래 순서대로 한 번만 설정)";
     if(cfg.voteUrl&&!$("voteUrl").value)$("voteUrl").value=cfg.voteUrl;
+    const v=cfg.videos||{};
+    $("vidState").textContent=`학습용 ${v.train?"연결됨":"없음"} · 시험용 ${v.test?"연결됨":"없음"}`;
+    if(v.train&&!$("vidTrain").value)$("vidTrain").value=v.train;
+    if(v.test&&!$("vidTest").value)$("vidTest").value=v.test;
   }
   async function readCfg(t){
     if(t){const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+t},cache:"no-store"});
@@ -291,6 +316,14 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     const ok=await update(c=>{if(u)c.voteUrl=u;else delete c.voteUrl},u?"토론 투표함 연결 주소 저장":"토론 투표함 연결 해제",$("voteUrlMsg"));
     if(ok)$("voteUrlMsg").textContent=u?"저장했어요. 1~2분 뒤부터 학생 투표가 이 시트로 들어가요.":"연결을 지웠어요.";
     $("voteUrlSave").disabled=false;
+  };
+  $("vidSave").onclick=async()=>{
+    const tr=$("vidTrain").value.trim(),te=$("vidTest").value.trim();
+    if([tr,te].some(u=>u&&!/^https:\/\//.test(u))){$("vidMsg").textContent="주소는 https://로 시작해야 해요.";return}
+    $("vidSave").disabled=true;$("vidMsg").textContent="저장하는 중…";
+    const ok=await update(c=>{c.videos={train:tr,test:te}},"객체 탐지 수업 영상 링크 저장",$("vidMsg"));
+    if(ok)$("vidMsg").textContent="저장했어요. 1~2분 뒤부터 학생 학습지의 내려받기 버튼에 연결돼요.";
+    $("vidSave").disabled=false;
   };
   (async()=>{try{cfg=(await readCfg(tok())).cfg}catch(e){try{cfg=(await readCfg("")).cfg}catch(e2){}}cfg.published=cfg.published||{};show();$("voteBtn").disabled=false})();
 })();
