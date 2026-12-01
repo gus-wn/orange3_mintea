@@ -310,6 +310,10 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 .reading .words span{border:1px solid var(--rule);border-radius:2px;padding:0 8px;background:var(--orange-soft);color:var(--teal)}
 .rq ol{margin:0;padding-left:1.4em;display:grid;gap:12px}
 .rq li p{margin-bottom:4px}
+/* 캡처 위 번호 표시 */
+.figmark{position:relative;display:block}
+.figmark .mk{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:var(--hand);font-size:1rem;box-shadow:0 0 0 3px #fff}
+.fig.small{max-width:360px}
 </style>
 </head>
 <body>
@@ -516,13 +520,13 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <section class="act" id="a2">
   <div class="act-h"><span class="no">활동 1</span><h2>프로젝트 만들고 영상에서 사진 뽑기</h2><span class="tool">15분 · Roboflow</span></div>
   <ol class="steps">
-    <li><a href="https://app.roboflow.com/" target="_blank" rel="noopener">Roboflow</a>에 로그인하고 Workspace에서 <b>New Project → Object Detection</b>을 고릅니다. 프로젝트 이름은 자유롭게 정해요. (예: Object_Detection_IU)</li>
+    <li><a href="https://app.roboflow.com/" target="_blank" rel="noopener">Roboflow</a>에 로그인하고 <b>Projects → + New Project</b>를 누릅니다. 이름을 적고(예: Object_Detection_IU), Visibility는 <b>Private</b>, Project Type은 <b>Object Detection</b>을 고른 뒤 <b>Create Private Project</b>를 누릅니다. (학습지 0의 활동 4)</li>
     <li>아래 버튼으로 학습용 영상을 내려받아 <b>Upload Data</b>에 올리고, 프레임 추출 간격을 <b>1초에 1장</b>으로 정합니다. 4분 16초 영상이라 약 250장이 뽑혀요.</li>
     <li>뽑힌 사진 중에서 <b>구도·거리·배경이 서로 다른</b> 장면을 골라 저장합니다.</li>
   </ol>
 <p class="vdl"><a class="dl" data-video="train" href="#" target="_blank" rel="noopener">학습용 영상 내려받기 ↓</a> <span class="result">‘너랑 나’ 뮤직비디오 · 4분 16초 · 1920×1080 · 약 134MB</span><span class="result vmsg"></span></p>
   <div class="figs">
-    <div class="shot">[캡처 넣을 자리] New Project → Object Detection</div>
+    <figure class="fig"><img src="img/rf-new-project.jpg" alt="Roboflow 새 프로젝트 만들기 화면"><figcaption>[그림] 새 프로젝트: 이름 · Private · Object Detection</figcaption></figure>
     <div class="shot">[캡처 넣을 자리] 영상 업로드 · 1초당 1프레임</div>
   </div>
   <p class="tip"><b>자료 사용</b> 이 영상은 수업 시간 실습용으로만 써요. 영상과 뽑은 사진을 다른 곳에 올리거나 공유하지 않고, 수업이 끝나면 지워요.</p>
