@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roboflow 가입하고 둘러보기</title>
+<link rel="icon" href="img/mingti-pixel.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:"BM Kkubulim";src:url("fonts/BMKkubulim.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+@font-face{font-family:"ChosunMyungjoEmbed";src:url("fonts/ChosunilboMyungjo.woff") format("woff");font-display:swap}
+@font-face{font-family:"KkubulimLocal";src:local("꾸불림체"),local("꾸불림"),local("Kkubulim")}
+/* Layout: 1·2번 학습지와 같은 A4 종이 한 장. 객체 탐지 3부작(4·5·6)이 같은 스타일을 쓴다. */
+:root{
+  color-scheme:light;
+  --desk:#e4e8eb; --paper:#ffffff; --ink:#1c2830; --muted:#5f6d75; --rule:#cfd7dc;
+  --orange:#d4621a; --orange-soft:#fdeee3; --teal:#17697a; --teal-soft:#e2f0f2;
+  --ok-soft:#e5f3e8; --no-soft:#fbe7e1; --memo:#fff7d6;
+  --w-data:#f6b26b; --w-vis:#f4a6a6; --w-model:#e8a3d6; --w-eval:#9fd8e0;
+  --hand:"BM Kkubulim","꾸불림체","Gaegu","ChosunMyungjoEmbed",cursive;
+  --serif:"조선일보명조","Chosunilbo_myungjo","ChosunMyungjoEmbed","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(env(safe-area-inset-top,0px) + 28px) calc(env(safe-area-inset-bottom,0px) + 64px)}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:0 1px 3px rgba(20,30,40,.12),0 12px 32px rgba(20,30,40,.08);padding:clamp(20px,5vw,56px);display:grid;gap:44px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;margin:0;text-wrap:balance;line-height:1.25}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--teal-soft);color:var(--teal);padding:0 5px;border-radius:3px}
+a{color:var(--teal)}
+
+.head{display:grid;gap:18px;border-bottom:3px double var(--ink);padding-bottom:22px}
+.course{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.home{color:var(--teal);text-decoration:none;font-family:var(--hand);font-size:1.05rem}
+.home:hover{text-decoration:underline}
+.head h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+.head h1 small{display:block;font-size:.5em;color:var(--orange);margin-bottom:4px}
+.idrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.idrow label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:8px;font-size:.92rem}
+.idrow input{border:0;border-bottom:1.5px solid var(--ink);font:inherit;font-family:var(--hand);font-size:1.2rem;padding:0 4px;min-width:0;background:transparent;color:var(--ink)}
+.goals{background:var(--orange-soft);border-radius:6px;padding:14px 18px;display:grid;gap:6px}
+.goals b{font-family:var(--hand);font-size:1.2rem;color:var(--orange)}
+.goals ul{margin:0;padding-left:1.2em}
+
+.act{display:grid;gap:16px}
+.act-h{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;flex-wrap:wrap}
+.act-h .no{font-family:var(--hand);font-size:1.05rem;color:#fff;background:var(--orange);padding:0 12px;border-radius:999px;white-space:nowrap}
+.act-h h2{font-size:1.65rem}
+.act-h .tool{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.read{display:grid;gap:10px}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:6px}
+ol.steps li::marker{font-family:var(--hand);color:var(--orange);font-weight:700}
+.q{display:grid;gap:10px;padding:14px 0 4px;border-top:1px dashed var(--rule)}
+.q .qt{font-weight:700}
+.q .qt::before{content:attr(data-n);font-family:var(--hand);color:var(--orange);font-size:1.25rem;margin-right:6px}
+textarea{width:100%;min-height:92px;font:inherit;font-family:var(--hand);font-size:1.2rem;line-height:32px;padding:0 8px;border:1px solid var(--rule);border-radius:4px;resize:vertical;color:var(--ink);
+  background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px),var(--paper);background-attachment:local}
+input.blank{font:inherit;font-family:var(--hand);font-size:1.2rem;width:7em;max-width:100%;border:0;border-bottom:1.5px solid var(--ink);text-align:center;background:transparent;color:var(--ink);padding:0 4px}
+select{font:inherit;font-size:.92rem;padding:3px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);max-width:100%}
+textarea:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ok{background:var(--ok-soft)!important}
+.no-{background:var(--no-soft)!important}
+.check{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-family:var(--hand);font-size:1.1rem;padding:2px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+button.pdf{background:var(--orange);border-color:var(--orange);color:#fff}
+button.pdf:hover{background:#b8520f;border-color:#b8520f}
+button:disabled{opacity:.6;cursor:wait}
+.result{font-size:.9rem;color:var(--muted)}
+details.hint{background:var(--memo);border-radius:4px;padding:8px 14px;font-size:.92rem}
+details.hint summary{cursor:pointer;font-family:var(--hand);font-size:1.1rem;color:var(--orange)}
+details.hint[open] summary{margin-bottom:6px}
+.tick{display:grid;gap:6px}
+.tick label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tick input{accent-color:var(--orange);margin-top:6px;width:18px;height:18px;flex:none}
+
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{background:#f2f5f7;font-weight:700;font-size:.82rem}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td input.blank{width:5.5em}
+.tag{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+
+.concept{border:1.5px solid var(--teal);border-radius:6px;padding:16px 18px;display:grid;gap:10px}
+.concept h3{font-size:1.35rem;color:var(--teal)}
+
+/* 오렌지3 화면 그림 */
+.mock{border:1px solid var(--rule);border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.78rem}
+.mock .bar{background:#eef1f3;padding:4px 10px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.mock .body{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);min-height:230px}
+.mock .pal{background:#f7f8f9;border-right:1px solid var(--rule);padding:8px;display:grid;gap:4px;align-content:start}
+.mock .pal div{padding:3px 8px;border-radius:3px;display:flex;align-items:center;gap:6px}
+.mock .pal i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mock .canvas{position:relative;background:radial-gradient(#e3e8eb 1px,transparent 1.2px) 0 0/14px 14px;padding:10px;min-width:0}
+.mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--hand);font-size:1rem;font-weight:700}
+.flow{overflow-x:auto}
+.flow svg{display:block;min-width:520px;width:100%;height:auto}
+.flow text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+
+.fig{margin:0;display:grid;gap:6px;min-width:0}
+.fig img{width:100%;max-width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:4px}
+.fig figcaption{font-size:.8rem;color:var(--muted)}
+.fig.narrow{max-width:520px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}
+code{overflow-wrap:anywhere}
+a.dl{display:inline-block;font-family:var(--hand);font-size:1.15rem;color:#fff;background:var(--teal);padding:4px 18px;border-radius:999px;text-decoration:none}
+a.dl:hover{background:#0f5361}
+.pdfmode a.dl{background:none;color:var(--teal);padding:0}
+ul.plain{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.tip{background:var(--memo);border-radius:4px;padding:10px 14px;font-size:.95rem}
+.tip b:first-child{font-family:var(--hand);color:var(--orange);font-weight:400;font-size:1.1rem;margin-right:6px}
+.self{display:grid;gap:8px}
+.self .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding-bottom:6px}
+.stars{display:flex;gap:2px}
+.stars button{border:0;padding:0 2px;font-size:1.5rem;line-height:1;color:var(--rule);background:none}
+.stars button.on{color:var(--orange)}
+.stars button:hover{background:none;color:var(--orange)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:3px double var(--ink);padding-top:16px;font-size:.82rem;color:var(--muted)}
+.foot .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{font-family:var(--hand);font-size:1.1rem;color:#2c7a3f}
+
+.pdfmode .sheet{box-shadow:none;border-radius:0}
+.pdfmode .check,.pdfmode .foot .btns,.pdfmode details.hint,.pdfmode .home,.pdfmode .copyurl{display:none!important}
+.ta-print{min-height:64px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--hand);font-size:1.2rem;line-height:32px;padding:4px 10px;border:1px solid var(--rule);border-bottom:2px solid var(--ink);border-radius:4px;background:#fff}
+.sel-print{font-family:var(--hand);font-size:1.15rem;border-bottom:1.5px solid var(--ink);padding:0 6px}
+@media (max-width:640px){
+  .idrow{grid-template-columns:minmax(0,1fr)}
+  .act-h .tool{margin-left:0;width:100%}
+  .mock .body{grid-template-columns:minmax(0,1fr)}
+  .mock .pal{border-right:0;border-bottom:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ── 객체 인식 학습지 전용 ── */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.road a{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;background:var(--paper)}
+.road a:hover{background:var(--orange-soft)}
+.road b{font-family:var(--hand);font-weight:400;font-size:1.25rem;color:var(--orange)}
+.road span{font-size:.85rem}
+.road small{font-size:.75rem;color:var(--muted)}
+.lesson-h{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 18px;flex-wrap:wrap}
+.lesson-h b{font-family:var(--hand);font-weight:400;font-size:1.5rem}
+.lesson-h span{font-size:.88rem;opacity:.85}
+.lesson-h em{margin-left:auto;font-style:normal;font-family:var(--hand);font-size:1.05rem;background:var(--orange);padding:0 12px;border-radius:999px}
+.keyq{border-left:5px solid var(--orange);background:var(--orange-soft);padding:10px 16px;border-radius:0 6px 6px 0;font-weight:700}
+.keyq::before{content:"핵심 질문 ";font-family:var(--hand);font-weight:400;color:var(--orange);font-size:1.1rem}
+
+/* 사진 흉내: 손 카드 */
+.scene{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.scene .bar{background:#eef1f3;padding:4px 10px;color:var(--muted);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.78rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stage{position:relative;height:200px;background:linear-gradient(#f4efe6,#ebe3d4)}
+.hand{position:absolute;bottom:22px;width:15%;height:62%;display:grid;place-items:center;font-size:clamp(2rem,6vw,3.2rem);filter:grayscale(.15);transition:left .5s ease}
+.hand .jm{position:absolute;bottom:-20px;font-family:var(--hand);font-size:1rem;color:var(--muted)}
+.box{position:absolute;inset:-6px;border:3px solid var(--c,#d4621a);border-radius:3px;pointer-events:none}
+.box i{position:absolute;left:-3px;top:-24px;background:var(--c,#d4621a);color:#fff;font-style:normal;font-family:var(--mono);font-size:.72rem;padding:1px 6px;white-space:nowrap;border-radius:3px 3px 0 0}
+.box.off{display:none}
+.cls-label{position:absolute;inset:12px;display:grid;place-items:start;pointer-events:none}
+.cls-label span{background:var(--teal);color:#fff;font-family:var(--mono);font-size:.85rem;padding:3px 10px;border-radius:3px}
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.versus .cap{font-size:.85rem;color:var(--muted);padding:6px 10px}
+.versus .cap b{color:var(--ink)}
+
+/* 단어 만들기 시뮬레이터 */
+.sim{border:1.5px solid var(--teal);border-radius:6px;padding:16px;display:grid;gap:14px}
+.sim h3{color:var(--teal);font-size:1.35rem}
+.sim .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem}
+.sim .ctrl label{display:flex;gap:6px;align-items:center}
+.sim input[type=range]{accent-color:var(--teal);width:150px}
+.sim input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+.out{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.95rem}
+.out .word{font-family:var(--hand);font-size:2.2rem;line-height:1;color:var(--teal);background:var(--teal-soft);padding:6px 18px;border-radius:6px;min-width:3em;text-align:center}
+.out .order{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+tr.drop td{color:#a3adb3;text-decoration:line-through}
+
+pre.yolo{margin:0;font-family:var(--mono);font-size:.95rem;background:#1c2830;color:#e8eef1;padding:12px 16px;border-radius:6px;overflow-x:auto}
+pre.yolo .hl{color:#f6b26b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+
+.cases td:first-child{font-weight:700}
+.cases input[type=checkbox]{accent-color:var(--orange);width:18px;height:18px}
+.cases input.blank{width:6em}
+.err td:first-child{width:60%}
+.verify input.blank{width:100%;text-align:left}
+.verdict{font-family:var(--hand);font-size:1.2rem;color:var(--teal);min-height:1.6em}
+.shot{border:2px dashed var(--rule);border-radius:6px;padding:26px 14px;text-align:center;color:var(--muted);font-size:.85rem;background:#fafbfc}
+.plan{display:grid;gap:12px}
+.plan label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.plan input.line{font:inherit;font-family:var(--hand);font-size:1.2rem;border:0;border-bottom:1.5px solid var(--ink);padding:0 4px;background:transparent;color:var(--ink)}
+.plan .two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pdfmode .road{display:none}
+@media (max-width:640px){
+  .road,.versus,.plan .two{grid-template-columns:minmax(0,1fr)}
+  .lesson-h em{margin-left:0}
+  .stage{height:170px}
+}
+/* ── 3장 공통 추가 ── */
+.link{border:1.5px dashed var(--teal);border-radius:6px;padding:12px 16px;display:grid;gap:8px;background:#f6fbfc}
+.link .from{font-family:var(--hand);color:var(--teal);font-size:1.15rem}
+.link .from::before{content:"↺ ";}
+.series{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem}
+.series a,.series span{border:1.5px solid var(--rule);border-radius:999px;padding:2px 12px;text-decoration:none;color:var(--muted)}
+.series .now{border-color:var(--orange);background:var(--orange-soft);color:var(--orange);font-weight:700}
+.match td:first-child{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fr{border:1.5px solid var(--rule);border-radius:6px;padding:8px 10px;display:grid;gap:2px;font-size:.85rem;background:#fff}
+.fr .ic{font-size:1.6rem;line-height:1.2}
+.fr .cf{font-family:var(--mono)}
+.fr.on{border-color:var(--teal);background:var(--teal-soft)}
+.fr.on .st::before{content:"■ 박스 그림";color:var(--teal);font-weight:700}
+.fr:not(.on) .st::before{content:"□ 박스 없음";color:var(--muted)}
+.cmx{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:4px;max-width:440px;font-size:.88rem}
+.cmx div{padding:8px 10px;border-radius:4px;background:#f2f5f7;text-align:center}
+.cmx .h{background:none;font-weight:700;font-size:.8rem;color:var(--muted)}
+.cmx .tp{background:var(--ok-soft)} .cmx .fp,.cmx .fn{background:var(--no-soft)}
+.cmx b{display:block;font-family:var(--mono);font-size:1.3rem}
+.metric{display:flex;flex-wrap:wrap;gap:10px}
+.metric div{border:1.5px solid var(--teal);border-radius:6px;padding:6px 14px;min-width:130px}
+.metric span{font-size:.8rem;color:var(--muted);display:block}
+.metric b{font-family:var(--mono);font-size:1.4rem;color:var(--teal)}
+.cm5 td,.cm5 th{text-align:center;font-family:var(--mono)}
+.cm5 td.hot{background:var(--no-soft);font-weight:700}
+.cm5 td.diag{background:var(--ok-soft)}
+pre.code{margin:0;font-family:var(--mono);font-size:.82rem;background:#1c2830;color:#e8eef1;padding:12px 16px;border-radius:6px;overflow-x:auto;white-space:pre}
+.pdfmode .series{display:none}
+.vdl{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.vdl a.dl.off{background:#b8c4ca;pointer-events:none}
+
+/* ── 객체 탐지 테마: 모눈종이 · 얇은 선 · 파란색 한 계열 (Orange3 학습지의 주황과 구분) ── */
+:root{
+  --desk:#edf3f9; --ink:#1f3347; --muted:#64788b; --rule:#d5e1ec;
+  --orange:#2f6fb0; --orange-soft:#e7f0fa;   /* 주 포인트: 파랑 */
+  --teal:#1f4f80; --teal-soft:#e3ecf6;       /* 보조: 남색 */
+  --sky:#8fbbe6; --sky-soft:#eef5fc;         /* 장식: 하늘 */
+  --memo:#f2f7fd; --ok-soft:#e3f0fb; --no-soft:#fbe9ec;
+  --grid:rgba(47,111,176,.08); --grid2:rgba(47,111,176,.15);
+}
+body{background-color:var(--desk);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:18px 18px}
+.sheet{border-radius:2px;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(20,40,70,.06);
+  background-color:#fff;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:12px 12px,12px 12px,60px 60px,60px 60px;background-position:-1px -1px}
+.head{border-bottom:1px solid var(--ink);padding-bottom:20px;position:relative}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--ink)}
+.head h1{color:var(--teal)}
+.head h1 small{color:var(--orange);letter-spacing:.02em}
+.head h1 small::before{content:"OBJECT DETECTION · ";font-family:var(--mono);font-size:.62em;color:var(--sky);letter-spacing:.08em;vertical-align:middle}
+.home{color:var(--orange)}
+.goals{background:var(--orange-soft);border:1px solid #c9dcef;border-radius:2px}
+.goals b{color:var(--orange)}
+.act-h{border-bottom:1px solid var(--ink)}
+.act-h .no{background:none;color:var(--orange);border:1px solid var(--orange);border-radius:2px;padding:0 10px;font-size:1rem}
+.act-h h2{font-size:1.55rem;color:var(--teal)}
+ol.steps li::marker{color:var(--orange)}
+.lesson-h{background:none;color:var(--ink);border:1px solid var(--ink);border-left:6px solid var(--orange);border-radius:2px}
+.lesson-h em{background:var(--orange-soft);color:var(--orange)}
+.keyq{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 2px 2px 0}
+.keyq::before{color:var(--orange)}
+.concept{border:1px solid var(--teal);border-radius:2px;background:rgba(227,236,246,.6)}
+.concept h3{color:var(--teal)}
+.link{border:1px dashed var(--orange);border-radius:2px;background:rgba(238,245,252,.8)}
+.link .from{color:var(--orange)}
+.tip{border-radius:2px;border-left:3px solid var(--sky);background:var(--sky-soft)}
+.tip b:first-child{color:var(--orange)}
+details.hint{border-radius:2px;border:1px solid #cfe0f1;background:var(--sky-soft)}
+details.hint summary{color:var(--orange)}
+.q{border-top:1px dashed var(--rule)}
+.q .qt::before{color:var(--orange)}
+.tbl,.scene,.sim,.shot{border-radius:2px}
+.tbl{border-color:var(--rule);background:#fff}
+th{background:#f1f6fb}
+.sim{border:1px solid var(--teal);background:#fff}
+.sim h3{color:var(--teal)}
+textarea{border-radius:2px;background-color:rgba(255,255,255,.85)}
+button{border-width:1px}
+button.pdf{background:var(--orange);border-color:var(--orange)}
+button.pdf:hover{background:#255a90;border-color:#255a90}
+a.dl{background:var(--teal);border-radius:2px}
+a.dl:hover{background:#163c63}
+.series .now{border-color:var(--orange);background:var(--orange-soft);color:var(--orange)}
+.series a,.series span{border-width:1px;border-radius:2px}
+.road a{border-width:1px;border-radius:2px}
+.foot{border-top:1px solid var(--ink)}
+.metric div{border-width:1px;border-radius:2px}
+.metric b,.verdict,.out .word{color:var(--teal)}
+pre.code,pre.yolo{border-radius:2px;background:#1f3347}
+.stars button.on{color:var(--orange)}
+.toast{color:var(--orange)}
+.pdfmode .sheet{background-image:none;border:0}
+/* 모델 설명용 */
+.iou{display:grid;gap:10px}
+.iou svg{width:100%;max-width:460px;height:auto;border:1px solid var(--rule);border-radius:2px;background:#fff}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow4 div{border:1px solid var(--rule);border-top:3px solid var(--orange);border-radius:2px;background:#fff;padding:8px 10px;font-size:.86rem;display:grid;gap:4px}
+.flow4 div::before{counter-increment:f;content:"STEP " counter(f);font-family:var(--mono);font-size:.72rem;color:var(--orange)}
+.flow4 b{color:var(--teal)}
+@media (max-width:640px){.flow4{grid-template-columns:minmax(0,1fr)}}
+/* 읽기 자료 */
+.reading{border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:2px;background:#fff;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.reading .kicker{font-family:var(--mono);font-size:.75rem;color:var(--orange);letter-spacing:.08em}
+.reading h2{font-size:1.7rem;color:var(--teal)}
+.reading h4{margin:6px 0 0;font-size:1.02rem;color:var(--orange)}
+.reading p{text-indent:1em;line-height:1.95}
+.reading .words{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem}
+.reading .words span{border:1px solid var(--rule);border-radius:2px;padding:0 8px;background:var(--orange-soft);color:var(--teal)}
+.rq ol{margin:0;padding-left:1.4em;display:grid;gap:12px}
+.rq li p{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="head">
+  <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>Roboflow 준비</span></div>
+  <nav class="series" aria-label="객체 탐지 학습지"><span class="now">0 Roboflow 시작하기</span><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 학습·평가</a><a href="worksheet6.html">3 지화 단어 AI</a></nav>
+  <h1><small>활동 학습지 0 · 준비하기</small>Roboflow<br>가입하고 둘러보기</h1>
+  <div class="idrow">
+    <label for="sid">학번 <input id="sid" autocomplete="off"></label>
+    <label for="sname">이름 <input id="sname" autocomplete="off"></label>
+    <label for="sdate">날짜 <input id="sdate" autocomplete="off"></label>
+  </div>
+  <div class="goals">
+    <b>학습 목표</b>
+    <ul>
+      <li>Roboflow에 가입하고 내 워크스페이스를 만들 수 있다.</li>
+      <li>Roboflow의 주요 메뉴와 크레딧(사용량)의 뜻을 알고, 데이터를 안전하게 다루는 약속을 지킬 수 있다.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="act" id="a0">
+  <div class="act-h"><span class="no">생각 열기</span><h2>Roboflow는 무엇일까?</h2></div>
+  <div class="read">
+    <p><b>Roboflow</b>는 컴퓨터 비전 프로젝트에 필요한 일, 곧 <b>데이터 모으기·관리 → 정답 상자 그리기(어노테이션) → 전처리 → 모델 학습 → 결과 확인(배포)</b>을 한곳에서 할 수 있는 웹 서비스예요. 복잡한 프로그램 설치나 코딩 없이도 객체 탐지 AI를 처음부터 끝까지 만들어 볼 수 있어요.</p>
+  </div>
+  <div class="link">
+    <span class="from">학습지 0 · Orange3 설치하기</span>
+    <p>Orange3는 컴퓨터에 프로그램을 <b>내려받아 설치</b>했어요. Roboflow는 <b>웹 브라우저에서 바로</b> 써요. 학습도 Roboflow의 클라우드 컴퓨터가 해 주기 때문에, 우리 컴퓨터 성능이 낮아도 괜찮아요.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>준비물</th><th>확인</th></tr></thead>
+    <tbody>
+      <tr><td>인터넷이 되는 컴퓨터 (크롬 또는 엣지 최신 버전)</td><td><input type="checkbox" id="pr1" aria-label="컴퓨터 준비"></td></tr>
+      <tr><td>로그인할 구글 계정 또는 이메일 주소</td><td><input type="checkbox" id="pr2" aria-label="계정 준비"></td></tr>
+      <tr><td>설치할 프로그램</td><td><b>없음</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="q">
+    <p class="qt" data-n="Q1.">Roboflow를 쓰려면 컴퓨터에 프로그램을 설치해야 할까요?</p>
+    <p><select id="inst" data-ans="설치하지 않고 웹 브라우저에서 쓴다" aria-label="설치 필요 여부"><option value="">선택</option><option>Orange3처럼 내려받아 설치한다</option><option>설치하지 않고 웹 브라우저에서 쓴다</option></select></p>
+    <div class="check"><button type="button" data-check="inst">정답 확인</button><span class="result" id="r-inst"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a1">
+  <div class="act-h"><span class="no">활동 1</span><h2>가입하기</h2><span class="tool">10분</span></div>
+  <p><a class="dl" href="https://app.roboflow.com/" target="_blank" rel="noopener">Roboflow 열기 ↗</a> <span class="result">주소: https://app.roboflow.com</span></p>
+  <ol class="steps">
+    <li>위 버튼을 눌러 Roboflow를 엽니다. 처음이면 <b>Sign up</b>(가입) 화면이 나와요.</li>
+    <li><b>Continue with Google</b>을 눌러 구글 계정으로 가입하거나, 이메일 주소를 입력해 가입합니다.</li>
+    <li>이용 약관을 읽고 동의한 뒤, 이름을 입력합니다. 이메일로 가입했다면 받은편지함에서 <b>인증 메일</b>을 열어 확인을 눌러요.</li>
+    <li>가입 목적이나 직업을 묻는 질문이 나오면 학생(Student)·교육(Education)처럼 알맞은 것을 고릅니다.</li>
+  </ol>
+  <div class="shot">[캡처 넣을 자리] Roboflow 가입 화면 (Continue with Google)</div>
+  <p class="tip"><b>로그인이 안 되면</b> 학교 구글 계정이 외부 서비스 로그인을 막아 둔 경우가 있어요. 선생님께 알리고 안내받은 다른 방법으로 가입해요. 인증 메일이 안 오면 스팸함도 확인해요.</p>
+</section>
+
+<section class="act" id="a2">
+  <div class="act-h"><span class="no">활동 2</span><h2>워크스페이스 만들기</h2><span class="tool">10분</span></div>
+  <div class="read">
+    <p><b>워크스페이스</b>는 내 프로젝트·데이터·모델을 모아 두는 작업 공간이에요. 친구를 초대해 같은 워크스페이스에서 함께 작업할 수도 있어요. 워크스페이스마다 사용량(크레딧)이 따로 계산돼요.</p>
+  </div>
+  <ol class="steps">
+    <li>처음 로그인하면 <b>워크스페이스 이름</b>을 정하는 화면이 나와요. 선생님이 알려 준 규칙대로 이름을 지어요. (예: <code>shinwon-20801</code>)</li>
+    <li>요금제(Plan)를 고르는 화면이 나오면 <b>무료(Free)</b>를 고릅니다. <b>카드 번호 같은 결제 정보는 절대 입력하지 않아요.</b> 유료 체험을 권하는 화면이 나오면 진행하지 말고 선생님께 물어봐요.</li>
+    <li>팀원 초대 화면은 건너뛰어도 돼요. 모둠 활동을 할 때 다시 초대할 수 있어요.</li>
+    <li>선생님에게서 <b>초대 메일·링크</b>를 받았다면, 그것을 눌러 선생님 워크스페이스에 참여합니다. 참여하면 내가 할 수 있는 일(역할)이 안내돼요.</li>
+  </ol>
+  <div class="figs">
+    <div class="shot">[캡처 넣을 자리] 워크스페이스 이름 정하기</div>
+    <div class="shot">[캡처 넣을 자리] 요금제 고르기 (Free)</div>
+  </div>
+  <p class="tip"><b>이름 짓기</b> 워크스페이스·프로젝트 이름에는 실명이나 전화번호 같은 개인 정보를 넣지 않아요. 이름은 나중에 바꿀 수 있지만, 바꾸면 워크스페이스 주소도 함께 바뀌어요.</p>
+  <div class="q">
+    <p class="qt" data-n="Q2.">내가 만든 워크스페이스 이름을 적어 두세요. 다음 시간에 같은 곳으로 들어가요.</p>
+    <p class="plan"><label>워크스페이스 이름<input class="line" id="ws-name" aria-label="워크스페이스 이름" autocomplete="off"></label></p>
+  </div>
+</section>
+
+<section class="act" id="a3">
+  <div class="act-h"><span class="no">활동 3</span><h2>화면 둘러보기</h2><span class="tool">10분</span></div>
+  <div class="read"><p>로그인하면 왼쪽에 메뉴가 있어요. 메뉴 이름은 업데이트로 조금씩 바뀔 수 있으니, 비슷한 이름을 찾아보세요.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>메뉴</th><th>하는 일</th><th>언제 쓰나</th></tr></thead>
+    <tbody>
+      <tr><td><b>Projects</b> (프로젝트)</td><td>프로젝트를 만들고, 사진을 올리고, 라벨을 붙이고, 학습시키는 곳</td><td>1~3차시 내내</td></tr>
+      <tr><td><b>Universe</b></td><td>전 세계 사람들이 공개한 데이터셋과 모델을 구경하는 곳</td><td>오늘 활동 4</td></tr>
+      <tr><td><b>Workflows · Deployments</b></td><td>학습한 모델을 다른 프로그램과 연결하는 곳</td><td>이번 수업에서는 거의 안 써요</td></tr>
+      <tr><td><b>Settings → Plan &amp; Billing</b> (요금제)</td><td>내 요금제와 남은 크레딧을 확인하는 곳</td><td>학습 전에 확인</td></tr>
+    </tbody>
+  </table></div>
+  <div class="shot">[캡처 넣을 자리] Roboflow 첫 화면과 왼쪽 메뉴</div>
+  <div class="q">
+    <p class="qt" data-n="Q3.">어느 메뉴에서 할까요?</p>
+    <p>사진을 올리고 정답 상자를 그린다 → <select id="mn-1" data-ans="Projects" aria-label="사진 올리기 메뉴"><option value="">선택</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
+    <p>남은 크레딧을 확인한다 → <select id="mn-2" data-ans="Plan &amp; Billing" aria-label="크레딧 확인 메뉴"><option value="">선택</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
+    <p>다른 사람이 공개한 지화 데이터셋을 찾아본다 → <select id="mn-3" data-ans="Universe" aria-label="공개 데이터 메뉴"><option value="">선택</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
+    <div class="check"><button type="button" data-check="mn-1,mn-2,mn-3">정답 확인</button><span class="result" id="r-mn-1"></span></div>
+  </div>
+</section>
+
+<section class="act" id="a4">
+  <div class="act-h"><span class="no">활동 4</span><h2>Universe에서 다른 사람의 프로젝트 구경하기</h2><span class="tool">10분</span></div>
+  <p><a class="dl" href="https://universe.roboflow.com/" target="_blank" rel="noopener">Roboflow Universe 열기 ↗</a></p>
+  <ol class="steps">
+    <li>검색창에 <code>sign language</code>, <code>hand</code>, <code>face</code> 같은 낱말을 넣어 봅니다.</li>
+    <li>마음에 드는 객체 탐지 데이터셋 하나를 열어 <b>사진 수</b>, <b>클래스 이름</b>, <b>정답 상자가 그려진 사진</b>을 살펴봅니다.</li>
+  </ol>
+  <div class="q">
+    <p class="qt" data-n="Q4.">내가 살펴본 데이터셋을 기록해 봅시다.</p>
+    <div class="plan">
+      <label>데이터셋 이름<input class="line" id="uv-name" aria-label="데이터셋 이름"></label>
+      <div class="two">
+        <label>사진 수<input class="line" id="uv-n" aria-label="사진 수"></label>
+        <label>클래스 수<input class="line" id="uv-c" aria-label="클래스 수"></label>
+        <label>클래스 예<input class="line" id="uv-ex" aria-label="클래스 예"></label>
+      </div>
+      <label>정답 상자를 보고 든 생각 (잘 그린 점, 아쉬운 점)<textarea id="uv-think" aria-label="정답 상자를 보고 든 생각" style="min-height:64px"></textarea></label>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="a5">
+  <div class="act-h"><span class="no">활동 5</span><h2>크레딧과 데이터 약속</h2><span class="tool">5분</span></div>
+  <div class="concept">
+    <h3>알아두기 · 크레딧</h3>
+    <p>Roboflow는 사용한 만큼 <b>크레딧</b>을 써요. 사진을 저장·업로드할 때, AI 자동 라벨링을 쓸 때, 모델을 학습시킬 때, 클라우드에서 모델을 돌릴 때 크레딧이 줄어요.</p>
+    <p>무료 요금제(Free Tier)는 <b>카드 없이</b> 쓸 수 있고, 크레딧이 <b>매달 10</b>씩 새로 채워져요. 다 쓰면 다음 달까지 많은 기능이 멈추니, 자동 라벨링이나 학습 버튼을 여러 번 누르지 않아요.</p>
+  </div>
+  <div class="concept">
+    <h3>알아두기 · 공개와 비공개</h3>
+    <p>무료 요금제의 프로젝트는 Universe에 <b>직접 게시하지 않으면 비공개</b>예요. 우리 수업의 공연 영상과 친구 손 사진은 <b>Universe에 게시하지 않아요.</b></p>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q5.">빈칸을 채워 봅시다.</p>
+    <p>무료 요금제는 크레딧이 매달 <input class="blank" id="cr-n" data-ans="10|10크레딧|열" inputmode="numeric" aria-label="매달 크레딧">씩 채워지고, 결제 카드는 <select id="cr-card" data-ans="필요 없다" aria-label="카드 필요 여부"><option value="">선택</option><option>필요하다</option><option>필요 없다</option></select>. 우리 프로젝트는 Universe에 <select id="cr-pub" data-ans="게시하지 않는다" aria-label="게시 여부"><option value="">선택</option><option>게시한다</option><option>게시하지 않는다</option></select>.</p>
+    <div class="check"><button type="button" data-check="cr-n,cr-card,cr-pub">정답 확인</button><span class="result" id="r-cr-n"></span></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="약속">Roboflow를 쓰며 지킬 약속에 체크해요.</p>
+    <div class="tick">
+      <label><input type="checkbox" id="pm1"> 결제 정보는 입력하지 않는다.</label>
+      <label><input type="checkbox" id="pm2"> 얼굴·이름표 등 개인 정보가 담긴 사진은 올리지 않는다.</label>
+      <label><input type="checkbox" id="pm3"> 수업 영상과 친구 사진을 Universe나 다른 곳에 공개하지 않는다.</label>
+      <label><input type="checkbox" id="pm4"> 비밀번호와 API 키는 누구에게도 알려 주지 않는다.</label>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="a6">
+  <div class="act-h"><span class="no">정리하기</span><h2>준비 완료 확인</h2></div>
+  <div class="tick">
+    <label><input type="checkbox" id="ok1"> Roboflow에 로그인할 수 있다.</label>
+    <label><input type="checkbox" id="ok2"> 내 워크스페이스(또는 선생님 워크스페이스)에 들어갈 수 있다.</label>
+    <label><input type="checkbox" id="ok3"> Plan &amp; Billing에서 남은 크레딧을 확인했다.</label>
+  </div>
+  <p class="tip"><b>다음 시간</b> 학습지 1에서 직캠 AI 프로젝트를 만들고, 영상에서 사진을 뽑아 정답 상자를 그려요.</p>
+  <div class="q">
+    <p class="qt" data-n="자기평가">해당하는 만큼 별을 눌러 봅시다.</p>
+    <div class="self" id="self"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>밍티의 AI 교실 · 객체 탐지 학습지 0 · 참고: Roboflow 공식 문서(Workspaces, Billing and Plans)</span>
+  <div class="btns"><span class="toast" id="toast" aria-live="polite"></span><button type="button" id="pdfBtn" class="pdf">PDF로 내려받기</button><button type="button" id="copyAll">답안 복사하기</button><button type="button" id="clearAll">모두 지우기</button></div>
+</footer>
+
+</div>
+<script>
+window.PAGE={key:"od-ws0-v1",title:"Roboflow 시작하기",file:"Roboflow_시작하기",
+  selfItems:["Roboflow에 가입하고 워크스페이스를 만들 수 있다.","Roboflow의 주요 메뉴가 하는 일을 말할 수 있다.","크레딧의 뜻과 데이터 약속을 설명할 수 있다."]};
+</script>
+<script>
+(function(){
+  const P=window.PAGE;
+  const $=id=>document.getElementById(id);
+  window.$=$;
+  let store={};try{store=JSON.parse(localStorage.getItem(P.key)||"{}")}catch(e){}
+  window.STORE=store;
+  const save=()=>{try{localStorage.setItem(P.key,JSON.stringify(store))}catch(e){}};
+  const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,"").replace(/[,·→\-]/g,"");
+
+  if(P.init)P.init();
+  $("self").innerHTML=P.selfItems.map((t,i)=>`<div class="row"><span>${t}</span><div class="stars" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n}점">★</button>`).join("")}</div></div>`).join("");
+
+  const fields=()=>document.querySelectorAll(".sheet input, .sheet textarea, .sheet select");
+  const live=el=>el.classList.contains("live");
+  fields().forEach(el=>{
+    const k=el.id;if(!k)return;
+    if(k in store){el.type==="checkbox"?el.checked=!!store[k]:el.value=store[k];}
+    const ev=el.tagName==="SELECT"||el.type==="checkbox"?"change":"input";
+    el.addEventListener(ev,()=>{store[k]=el.type==="checkbox"?el.checked:el.value;el.classList.remove("ok","no-");save();if(P.change)P.change(k);});
+  });
+  if(P.change)P.change("*");
+  const paintStars=()=>document.querySelectorAll(".stars").forEach(s=>{const v=store["self"+s.dataset.i]||0;s.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n<=v))});
+  document.querySelectorAll(".stars").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;store["self"+s.dataset.i]=+b.dataset.n;save();paintStars();}));
+  paintStars();
+
+  const mark=(el,ok)=>{el.classList.toggle("ok",ok);el.classList.toggle("no-",!ok);return ok};
+  const report=(id,g,t)=>{$(id).textContent=`${t}개 중 ${g}개 맞았어요.`+(g===t?" 잘했어요!":" 빨간 칸을 다시 확인해 보세요.")};
+  const isRight=el=>el.dataset.ans.split("|").map(norm).includes(norm(el.value));
+  document.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>{
+    const ids=btn.dataset.check.split(",");let g=0;ids.forEach(id=>{if(mark($(id),isRight($(id))))g++});report("r-"+ids[0],g,ids.length);
+  }));
+
+
+  /* 영상 내려받기: config.json의 videos.train / videos.test 주소를 버튼에 연결 (구글 드라이브 공유 링크는 바로 받기 주소로 바꿈) */
+  const direct=u=>{const m=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/);return m?`https://drive.google.com/uc?export=download&id=${m[1]}`:u};
+  const vbtns=document.querySelectorAll("a[data-video]");
+  if(vbtns.length){
+    const off=a=>{a.classList.add("off");a.removeAttribute("href");a.closest(".vdl").querySelector(".vmsg").textContent="· 선생님이 링크를 준비 중이에요"};
+    fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(c=>{
+      vbtns.forEach(a=>{const u=c.videos&&c.videos[a.dataset.video];if(u){a.href=direct(u);a.classList.remove("off")}else off(a)});
+    }).catch(()=>vbtns.forEach(off));
+  }
+  const toast=m=>{$("toast").textContent=m;setTimeout(()=>$("toast").textContent="",2500)};
+  $("copyAll").onclick=()=>{
+    const lines=[`[${P.title}] ${$("sid").value} ${$("sname").value} (${$("sdate").value})`];
+    fields().forEach(el=>{if(!el.id||["sid","sname","sdate"].includes(el.id)||live(el))return;
+      const label=el.getAttribute("aria-label")||el.id;
+      const v=el.type==="checkbox"?(el.checked?"예":"아니오"):el.value;if(v==="")return;lines.push(`${label}: ${v}`)});
+    lines.push("자기평가: "+P.selfItems.map((t,i)=>(store["self"+i]||0)+"점").join(", "));
+    const text=lines.join("\n");
+    const fallback=()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("복사했어요")}catch(e){toast("복사가 안 되면 직접 선택해 주세요")}ta.remove()};
+    try{navigator.clipboard.writeText(text).then(()=>toast("복사했어요. 제출 칸에 붙여 넣으세요"),fallback)}catch(e){fallback()}
+  };
+  let armed=false;
+  $("clearAll").onclick=()=>{
+    if(!armed){armed=true;$("clearAll").textContent="한 번 더 누르면 지워져요";setTimeout(()=>{armed=false;$("clearAll").textContent="모두 지우기"},3000);return}
+    Object.keys(store).forEach(k=>delete store[k]);save();
+    fields().forEach(el=>{if(live(el))return;el.type==="checkbox"?el.checked=false:el.value="";el.classList.remove("ok","no-")});
+    document.querySelectorAll(".result[id]").forEach(r=>r.textContent="");paintStars();if(P.change)P.change("*");
+    armed=false;$("clearAll").textContent="모두 지우기";toast("모두 지웠어요");
+  };
+  $("pdfBtn").onclick=async()=>{
+    const btn=$("pdfBtn");btn.disabled=true;btn.textContent="PDF 만드는 중…";
+    const who=[$("sid").value.trim(),$("sname").value.trim()].filter(Boolean).join("_")||"학습지";
+    const opt={margin:[10,8,10,8],filename:`${who}_${P.file}.pdf`,image:{type:"jpeg",quality:0.92},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,onclone:doc=>{
+        doc.body.classList.add("pdfmode");
+        doc.querySelectorAll("input").forEach(i=>{const o=document.getElementById(i.id);if(!o)return;if(i.type==="checkbox")i.checked=o.checked;else{i.value=o.value;i.setAttribute("value",o.value)}});
+        doc.querySelectorAll("textarea").forEach(t=>{const o=document.getElementById(t.id);const d=doc.createElement("div");d.className="ta-print";d.textContent=(o?o.value:t.value)||" ";t.replaceWith(d)});
+        doc.querySelectorAll("select").forEach(s=>{const o=document.getElementById(s.id);const sp=doc.createElement("span");sp.className="sel-print";sp.textContent=(o?o.value:s.value)||"(선택 안 함)";s.replaceWith(sp)});
+      }},
+      jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+      pagebreak:{mode:["css","legacy"],avoid:[".q",".concept",".link","tr",".act-h",".scene",".tip",".sim",".fr"]}};
+    try{
+      if(!window.html2pdf)throw new Error("no lib");
+      const sy=window.scrollY;window.scrollTo(0,0);
+      await html2pdf().set(opt).from(document.querySelector(".sheet")).save();
+      window.scrollTo(0,sy);toast("PDF를 내려받았어요");
+    }catch(e){toast("인쇄 창에서 'PDF로 저장'을 골라 주세요");try{window.print()}catch(_){}}
+    finally{btn.disabled=false;btn.textContent="PDF로 내려받기"}
+  };
+})();
+</script>
+
+</body>
+</html>
