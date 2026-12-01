@@ -139,13 +139,19 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
       </div>
       <div class="row">
         <span class="no">2</span>
-        <div><b>직캠 AI 학습시키고 평가하기</b><small>worksheet5.html</small></div>
+        <div><b>내 손으로 직캠 AI 만들기</b><small>worksheet5.html</small></div>
         <div class="acts"><a class="btn" href="worksheet5.html" target="_blank" rel="noopener">학생 화면</a><a class="btn key" href="key.html?file=worksheet5.html">예시 답안</a></div>
       </div>
       <div class="row">
         <span class="no">3</span>
         <div><b>손 모양으로 단어를 말하는 AI 만들기</b><small>worksheet6.html</small></div>
         <div class="acts"><a class="btn" href="worksheet6.html" target="_blank" rel="noopener">학생 화면</a><a class="btn key" href="key.html?file=worksheet6.html">예시 답안</a></div>
+      </div>
+      <div class="row pub">
+        <span class="no">4</span>
+        <div><b>심화 · 직캠 AI의 성적표 깊게 읽기</b><small>worksheet7.html · <span id="od4State" class="pstate">공개 상태 확인 중…</span></small></div>
+        <div class="acts"><a class="btn" href="worksheet7.html?preview=1" target="_blank" rel="noopener">미리 보기</a><a class="btn key" href="key.html?file=worksheet7.html">예시 답안</a><button type="button" class="btn pubbtn" id="od4Btn" disabled>학생에게 공개하기</button></div>
+        <p class="pubmsg" id="od4Msg" aria-live="polite"></p>
       </div>
       <p class="note">‘예시 답안’에서 자동 채점 문항의 정답, 서술형 예시 답안, 문항별 지도 팁을 한 번에 볼 수 있어요. 예시 답안과 지도 팁은 그 화면의 ‘예시 답안 고치기’로 바꿀 수 있어요. 이 학습지들은 실험 칸을 스크립트로 그리기 때문에 학습지 편집기(고치기)는 연결하지 않았어요.</p>
     </div>
@@ -195,8 +201,9 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
             <li>영상을 구글 드라이브에 올리고 [공유] → 일반 액세스를 ‘학교(조직) 안의 사용자’로 정합니다. 공식 뮤직비디오라 '링크가 있는 모든 사용자'로 열지 않아요.</li>
             <li>[링크 복사]로 얻은 주소를 아래 칸에 붙여 넣고 '링크 저장'을 누릅니다. 학습지가 바로 받기 주소로 바꿔 줘요.</li>
           </ol>
-          <label>학습용 영상 (학습지 1 · ‘너랑 나’ 뮤직비디오)<input type="text" id="vidTrain" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
-          <label>시험용 영상 (학습지 2 · 10초 클립)<input type="text" id="vidTest" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
+          <label>학습용 영상 (학습지 2 · ‘너랑 나’ 뮤직비디오)<input type="text" id="vidTrain" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
+          <label>시험용 영상 · 가벼운 버전 (학습지 2 · 10초 · iu_test_10fps_half)<input type="text" id="vidTest" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
+          <label>시험용 영상 · 원본 화질 (선택 · iu_test)<input type="text" id="vidTestFull" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
           <div class="inline"><button type="button" class="primary" id="vidSave">링크 저장</button></div>
           <p class="pubmsg" id="vidMsg" aria-live="polite"></p>
         </div>
@@ -309,7 +316,11 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     $("voteUrlState").textContent=cfg.voteUrl?"연결됨 · "+cfg.voteUrl.replace(/^https:\/\/script\.google\.com\/macros\/s\//,"…/").slice(0,40)+"…":"아직 연결 안 됨 (아래 순서대로 한 번만 설정)";
     if(cfg.voteUrl&&!$("voteUrl").value)$("voteUrl").value=cfg.voteUrl;
     const v=cfg.videos||{};
-    $("vidState").textContent=`학습용 ${v.train?"연결됨":"없음"} · 시험용 ${v.test?"연결됨":"없음"}`;
+    $("vidState").textContent=`학습용 ${v.train?"연결됨":"없음"} · 시험용 ${v.test?"연결됨":"없음"} · 원본 화질 ${v.testFull?"연결됨":"없음"}`;
+    if(v.testFull&&!$("vidTestFull").value)$("vidTestFull").value=v.testFull;
+    const o4=!!(cfg.published&&cfg.published.worksheet7);
+    $("od4State").textContent=o4?"학생에게 공개됨":"숨김 (학생 첫 화면에 안 보여요)";$("od4State").className="pstate "+(o4?"on":"off");
+    $("od4Btn").textContent=o4?"다시 숨기기":"학생에게 공개하기";
     if(v.train&&!$("vidTrain").value)$("vidTrain").value=v.train;
     if(v.test&&!$("vidTest").value)$("vidTest").value=v.test;
   }
@@ -345,14 +356,21 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     $("voteUrlSave").disabled=false;
   };
   $("vidSave").onclick=async()=>{
-    const tr=$("vidTrain").value.trim(),te=$("vidTest").value.trim();
-    if([tr,te].some(u=>u&&!/^https:\/\//.test(u))){$("vidMsg").textContent="주소는 https://로 시작해야 해요.";return}
+    const tr=$("vidTrain").value.trim(),te=$("vidTest").value.trim(),tf=$("vidTestFull").value.trim();
+    if([tr,te,tf].some(u=>u&&!/^https:\/\//.test(u))){$("vidMsg").textContent="주소는 https://로 시작해야 해요.";return}
     $("vidSave").disabled=true;$("vidMsg").textContent="저장하는 중…";
-    const ok=await update(c=>{c.videos={train:tr,test:te}},"객체 탐지 수업 영상 링크 저장",$("vidMsg"));
+    const ok=await update(c=>{c.videos={train:tr,test:te,testFull:tf}},"객체 탐지 수업 영상 링크 저장",$("vidMsg"));
     if(ok)$("vidMsg").textContent="저장했어요. 1~2분 뒤부터 학생 학습지의 내려받기 버튼에 연결돼요.";
     $("vidSave").disabled=false;
   };
-  (async()=>{try{cfg=(await readCfg(tok())).cfg}catch(e){try{cfg=(await readCfg("")).cfg}catch(e2){}}cfg.published=cfg.published||{};show();$("voteBtn").disabled=false})();
+  $("od4Btn").onclick=async()=>{
+    const next=!(cfg.published&&cfg.published.worksheet7);
+    $("od4Btn").disabled=true;$("od4Msg").textContent="바꾸는 중…";
+    const ok=await update(c=>{c.published.worksheet7=next},next?"객체 탐지 심화 학습지 4 학생에게 공개":"객체 탐지 심화 학습지 4 숨기기",$("od4Msg"));
+    if(ok)$("od4Msg").textContent=next?"공개했어요. 1~2분 뒤 학생 첫 화면에 4번이 나타나요.":"숨겼어요. 1~2분 뒤 학생 첫 화면에서 사라지고, 주소로 들어와도 잠긴 화면이 보여요.";
+    $("od4Btn").disabled=false;
+  };
+  (async()=>{try{cfg=(await readCfg(tok())).cfg}catch(e){try{cfg=(await readCfg("")).cfg}catch(e2){}}cfg.published=cfg.published||{};show();$("voteBtn").disabled=false;$("od4Btn").disabled=false})();
 })();
 </script>
 </body>

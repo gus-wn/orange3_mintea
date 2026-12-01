@@ -184,7 +184,7 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
 
   <section class="window od" aria-labelledby="od-title">
     <div class="titlebar"><span id="od-title">객체 탐지 프로젝트 · Roboflow</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <p class="intro"><b>준비 1장 + 학습지 3장</b> Roboflow에 가입하고 직캠 AI로 데이터 만들기·학습·평가를 익힌 뒤, 같은 방법으로 지화 단어를 읽는 AI를 만들어요.</p>
+    <p class="intro"><b>준비 1장 + 학습지 3장</b> Roboflow에 가입하고, 선생님 시연을 본 뒤 내 손으로 직캠 AI를 만들고, 같은 방법으로 지화 단어를 읽는 AI를 만들어요.</p>
     <ul class="menu">
       <li>
         <a class="quest" href="roboflow0.html">
@@ -196,14 +196,14 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
       <li>
         <a class="quest" href="worksheet4.html">
           <span class="no">1</span>
-          <span class="t"><b>아이유를 따라가자! 직캠 AI의 데이터 만들기</b><span>객체 탐지 모델의 원리 · 영상에서 사진 뽑기 · Annotation · Train/Valid/Test</span></span>
+          <span class="t"><b>아이유를 따라가자! 직캠 AI의 데이터 만들기</b><span>객체 탐지 모델의 원리 · 선생님 시연 · Annotation · Train/Valid/Test</span></span>
           <span class="go">시작</span>
         </a>
       </li>
       <li>
         <a class="quest" href="worksheet5.html">
           <span class="no">2</span>
-          <span class="t"><b>직캠 AI 학습시키고 평가하기</b><span>과적합 · 신뢰도 기준 · 오탐·미탐 · Precision·Recall · 화면 자르기 에이전트</span></span>
+          <span class="t"><b>내 손으로 직캠 AI 만들기</b><span>영상 내려받기 · 라벨링 · 학습 · 처음 보는 장면으로 시험 · 직캠 화면 자르기</span></span>
           <span class="go">시작</span>
         </a>
       </li>
@@ -211,6 +211,13 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
         <a class="quest" href="worksheet6.html">
           <span class="no">3</span>
           <span class="t"><b>손 모양으로 단어를 말하는 AI 만들기</b><span>지화 5클래스 탐지 · x좌표로 단어 만들기 · Confusion Matrix</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+      <li id="menu-od4" hidden>
+        <a class="quest" href="worksheet7.html">
+          <span class="no">4</span>
+          <span class="t"><b>심화 · 직캠 AI의 성적표 깊게 읽기</b><span>과적합 · 신뢰도 기준 · Precision·Recall · 에이전트 규칙</span></span>
           <span class="go">시작</span>
         </a>
       </li>
@@ -228,6 +235,7 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
 <script>
 fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(c=>{
   if(c.published&&c.published.worksheet3)document.getElementById("menu-3").hidden=false;
+  if(c.published&&c.published.worksheet7)document.getElementById("menu-od4").hidden=false;
 }).catch(()=>{});
 </script>
 </body>

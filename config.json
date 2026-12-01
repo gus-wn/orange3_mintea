@@ -1,7 +1,8 @@
 {
  "published": {
   "worksheet3": true,
-  "vote": true
+  "vote": true,
+  "worksheet7": false
  },
  "publishedAt": {
   "worksheet3": "2026-11-04"
@@ -9,6 +10,7 @@
  "voteUrl": "https://script.google.com/macros/s/AKfycbyYzrWoPyVXOZCCBao_PhY-_-8KFb3wJ3Ayl-NZl4U3yPxGnfixvYazwNmcEBDP0WjgIw/exec",
  "videos": {
   "train": "",
-  "test": ""
+  "test": "https://drive.google.com/file/d/1wxY0Y6FnpsELwoA9NO7dOjiI4cepVlo0/view?usp=sharing",
+  "testFull": "https://drive.google.com/file/d/15jryNN6EjpUW7IKbiiCzo5dwHtTNeuYo/view?usp=sharing"
  }
 }
