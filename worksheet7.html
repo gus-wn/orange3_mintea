@@ -333,7 +333,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <div class="sheet">
 <header class="head">
   <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>심화 · 선생님이 공개할 때만 열려요</span></div>
-  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 지화 단어 AI</a><span class="now">4 심화 · 평가 깊게 보기</span></nav>
+  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 그룹 직캠 AI</a><span class="now">4 심화 · 평가 깊게 보기</span></nav>
   <h1><small>심화 학습지 4 · 객체 탐지 평가 깊게 보기</small>직캠 AI의 성적표<br>깊게 읽기</h1>
   <div class="idrow">
     <label for="sid">학번 <input id="sid" autocomplete="off"></label>
@@ -390,18 +390,18 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <section class="act" id="a1">
   <div class="act-h"><span class="no">활동 1</span><h2>모델 학습시키기</h2><span class="tool">8분 · Train Model</span></div>
   <ol class="steps">
-    <li>2번 학습지에서 만든 데이터 버전에서 <b>학습(Train)</b> → <b>사용자 지정 학습(Custom Train)</b>을 누릅니다. 이미 학습했다면 그 결과로 아래 활동을 해요.</li>
-    <li>아키텍처(모델 종류)는 <b>RF-DETR</b>, 크기는 <b>Small</b>을 고릅니다. 1차시에서 본 모델 표를 떠올려 보세요.</li>
+    <li>2번 학습지에서 만든 데이터 버전에서 <b>Train Model</b>을 누릅니다. 이미 학습했다면 그 결과로 아래 활동을 해요.</li>
+    <li>모델은 <b>YOLOv11</b>, 크기는 무료인 <b>Fast</b>를 고르고, MS COCO 체크포인트에서 출발합니다. 1차시에서 본 모델 표를 떠올려 보세요.</li>
     <li>학습이 도는 동안 아래 활동을 먼저 합니다. 오래 걸리면 선생님이 미리 만든 모델로 이어서 해요.</li>
   </ol>
-  <div class="shot">[캡처 넣을 자리] 학습 모델 선택: RF-DETR · Small</div>
+  <div class="shot">[캡처 넣을 자리] 학습 모델 선택: YOLOv11 · Fast</div>
   <div class="concept">
     <h3>알아두기 · 모델 크기 = 파라미터(가중치) 수</h3>
-    <p>모델 안에는 학습하면서 조금씩 고쳐지는 숫자, <b>파라미터(가중치)</b>가 아주 많이 들어 있어요. Small·Medium·Large는 이 숫자가 몇 개인지의 차이예요. 파라미터가 많을수록 더 복잡한 규칙을 배울 수 있지만, 학습과 예측에 <b>시간과 컴퓨터 자원</b>이 더 많이 들어요.</p>
+    <p>모델 안에는 학습하면서 조금씩 고쳐지는 숫자, <b>파라미터(가중치)</b>가 아주 많이 들어 있어요. Fast·Accurate 같은 모델 크기는 이 숫자가 몇 개인지의 차이예요. 파라미터가 많을수록 더 복잡한 규칙을 배울 수 있지만, 학습과 예측에 <b>시간과 컴퓨터 자원</b>이 더 많이 들어요.</p>
   </div>
   <div class="q">
     <p class="qt" data-n="Q2.">수업 시간 50분 안에 학습을 끝내야 한다면 어떤 크기가 알맞을까요?</p>
-    <p><select id="msize" data-ans="Small" aria-label="모델 크기"><option value="">선택</option><option>Small</option><option>Large</option></select></p>
+    <p><select id="msize" data-ans="Fast" aria-label="모델 크기"><option value="">선택</option><option>Fast</option><option>Accurate</option></select></p>
     <div class="check"><button type="button" data-check="msize">정답 확인</button><span class="result" id="r-msize"></span></div>
   </div>
   <div class="read"><p>학습이 진행되면 그래프가 그려져요. <b>손실(loss)</b>은 모델이 틀린 정도라서 낮을수록 좋아요.</p></div>

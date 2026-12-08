@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>지화 단어 AI 학습지</title>
+<title>그룹 직캠 AI 학습지</title>
 <link rel="icon" href="img/mingti-pixel.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -325,8 +325,8 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <div class="sheet">
 <header class="head">
   <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>Roboflow 실습 3/3</span></div>
-  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><span class="now">3 지화 단어 AI</span></nav>
-  <h1><small>활동 학습지 6 · 객체 탐지 3차시</small>손 모양으로 단어를<br>말하는 AI 만들기</h1>
+  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><span class="now">3 그룹 직캠 AI</span></nav>
+  <h1><small>활동 학습지 6 · 객체 탐지 3차시</small>여러 명 중에서<br>내 멤버만 따라가는 직캠 AI</h1>
   <div class="idrow">
     <label for="sid">학번 <input id="sid" autocomplete="off"></label>
     <label for="sname">이름 <input id="sname" autocomplete="off"></label>
@@ -335,164 +335,160 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   <div class="goals">
     <b>학습 목표</b>
     <ul>
-      <li>직캠 AI에서 익힌 객체 탐지 과정을 지화 인식 문제에 맞게 바꿔 적용할 수 있다.</li>
-      <li>탐지 결과의 x좌표로 글자를 줄 세워 단어를 만드는 규칙을 설명할 수 있다.</li>
-      <li>여러 클래스의 Confusion Matrix를 읽고, 헷갈리는 글자를 줄일 데이터 보완 방법을 제안할 수 있다.</li>
+      <li>한 명을 찾는 직캠 AI를 <b>여러 멤버를 구별하는</b> 객체 탐지 문제로 바꿔 적용할 수 있다.</li>
+      <li>멤버마다 클래스를 정하고, 장수가 고르게 들어가도록 데이터를 준비할 수 있다.</li>
+      <li>여러 클래스의 Confusion Matrix를 읽고, 고른 멤버만 따라가는 에이전트 규칙을 설명할 수 있다.</li>
     </ul>
   </div>
 </header>
 
 <section class="reading" id="read" aria-labelledby="read-title">
   <span class="kicker">READING · 10분</span>
-  <h2 id="read-title">손으로 쓰는 글자, 지화</h2>
-  <div class="words" aria-label="읽으며 찾을 낱말"><span>지화</span><span>한국수어</span><span>움직임 · 표정</span><span>데이터 편향</span><span>당사자</span></div>
-  <h4>수어와 지화는 다를까?</h4>
-  <p>한국수어는 농인이 쓰는 고유한 언어예요. 우리나라는 2016년 「한국수화언어법」을 만들어 한국수어를 한국어와 같은 국어로 인정했어요. 수어는 한국어를 손으로 옮긴 것이 아니라, 자기만의 낱말과 문법을 가진 언어예요.</p>
-  <p><b>지화</b>는 그중 한글 자음과 모음을 손 모양 하나하나로 나타내는 방법이에요. 사람 이름이나 처음 듣는 낱말처럼 정해진 수어 낱말이 없을 때 주로 써요. 손가락으로 글자를 한 자씩 쓰는 셈이지요. 그래서 지화를 안다고 수어를 아는 것은 아니에요.</p>
-  <h4>AI가 수어를 번역하기 어려운 까닭</h4>
-  <p>손 모양만 알아보면 될 것 같지만, 실제 수어에서는 손이 <b>어디에서 어떻게 움직이는지</b>, 그리고 <b>얼굴 표정과 몸짓</b>이 뜻을 크게 바꿔요. 같은 손 모양이라도 눈썹을 올리면 질문이 되기도 해요. 그래서 사진 한 장에서 손 모양을 찾는 객체 탐지만으로는 수어를 번역할 수 없어요. 오늘 우리가 만드는 AI도 ‘지화 다섯 글자 찾기’라는 아주 작은 문제만 풀어요.</p>
-  <h4>누구의 손으로 배웠을까?</h4>
-  <p>AI는 본 만큼만 알아요. 한 반 학생들의 오른손으로만 학습한 모델은 왼손잡이의 손, 피부색이 다른 손, 나이 든 사람의 손을 잘 알아보지 못할 수 있어요. 데이터가 한쪽으로 치우쳐 특정한 사람에게 불리한 결과가 나오는 것을 <b>데이터 편향</b>이라고 해요.</p>
-  <p>그래서 소통을 돕는 기술을 만들 때는 실제로 그 기술을 쓸 <b>당사자</b>의 목소리를 듣는 것이 중요해요. 기술이 사람을 대신하는 것이 아니라, 서로 더 잘 이해하도록 돕는 도구가 되어야 하니까요.</p>
-
+  <h2 id="read-title">한 명 찾기에서, 여러 명 구별하기로</h2>
+  <div class="words" aria-label="읽으며 찾을 낱말"><span>클래스 늘리기</span><span>헷갈림</span><span>데이터 균형</span><span>에이전트 규칙</span></div>
+  <h4>무엇이 달라질까?</h4>
+  <p>지난 시간에는 화면에서 <b>한 사람</b>의 얼굴만 찾았어요. 클래스도 IU 하나뿐이었지요. 그런데 4명, 5명이 함께 춤추는 그룹 무대에서 ‘내가 좋아하는 멤버’만 따라가려면, AI는 얼굴을 찾는 데서 그치지 않고 <b>그 얼굴이 누구인지</b>까지 구별해야 해요. 그래서 멤버마다 클래스를 하나씩 만들어요. 4명 그룹이면 클래스가 4개가 되지요.</p>
+  <h4>왜 더 어려울까?</h4>
+  <p>그룹 무대에서는 멤버들이 비슷한 옷을 입고, 비슷한 머리 모양으로, 같은 춤을 춰요. 사람도 순간적으로 헷갈릴 때가 있지요. AI는 얼굴의 작은 차이로 멤버를 구별해야 하니, 정답 상자에 붙이는 <b>이름이 정확해야</b> 해요. 누구인지 확실하지 않은 얼굴에 대충 이름을 붙이면, AI는 잘못된 정답을 그대로 배워요.</p>
+  <h4>골고루 보여 주기</h4>
+  <p>어떤 멤버는 화면 가운데에 자주 나오고, 어떤 멤버는 가장자리에 잠깐씩 나와요. 그대로 사진을 모으면 멤버마다 장수가 크게 달라져요. 한 멤버의 사진만 아주 많으면 AI는 애매한 얼굴을 그 멤버라고 답하는 버릇이 생길 수 있어요. 그래서 멤버마다 사진 수가 <b>비슷하도록</b> 맞춰 주는 것이 중요해요. 이것을 <b>데이터 균형</b>이라고 해요.</p>
+  <h4>마지막은 에이전트의 몫</h4>
+  <p>모델은 장면마다 ‘멤버 A 0.91, 멤버 B 0.85 …’처럼 여러 상자를 한꺼번에 알려 줘요. 그중 내가 고른 멤버의 상자를 골라 화면을 맞추는 것은 에이전트의 일이에요. 고른 멤버가 잠깐 안 보일 때 어떻게 할지도 에이전트의 규칙으로 정해야 해요.</p>
   <p class="result" style="text-indent:0">다 읽었으면 맨 아래 ‘읽기 확인 퀴즈’를 먼저 풀어 봐도 좋아요.</p>
 </section>
 
 <section class="act" id="a0">
-  <div class="act-h"><span class="no">생각 열기</span><h2>직캠 AI에서 무엇을 바꾸면 될까?</h2></div>
-  <div class="read"><p>모둠 친구 네 명이 손을 나란히 들어 <b>ㅂ · ㅏ · ㄷ · ㅏ</b>를 표현하면 ‘바다’가 돼요. 같은 손을 <b>ㄷ · ㅏ · ㅂ · ㅏ</b> 순서로 바꾸면 ‘다바’가 되지요. AI가 이 단어를 읽으려면 지난 두 시간에 만든 직캠 AI에서 무엇을 바꿔야 할까요?</p></div>
+  <div class="act-h"><span class="no">생각 열기</span><h2>한 명 직캠과 그룹 직캠, 무엇이 다를까?</h2></div>
   <div class="q">
-    <p class="qt" data-n="Q1.">표를 완성해 봅시다.</p>
+    <p class="qt" data-n="Q1.">4명 그룹이라고 생각하고 표를 완성해 봅시다.</p>
     <div class="tbl"><table>
-      <thead><tr><th></th><th>직캠 AI (1·2차시)</th><th>지화 단어 AI (오늘)</th></tr></thead>
+      <thead><tr><th></th><th>한 명 직캠 (1·2차시)</th><th>그룹 직캠 (오늘)</th></tr></thead>
       <tbody>
-        <tr><td><b>찾을 대상</b></td><td>대상의 얼굴</td><td><input class="blank" id="c-obj" data-ans="손|손모양|지화|손 모양" aria-label="찾을 대상"></td></tr>
-        <tr><td><b>클래스 수</b></td><td>1개</td><td><input class="blank" id="c-n" data-ans="5|5개|다섯|다섯개" inputmode="numeric" aria-label="클래스 수">개</td></tr>
-        <tr><td><b>한 화면의 대상 수</b></td><td>보통 1명</td><td>손 여러 개</td></tr>
-        <tr><td><b>결과로 하는 일</b></td><td>상자 위치를 따라 직캠 화면 자르기</td><td>상자의 <input class="blank" id="c-x" data-ans="x좌표|x|가로위치|위치|x 좌표|가로 위치" aria-label="무엇 순서로">순서로 글자를 줄 세워 단어 만들기</td></tr>
+        <tr><td><b>찾을 대상</b></td><td>한 사람의 얼굴</td><td>멤버 4명의 얼굴, 그리고 <b>누구인지</b></td></tr>
+        <tr><td><b>클래스 수</b></td><td>1개 (IU)</td><td><input class="blank" id="c-n" data-ans="4|4개|네|네개" inputmode="numeric" aria-label="클래스 수">개</td></tr>
+        <tr><td><b>한 화면의 상자 수</b></td><td>보통 1개</td><td>여러 개</td></tr>
+        <tr><td><b>결과로 하는 일</b></td><td>대상 상자를 따라 화면 자르기</td><td><input class="blank" id="c-pick" data-ans="고른 멤버|내가 고른 멤버|선택한 멤버|좋아하는 멤버|내 멤버" aria-label="누구의 상자를 따라가나" style="width:8em">의 상자만 골라 화면 자르기</td></tr>
       </tbody>
     </table></div>
-    <div class="check"><button type="button" data-check="c-obj,c-n,c-x">정답 확인</button><span class="result" id="r-c-obj"></span></div>
+    <div class="check"><button type="button" data-check="c-n,c-pick">정답 확인</button><span class="result" id="r-c-n"></span></div>
   </div>
   <div class="link">
     <span class="from">학습지 2 · 여러 클래스 분류</span>
-    <p>태아 건강은 정상·주의·나쁨 <b>3개 클래스</b> 분류였어요. 오늘은 상자마다 ㅂ·ㄷ·ㅍ·ㅏ·ㅗ <b>5개 클래스</b> 중 하나를 고르는 분류와, 상자 위치를 맞히는 회귀를 함께 해요.</p>
+    <p>태아 건강은 정상·주의·나쁨 <b>3개 클래스</b> 분류였어요. 오늘은 상자마다 멤버 A·B·C·D <b>4개 클래스</b> 중 하나를 고르는 분류와, 상자 위치를 맞히는 회귀를 함께 해요.</p>
   </div>
 </section>
 
 <section class="act" id="a1">
-  <div class="act-h"><span class="no">활동 1</span><h2>지화 데이터 모으고 정답 상자 그리기</h2><span class="tool">15분 · 웹캠 · Roboflow</span></div>
-  <p class="tip"><b>오늘의 방법</b> 50분 안에 처음부터 다 만들기는 어려워요. 선생님이 미리 라벨링해 둔 지화 데이터에 <b>우리 모둠 사진을 보태고</b>, 학습은 선생님 모델과 함께 써요.</p>
+  <div class="act-h"><span class="no">활동 1</span><h2>그룹 영상으로 데이터 만들기</h2><span class="tool">20분</span></div>
+  <p class="vdl"><a class="dl" data-video="group" href="#" target="_blank" rel="noopener">그룹 무대 영상 내려받기 ↓</a> <span class="result">선생님이 고른 공식 무대 영상 · 수업 실습용</span><span class="result vmsg"></span></p>
+  <ol class="steps">
+    <li><b>+ New Project</b>로 새 프로젝트를 만들어요. (Project Name 예: <code>그룹 직캠</code> · Object Detection · Annotation Group objects · Tool Traditional)</li>
+    <li>Upload Data에 그룹 영상을 올리고, 지난 시간처럼 <b>100장 안팎</b>이 되게 간격을 정해 Choose Frame Rate → Batch Name <code>그룹 데이터 1</code> → Save and Continue.</li>
+    <li>Annotate → <b>Label Myself</b>에서 멤버의 얼굴마다 상자를 그리고, 클래스를 <b>멤버 이름</b>(영어 또는 A·B·C·D)으로 붙여요.</li>
+    <li>Add Images to Dataset(70·20·10) → 버전 만들기 → Train Model(<b>YOLOv11 · Fast</b>, MS COCO)로 학습시켜요.</li>
+  </ol>
+  <div class="concept">
+    <h3>그룹 직캠의 상자 기준</h3>
+    <ul class="plain">
+      <li>멤버마다 <b>얼굴</b>에 상자를 하나씩, 화면에 보이는 멤버는 모두 그려요.</li>
+      <li>누구인지 <b>확실할 때만</b> 이름을 붙여요. 헷갈리는 얼굴은 모둠과 상의하고, 그래도 모르면 그리지 않아요.</li>
+      <li>같은 멤버에는 항상 같은 클래스 이름을 써요. (대소문자, 띄어쓰기까지 똑같이)</li>
+      <li>멤버마다 상자 수가 비슷해지도록 사진을 골라요.</li>
+    </ul>
+  </div>
+  <p class="tip"><b>모둠으로 나눠 하기</b> 멤버가 많으면 혼자 다 그리기 어려워요. 모둠의 한 프로젝트에 친구를 초대하고, 사진을 나눠 그리면 빨라요. 그리기 전에 클래스 이름을 먼저 정해 두세요.</p>
   <div class="q">
-    <p class="qt" data-n="Q2.">직캠 데이터에서 배운 것처럼, 장면이 골고루 들어가도록 모둠이 나눠 찍어 봅시다.</p>
-    <div class="tbl cases"><table>
-      <thead><tr><th>촬영 조건</th><th>담당</th><th>다 찍었어요</th></tr></thead>
+    <p class="qt" data-n="Q2.">멤버별 상자 수를 세어 봅시다. Roboflow의 데이터셋 화면(Health Check 또는 클래스 목록)에서 클래스마다 몇 개인지 볼 수 있어요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>클래스 이름</th><th class="num">상자 수</th></tr></thead>
       <tbody>
-        <tr><td>가까이 · 손 1~2개</td><td><input class="blank" id="k1-w" aria-label="가까이 1~2 담당"></td><td><input type="checkbox" id="k1-o" aria-label="가까이 1~2 완료"></td></tr>
-        <tr><td>멀리 · 손 3~4개</td><td><input class="blank" id="k2-w" aria-label="멀리 3~4 담당"></td><td><input type="checkbox" id="k2-o" aria-label="멀리 3~4 완료"></td></tr>
-        <tr><td>손을 든 사람·각도 바꾸기</td><td><input class="blank" id="k3-w" aria-label="사람 각도 담당"></td><td><input type="checkbox" id="k3-o" aria-label="사람 각도 완료"></td></tr>
-        <tr><td>밝은 곳 · 어두운 곳 · 복잡한 배경</td><td><input class="blank" id="k4-w" aria-label="조명 배경 담당"></td><td><input type="checkbox" id="k4-o" aria-label="조명 배경 완료"></td></tr>
-        <tr><td>손이 없는 화면 (음성 예제)</td><td><input class="blank" id="k5-w" aria-label="빈 화면 담당"></td><td><input type="checkbox" id="k5-o" aria-label="빈 화면 완료"></td></tr>
+        <tr><td><input class="blank" id="m1-n" placeholder="멤버 A" style="width:100%;text-align:left" aria-label="클래스 1 이름"></td><td class="num"><input class="blank" id="m1-c" inputmode="numeric" aria-label="클래스 1 상자 수"></td></tr>
+        <tr><td><input class="blank" id="m2-n" placeholder="멤버 B" style="width:100%;text-align:left" aria-label="클래스 2 이름"></td><td class="num"><input class="blank" id="m2-c" inputmode="numeric" aria-label="클래스 2 상자 수"></td></tr>
+        <tr><td><input class="blank" id="m3-n" placeholder="멤버 C" style="width:100%;text-align:left" aria-label="클래스 3 이름"></td><td class="num"><input class="blank" id="m3-c" inputmode="numeric" aria-label="클래스 3 상자 수"></td></tr>
+        <tr><td><input class="blank" id="m4-n" placeholder="멤버 D" style="width:100%;text-align:left" aria-label="클래스 4 이름"></td><td class="num"><input class="blank" id="m4-c" inputmode="numeric" aria-label="클래스 4 상자 수"></td></tr>
       </tbody>
     </table></div>
-    <div class="tick">
-      <label><input type="checkbox" id="pv1"> 얼굴이 나오지 않게 손과 팔만 찍고, 친구 손은 허락을 받고 찍는다.</label>
-      <label><input type="checkbox" id="pv2"> <b>학습에 참여하지 않은 친구</b>의 손 사진 3장은 올리지 않고 시험용으로 따로 둔다.</label>
-    </div>
+    <p class="verdict" id="bal-msg" aria-live="polite"></p>
   </div>
-  <div class="q">
-    <p class="qt" data-n="Q3.">직캠 때처럼 라벨링 기준을 정해 봅시다.</p>
-    <div class="plan">
-      <label>상자 범위
-        <select id="lb-range" aria-label="상자 범위"><option value="">선택</option><option>손가락 끝~손목</option><option>손가락 끝~팔꿈치</option></select></label>
-      <label>손 두 개가 겹쳤을 때는?<input class="line" id="lb-over" aria-label="겹친 손 기준"></label>
-    </div>
-  </div>
-  <div class="shot">[캡처 넣을 자리] 손마다 상자와 글자 클래스를 지정한 Annotate 화면</div>
 </section>
 
 <section class="act" id="a2">
-  <div class="act-h"><span class="no">활동 2</span><h2>위치 정보로 단어 만들기</h2><span class="tool">12분</span></div>
+  <div class="act-h"><span class="no">활동 2</span><h2>내 멤버만 따라가는 에이전트</h2><span class="tool">10분</span></div>
   <div class="read">
-    <p>2차시에서 ‘모델’은 숫자(좌표·신뢰도)를 내놓고, 그 숫자로 직캠 화면을 자르는 것은 ‘에이전트(프로그램)’라고 했지요. 여기서도 모델은 손마다 <b>클래스 · x좌표 · 신뢰도</b>만 알려 줘요. 단어는 에이전트에 넣은 우리의 <b>규칙</b>이 만들어요.</p>
-    <p><b>우리의 규칙</b>: ① 신뢰도가 기준보다 낮은 상자는 버린다 → ② x좌표가 작은 순서(왼쪽부터)로 줄 세운다 → ③ 두 개씩 묶어 자음+모음을 한 글자로 합친다.</p>
+    <p>모델은 장면마다 멤버들의 상자를 한꺼번에 알려 줘요. 에이전트는 그중 <b>내가 고른 멤버</b>의 상자를 골라 그 자리를 중심으로 세로 화면(너비 608)을 잘라요.</p>
+    <p><b>에이전트 규칙</b>: ① 신뢰도가 기준보다 낮은 상자는 버린다 → ② 고른 멤버의 상자 중 신뢰도가 가장 높은 것을 고른다 → ③ 그 상자의 가운데(x)를 중심으로 화면을 자른다 → ④ 고른 멤버의 상자가 없으면 <b>앞 장면의 위치</b>를 그대로 쓴다.</p>
   </div>
   <div class="sim">
-    <h3>단어 만들기 실험실</h3>
+    <h3>그룹 직캠 실험실</h3>
     <div class="ctrl">
-      <label>장면 <select id="simScene" class="live" aria-label="장면 고르기"><option value="bada">바다</option><option value="podo">포도</option><option value="pado">파도</option></select></label>
-      <label>신뢰도 기준 <input type="range" class="live" id="simTh" min="0" max="0.95" step="0.05" value="0.3" aria-label="신뢰도 기준"> <span class="mono" id="simThV">0.30</span></label>
-      <label><input type="checkbox" class="live" id="simMirror"> 화면 좌우 반전(미러링)</label>
+      <label>장면 <select id="gScene" class="live" aria-label="장면 고르기"><option value="s1">장면 1 · 네 명이 나란히</option><option value="s2">장면 2 · 자리 바꾸기</option><option value="s3">장면 3 · 비슷한 두 멤버</option></select></label>
+      <label>따라갈 멤버 <select id="gPick" class="live" aria-label="따라갈 멤버"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>신뢰도 기준 <input type="range" class="live" id="gTh" min="0" max="0.95" step="0.05" value="0.5" aria-label="신뢰도 기준"> <span class="mono" id="gThV">0.50</span></label>
     </div>
-    <div class="scene"><div class="bar"><span>모델 인식 화면</span><span id="simCount"></span></div><div class="stage" id="sc-sim"></div></div>
+    <svg id="gSvg" viewBox="0 0 420 236" role="img" aria-label="그룹 무대에서 멤버별 상자와 잘라 낼 화면" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:2px;background:#fff"></svg>
     <div class="tbl"><table>
-      <thead><tr><th>모델이 알려 준 순서</th><th>클래스</th><th class="num">x좌표</th><th class="num">신뢰도</th></tr></thead>
-      <tbody id="simRows"></tbody>
+      <thead><tr><th>모델이 알려 준 상자</th><th>클래스</th><th class="num">가운데 x</th><th class="num">신뢰도</th></tr></thead>
+      <tbody id="gRows"></tbody>
     </table></div>
-    <div class="out"><button type="button" id="simRun">규칙 실행하기</button><span class="order" id="simOrder"></span><span class="word" id="simWord">?</span></div>
+    <p class="verdict" id="gOut" aria-live="polite"></p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q4.">‘바다’ 장면에서 모델은 ㄷ, ㅏ, ㅂ, ㅏ 순서로 결과를 알려 줬어요. 규칙 ②대로 x좌표가 작은 순서로 다시 써 봅시다.</p>
-    <p><input class="blank" id="b-sort" data-ans="ㅂㅏㄷㅏ" style="width:10em" aria-label="x좌표 순서"> <span class="result">(예: ㄱㅏㄴㅏ)</span></p>
-    <div class="check"><button type="button" data-check="b-sort">정답 확인</button><span class="result" id="r-b-sort"></span></div>
-  </div>
-  <div class="q">
-    <p class="qt" data-n="Q5.">실험실에서 직접 바꿔 보고 답해 봅시다.</p>
-    <p>‘포도’에서 신뢰도 기준을 <b>0.5</b>로 올리면 손 하나가 사라진다. 이것은 2차시 시험에서 기록한 <select id="m-err" data-ans="미탐" aria-label="기준 올렸을 때 오류"><option value="">선택</option><option>미탐</option><option>오탐</option></select>이다.</p>
-    <p>‘바다’에서 <b>미러링</b>을 켜면 단어가 <select id="m-word" data-ans="ㅏ다ㅂ" aria-label="미러링 결과"><option value="">선택</option><option>바다</option><option>다바</option><option>ㅏ다ㅂ</option></select>(이)가 된다.</p>
-    <div class="check"><button type="button" data-check="m-err,m-word">정답 확인</button><span class="result" id="r-m-err"></span></div>
-    <p>미러링으로 단어가 바뀐 것은 <b>모델</b>의 잘못일까요, <b>에이전트의 규칙</b> 문제일까요? 어떻게 고치면 될까요?</p>
-    <textarea id="q5" aria-label="Q5 미러링 이유와 해결"></textarea>
+    <p class="qt" data-n="Q3.">실험실에서 직접 바꿔 보고 답해 봅시다.</p>
+    <p>장면 2에서 멤버 B를 고르면, 에이전트는 가운데 x가 <select id="g-b" data-ans="1320" aria-label="장면 2 멤버 B의 x"><option value="">선택</option><option>420</option><option>1320</option><option>1620</option></select>인 상자를 따라간다.</p>
+    <p>장면 3에서 멤버 C를 고르고 기준을 0.5로 두면, C 상자가 두 개 나온다. 에이전트는 신뢰도가 <select id="g-c" data-ans="더 높은" aria-label="고르는 상자"><option value="">선택</option><option>더 높은</option><option>더 낮은</option></select> 상자를 고른다.</p>
+    <div class="check"><button type="button" data-check="g-b,g-c">정답 확인</button><span class="result" id="r-g-b"></span></div>
+    <p>장면 3에서 C 상자가 두 개 나온 것은 어떤 오류일까요? 왜 생겼을지 읽기 자료를 떠올리며 써 봅시다.</p>
+    <textarea id="q3" aria-label="C 상자가 두 개인 까닭"></textarea>
   </div>
 </section>
 
 <section class="act" id="a3">
-  <div class="act-h"><span class="no">활동 3</span><h2>어떤 글자를 헷갈릴까?</h2><span class="tool">10분</span></div>
+  <div class="act-h"><span class="no">활동 3</span><h2>어떤 멤버끼리 헷갈릴까?</h2><span class="tool">10분</span></div>
   <div class="link">
     <span class="from">학습지 2 · Confusion Matrix</span>
-    <p>태아 건강 모델의 Confusion Matrix에서 ‘주의’를 ‘정상’으로 잘못 예측한 칸을 찾았었지요. 지화 모델도 같은 방법으로 <b>어떤 글자끼리 헷갈리는지</b> 찾을 수 있어요. 이렇게 이름을 잘못 붙이는 오류를 <b>오분류</b>라고 해요.</p>
+    <p>태아 건강 모델의 Confusion Matrix에서 ‘주의’를 ‘정상’으로 잘못 예측한 칸을 찾았었지요. 그룹 직캠 모델도 같은 방법으로 <b>어떤 멤버끼리 헷갈리는지</b> 찾을 수 있어요. 이렇게 이름을 잘못 붙이는 오류를 <b>오분류</b>라고 해요.</p>
   </div>
-  <div class="read"><p>아래는 선생님 모델을 테스트 사진으로 시험한 결과 예시예요. (행: 실제 글자, 열: 모델이 붙인 글자)</p></div>
+  <div class="read"><p>아래는 그룹 직캠 모델을 테스트 사진으로 시험한 결과 예시예요. (행: 실제 멤버, 열: 모델이 붙인 이름)</p></div>
   <div class="tbl cm5"><table>
-    <thead><tr><th>실제 \ 예측</th><th>ㅂ</th><th>ㄷ</th><th>ㅍ</th><th>ㅏ</th><th>ㅗ</th></tr></thead>
+    <thead><tr><th>실제 \ 예측</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
     <tbody>
-      <tr><th>ㅂ</th><td class="diag">9</td><td>0</td><td class="hot">3</td><td>0</td><td>0</td></tr>
-      <tr><th>ㄷ</th><td>0</td><td class="diag">11</td><td>1</td><td>0</td><td>0</td></tr>
-      <tr><th>ㅍ</th><td class="hot">4</td><td>0</td><td class="diag">8</td><td>0</td><td>0</td></tr>
-      <tr><th>ㅏ</th><td>0</td><td>0</td><td>0</td><td class="diag">12</td><td>0</td></tr>
-      <tr><th>ㅗ</th><td>0</td><td>1</td><td>0</td><td>0</td><td class="diag">11</td></tr>
+      <tr><th>A</th><td class="diag">10</td><td>0</td><td class="hot">4</td><td>0</td></tr>
+      <tr><th>B</th><td>1</td><td class="diag">13</td><td>0</td><td>0</td></tr>
+      <tr><th>C</th><td class="hot">5</td><td>0</td><td class="diag">9</td><td>0</td></tr>
+      <tr><th>D</th><td>0</td><td>0</td><td>1</td><td class="diag">13</td></tr>
     </tbody>
   </table></div>
   <div class="q">
-    <p class="qt" data-n="Q6.">표를 읽어 봅시다.</p>
-    <p>가장 자주 헷갈린 두 글자는 <select id="cm-pair" data-ans="ㅂ과 ㅍ" aria-label="헷갈린 두 글자"><option value="">선택</option><option>ㅂ과 ㅍ</option><option>ㄷ과 ㅗ</option><option>ㅏ와 ㅗ</option></select>이다.
-       실제 ㅍ 12장 중 맞힌 것은 <input class="blank" id="cm-a" data-ans="8|8장" inputmode="numeric" aria-label="ㅍ 맞힌 수">장이고, 나머지는 <select id="cm-b" data-ans="ㅂ" aria-label="ㅍ을 잘못 붙인 글자"><option value="">선택</option><option>ㅂ</option><option>ㄷ</option><option>ㅗ</option></select>(으)로 잘못 붙였다.</p>
+    <p class="qt" data-n="Q4.">표를 읽어 봅시다.</p>
+    <p>가장 자주 헷갈린 두 멤버는 <select id="cm-pair" data-ans="A와 C" aria-label="헷갈린 두 멤버"><option value="">선택</option><option>A와 C</option><option>B와 D</option><option>A와 B</option></select>이다.
+       실제 C 14장 중 맞힌 것은 <input class="blank" id="cm-a" data-ans="9|9장" inputmode="numeric" aria-label="C 맞힌 수">장이고, 나머지는 주로 <select id="cm-b" data-ans="A" aria-label="C를 잘못 붙인 이름"><option value="">선택</option><option>A</option><option>B</option><option>D</option></select>(으)로 잘못 붙였다.</p>
     <div class="check"><button type="button" data-check="cm-pair,cm-a,cm-b">정답 확인</button><span class="result" id="r-cm-pair"></span></div>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q7.">두 글자를 덜 헷갈리게 하려면 어떤 사진을 더 모으거나, 라벨을 어떻게 점검해야 할까요?</p>
-    <textarea id="q7" aria-label="Q7 답"></textarea>
-    <details class="hint"><summary>힌트</summary>두 손 모양은 어느 각도에서 볼 때 가장 비슷해 보일까요? 혹시 라벨링할 때 사람도 헷갈려서 잘못 붙인 사진은 없을까요?</details>
+    <p class="qt" data-n="Q5.">두 멤버를 덜 헷갈리게 하려면 어떤 사진을 더 모으거나, 라벨을 어떻게 점검해야 할까요?</p>
+    <textarea id="q5" aria-label="헷갈림을 줄이는 방법"></textarea>
+    <details class="hint"><summary>힌트</summary>두 멤버는 어떤 장면에서 가장 비슷해 보일까요? 라벨을 붙일 때 사람도 헷갈려서 잘못 붙인 사진은 없을까요? 두 멤버의 사진 수는 비슷한가요?</details>
   </div>
 </section>
 
 <section class="act" id="a4">
-  <div class="act-h"><span class="no">활동 4</span><h2>처음 보는 손으로 시험하기</h2><span class="tool">8분</span></div>
+  <div class="act-h"><span class="no">활동 4</span><h2>처음 보는 장면으로 시험하기</h2><span class="tool">8분</span></div>
+  <div class="read"><p>학습에 쓰지 않은 장면(영상의 다른 부분, 다른 무대)을 캡처해 내 모델에 넣어 봐요.</p></div>
   <div class="q">
-    <p class="qt" data-n="Q8.">따로 둔 시험용 사진(학습에 참여하지 않은 친구의 손)으로 단어를 표현해 시험해 봅시다.</p>
+    <p class="qt" data-n="Q6.">시험 결과를 기록해 봅시다.</p>
     <div class="tbl verify"><table>
-      <thead><tr><th>표현한 단어 · 조건</th><th>AI가 읽은 단어</th><th>판정</th></tr></thead>
+      <thead><tr><th>시험한 장면</th><th>모델 결과 (상자 · 이름 · 신뢰도)</th><th>판정</th></tr></thead>
       <tbody>
-        <tr><td><input class="blank" id="v1-c" aria-label="시험1 조건"></td><td><input class="blank" id="v1-r" aria-label="시험1 결과"></td><td><select id="v1-j" aria-label="시험1 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option><option>순서 오류</option></select></td></tr>
-        <tr><td><input class="blank" id="v2-c" aria-label="시험2 조건"></td><td><input class="blank" id="v2-r" aria-label="시험2 결과"></td><td><select id="v2-j" aria-label="시험2 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option><option>순서 오류</option></select></td></tr>
-        <tr><td><input class="blank" id="v3-c" aria-label="시험3 조건"></td><td><input class="blank" id="v3-r" aria-label="시험3 결과"></td><td><select id="v3-j" aria-label="시험3 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option><option>순서 오류</option></select></td></tr>
+        <tr><td><input class="blank" id="v1-c" aria-label="시험1 장면"></td><td><input class="blank" id="v1-r" aria-label="시험1 결과"></td><td><select id="v1-j" aria-label="시험1 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option></select></td></tr>
+        <tr><td><input class="blank" id="v2-c" aria-label="시험2 장면"></td><td><input class="blank" id="v2-r" aria-label="시험2 결과"></td><td><select id="v2-j" aria-label="시험2 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option></select></td></tr>
+        <tr><td><input class="blank" id="v3-c" aria-label="시험3 장면"></td><td><input class="blank" id="v3-r" aria-label="시험3 결과"></td><td><select id="v3-j" aria-label="시험3 판정"><option value="">선택</option><option>맞음</option><option>미탐</option><option>오탐</option><option>오분류</option></select></td></tr>
       </tbody>
     </table></div>
     <p class="verdict" id="vSum" aria-live="polite"></p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q9.">우리 모둠 AI의 약점 하나와 개선 방법 하나를 한 문장씩 써서 발표해 봅시다.</p>
-    <textarea id="q9" aria-label="Q9 약점과 개선" placeholder="약점: …&#10;개선: …"></textarea>
+    <p class="qt" data-n="Q7.">우리 모둠 AI의 약점 하나와 개선 방법 하나를 한 문장씩 써서 발표해 봅시다.</p>
+    <textarea id="q7" aria-label="약점과 개선" placeholder="약점: …&#10;개선: …"></textarea>
   </div>
 </section>
 
@@ -501,29 +497,28 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   <p class="result">맨 위 읽기 자료를 다시 보면서 풀어도 좋아요.</p>
   <div class="q">
     <ol>
-      <li><p>한국수어를 국어로 인정한 법이 만들어진 해는?</p><select id="rd1" data-ans="2016년" aria-label="읽기 퀴즈 1"><option value="">선택</option><option>2006년</option><option>2016년</option><option>2026년</option></select></li>
-      <li><p>지화를 주로 쓰는 경우로 알맞은 것은?</p><select id="rd2" data-ans="정해진 수어 낱말이 없는 사람 이름을 나타낼 때" aria-label="읽기 퀴즈 2"><option value="">선택</option><option>정해진 수어 낱말이 없는 사람 이름을 나타낼 때</option><option>질문할 때</option><option>모든 문장을 말할 때</option></select></li>
-      <li><p>객체 탐지만으로 수어를 번역하기 어려운 까닭은?</p><select id="rd3" data-ans="움직임과 얼굴 표정도 뜻을 바꾸기 때문에" aria-label="읽기 퀴즈 3"><option value="">선택</option><option>손이 너무 작아서</option><option>움직임과 얼굴 표정도 뜻을 바꾸기 때문에</option><option>수어에는 문법이 없어서</option></select></li>
-      <li><p>한 반 학생들의 오른손으로만 학습해 다른 사람의 손을 잘 못 알아보는 문제는?</p><select id="rd4" data-ans="데이터 편향" aria-label="읽기 퀴즈 4"><option value="">선택</option><option>과적합</option><option>데이터 편향</option><option>미러링</option></select></li>
-      <li><p>소통을 돕는 기술을 만들 때 읽기 자료가 강조한 것은?</p><select id="rd5" data-ans="당사자의 목소리를 듣기" aria-label="읽기 퀴즈 5"><option value="">선택</option><option>모델 크기를 키우기</option><option>당사자의 목소리를 듣기</option><option>사진을 많이 모으기만 하기</option></select></li>
+      <li><p>5명 그룹에서 멤버를 구별하려면 클래스는 몇 개가 필요할까요?</p><select id="rd1" data-ans="5개" aria-label="읽기 퀴즈 1"><option value="">선택</option><option>1개</option><option>5개</option><option>10개</option></select></li>
+      <li><p>누구인지 확실하지 않은 얼굴은 어떻게 할까요?</p><select id="rd2" data-ans="모둠과 상의하고, 그래도 모르면 이름을 붙이지 않는다" aria-label="읽기 퀴즈 2"><option value="">선택</option><option>가장 비슷한 멤버 이름을 붙인다</option><option>모둠과 상의하고, 그래도 모르면 이름을 붙이지 않는다</option></select></li>
+      <li><p>멤버마다 사진 수를 비슷하게 맞추는 것을 무엇이라고 했나요?</p><select id="rd3" data-ans="데이터 균형" aria-label="읽기 퀴즈 3"><option value="">선택</option><option>데이터 균형</option><option>과적합</option><option>미러링</option></select></li>
+      <li><p>여러 상자 중 고른 멤버의 상자를 골라 화면을 맞추는 것은 누구의 일인가요?</p><select id="rd4" data-ans="에이전트" aria-label="읽기 퀴즈 4"><option value="">선택</option><option>모델</option><option>에이전트</option></select></li>
     </ol>
-    <div class="check"><button type="button" data-check="rd1,rd2,rd3,rd4,rd5">정답 확인</button><span class="result" id="r-rd1"></span></div>
+    <div class="check"><button type="button" data-check="rd1,rd2,rd3,rd4">정답 확인</button><span class="result" id="r-rd1"></span></div>
   </div>
 </section>
 
 <section class="act" id="a5">
   <div class="act-h"><span class="no">정리하기</span><h2>3차시 돌아보기</h2><span class="tool">5분</span></div>
   <div class="concept">
-    <h3>Orange3 → 직캠 AI → 지화 단어 AI</h3>
-    <p>표 데이터든 사진이든 순서는 같았어요. <b>데이터 준비 → 정답(target) 정하기 → 학습 → 처음 보는 데이터로 평가 → 틀린 곳 찾기 → 데이터 보완</b>.</p>
+    <h3>Orange3 → 한 명 직캠 → 그룹 직캠</h3>
+    <p>표 데이터든 사진이든, 한 명이든 여러 명이든 순서는 같았어요. <b>문제 정의 → 데이터 준비 → 정답(target) 붙이기 → 학습 → 처음 보는 데이터로 평가 → 틀린 곳 찾기 → 데이터 보완</b>.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q10.">직캠 AI와 지화 단어 AI를 만들며, 성능을 가장 크게 좌우한 것은 무엇이라고 생각하나요? 내 경험을 근거로 써 봅시다.</p>
-    <textarea id="q10" aria-label="Q10 답"></textarea>
+    <p class="qt" data-n="Q8.">한 명 직캠과 그룹 직캠을 만들며, 성능을 가장 크게 좌우한 것은 무엇이라고 생각하나요? 내 경험을 근거로 써 봅시다.</p>
+    <textarea id="q8" aria-label="성능을 좌우한 것"></textarea>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q11.">우리 반 친구들의 손 사진은 세상 모든 사람의 손(모집단)을 대표할까요? 이 AI를 실제 카페에서 쓰려면 어떤 조건이 갖춰져야 할지 여러 사람의 손, 조명, 수어와의 차이, 촬영 동의를 떠올리며 써 봅시다.</p>
-    <textarea id="q11" aria-label="Q11 답"></textarea>
+    <p class="qt" data-n="Q9.">실제 사람의 얼굴을 구별하는 AI를 만들 때 지켜야 할 약속은 무엇일까요? 초상권, 동의, 영상의 저작권, 다른 사람에게 퍼뜨리는 문제를 떠올리며 써 봅시다.</p>
+    <textarea id="q9" aria-label="얼굴 인식 AI의 약속"></textarea>
   </div>
   <div class="q">
     <p class="qt" data-n="자기평가">해당하는 만큼 별을 눌러 봅시다.</p>
@@ -532,36 +527,44 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 </section>
 
 <footer class="foot">
-  <span>밍티의 AI 교실 · 학습지 6 · 원자료: 「손 모양으로 단어를 말하는 AI 만들기」 교수·학습 지도안, 연수 실습 「직캠 만들기」 · 도구: Roboflow</span>
+  <span>밍티의 AI 교실 · 학습지 6 · 원자료: 연수 교재 「직캠 만들기 — 객체 인식 실습」 · 도구: Roboflow</span>
   <div class="btns"><span class="toast" id="toast" aria-live="polite"></span><button type="button" id="pdfBtn" class="pdf">PDF로 내려받기</button><button type="button" id="copyAll">답안 복사하기</button><button type="button" id="clearAll">모두 지우기</button></div>
 </footer>
 
 </div>
 <script>
-window.PAGE={key:"od-ws6-v1",title:"지화 단어 AI",file:"지화단어AI_3차시",
-  selfItems:["직캠 AI의 과정을 지화 문제에 맞게 바꿔 적용할 수 있다.","x좌표로 글자를 줄 세워 단어를 만드는 규칙을 설명할 수 있다.","여러 클래스의 Confusion Matrix에서 헷갈리는 글자를 찾을 수 있다.","처음 보는 손으로 시험하고 약점과 개선 방법을 말할 수 있다."],
+window.PAGE={key:"od-ws6b-v1",title:"그룹 직캠 AI",file:"그룹직캠AI_3차시",
+  selfItems:["한 명 직캠을 여러 멤버를 구별하는 문제로 바꿔 적용할 수 있다.","멤버별 클래스를 정하고 데이터를 고르게 준비할 수 있다.","여러 클래스의 Confusion Matrix에서 헷갈리는 멤버를 찾을 수 있다.","고른 멤버만 따라가는 에이전트 규칙을 설명할 수 있다."],
   init(){
-    const COLOR={"ㅂ":"#d4621a","ㄷ":"#17697a","ㅍ":"#8e44ad","ㅏ":"#b03a48","ㅗ":"#2e7d32"};
-    const drawStage=(el,hands)=>{el.innerHTML=hands.map(h=>{const left=((h.x-.075)*100).toFixed(1);
-      return `<div class="hand" style="left:${left}%">✋<span class="jm">${h.j}</span>${h.drop?"":`<span class="box" style="--c:${COLOR[h.j]}"><i>${h.j} ${h.p.toFixed(2)}</i></span>`}</div>`}).join("")};
-    const SC={bada:[{j:"ㄷ",x:.57,p:.88},{j:"ㅏ",x:.36,p:.91},{j:"ㅂ",x:.14,p:.95},{j:"ㅏ",x:.79,p:.83}],
-      podo:[{j:"ㄷ",x:.57,p:.87},{j:"ㅍ",x:.14,p:.90},{j:"ㅗ",x:.79,p:.46},{j:"ㅗ",x:.36,p:.62}],
-      pado:[{j:"ㅗ",x:.79,p:.81},{j:"ㅏ",x:.36,p:.92},{j:"ㅍ",x:.14,p:.89},{j:"ㄷ",x:.57,p:.55}]};
-    const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",JUNG="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
-    const compose=s=>{let o="";for(let i=0;i<s.length;){const a=CHO.indexOf(s[i]),b=i+1<s.length?JUNG.indexOf(s[i+1]):-1;
-      if(a>=0&&b>=0){o+=String.fromCharCode(0xAC00+(a*21+b)*28);i+=2}else{o+=s[i];i++}}return o||"(없음)"};
-    const data=()=>{const t=+$("simTh").value,m=$("simMirror").checked;return SC[$("simScene").value].map((d,i)=>({...d,n:i+1,x:m?+(1-d.x).toFixed(2):d.x,drop:d.p<t}))};
-    const draw=()=>{$("simThV").textContent=(+$("simTh").value).toFixed(2);const d=data();drawStage($("sc-sim"),d);
-      $("simRows").innerHTML=d.map(r=>`<tr class="${r.drop?"drop":""}"><td>${r.n}번째</td><td>${r.j}</td><td class="num">${r.x.toFixed(2)}</td><td class="num">${r.p.toFixed(2)}</td></tr>`).join("");
-      $("simCount").textContent=`찾은 상자 ${d.filter(r=>!r.drop).length}개`;$("simWord").textContent="?";$("simOrder").textContent=""};
-    $("simTh").addEventListener("input",draw);
-    $("simRun").onclick=()=>{const k=data().filter(r=>!r.drop).sort((a,b)=>a.x-b.x).map(r=>r.j);$("simOrder").textContent=k.join(" → ")+" =";$("simWord").textContent=compose(k)};
-    this._draw=draw;
+    const COL={A:"#2f6fb0",B:"#1f4f80",C:"#5a9bd8",D:"#7a8fa6"};
+    const SC={s1:[{c:"A",x:300,p:.92},{c:"B",x:720,p:.88},{c:"C",x:1140,p:.85},{c:"D",x:1560,p:.90}],
+      s2:[{c:"C",x:420,p:.86},{c:"D",x:900,p:.47},{c:"B",x:1320,p:.89},{c:"A",x:1620,p:.81}],
+      s3:[{c:"A",x:360,p:.74},{c:"C",x:840,p:.71},{c:"C",x:1260,p:.58},{c:"D",x:1600,p:.87}]};
+    let last=960;
+    const draw=()=>{
+      const t=+$("gTh").value,pick=$("gPick").value,d=SC[$("gScene").value].map((b,i)=>({...b,n:i+1,drop:b.p<t}));
+      $("gThV").textContent=t.toFixed(2);
+      const W=384,S=W/1920,Y=20,H=196;
+      const mine=d.filter(b=>!b.drop&&b.c===pick).sort((a,b)=>b.p-a.p)[0];
+      const cx=mine?mine.x:last;if(mine)last=mine.x;
+      const l=Math.max(0,Math.min(1920-608,cx-304));
+      let svg=`<rect x="18" y="${Y}" width="${W}" height="${H}" fill="#f1f6fb" stroke="#64788b"/>`;
+      svg+=`<rect x="${18+l*S}" y="${Y}" width="${608*S}" height="${H}" fill="rgba(47,111,176,.13)" stroke="#1f3347" stroke-width="2.5"/>`;
+      d.forEach(b=>{const x=18+b.x*S;svg+=`<text x="${x}" y="${Y+H-30}" font-size="34" text-anchor="middle">🧑‍🎤</text>`;
+        if(!b.drop){svg+=`<rect x="${x-13}" y="${Y+H-92}" width="26" height="30" fill="none" stroke="${COL[b.c]}" stroke-width="${b===mine?3.5:2}"/><text x="${x-13}" y="${Y+H-96}" font-size="10" fill="${COL[b.c]}">${b.c} ${b.p.toFixed(2)}</text>`}});
+      svg+=`<text x="${18+l*S+4}" y="${Y+14}" font-size="10" fill="#1f3347">직캠 화면</text>`;
+      $("gSvg").innerHTML=svg;
+      $("gRows").innerHTML=d.map(b=>`<tr class="${b.drop?"drop":""}"><td>${b.n}번째</td><td>멤버 ${b.c}</td><td class="num">${b.x}</td><td class="num">${b.p.toFixed(2)}</td></tr>`).join("");
+      $("gOut").textContent=mine?`멤버 ${pick} 상자(x = ${mine.x}, 신뢰도 ${mine.p.toFixed(2)})를 따라가요 → ${l}~${l+608} 구간을 잘라요.`:`멤버 ${pick}의 상자가 없어요(미탐) → 앞 장면 위치(x = ${cx})를 그대로 써요.`;
+    };
+    $("gTh").addEventListener("input",draw);this._d=draw;
   },
   change(k){
-    if(k==="*"||k.startsWith("sim"))this._draw();
-    if(k==="*"||/^v\d-j$/.test(k)){const v=[1,2,3].map(i=>$(`v${i}-j`).value).filter(Boolean);
-      $("vSum").textContent=v.length?`${v.length}번 중 ${v.filter(x=>x==="맞음").length}번 맞음`:""}
+    if(k==="*"||k.startsWith("g"))this._d();
+    const c=[1,2,3,4].map(i=>+$(`m${i}-c`).value||0).filter(Boolean);
+    $("bal-msg").textContent=c.length<2?"":Math.max(...c)>Math.min(...c)*2?"멤버마다 상자 수 차이가 커요. 적은 멤버가 나오는 장면을 더 넣어 봐요.":"좋아요! 멤버별 상자 수가 고른 편이에요.";
+    const v=[1,2,3].map(i=>$(`v${i}-j`).value).filter(Boolean);
+    $("vSum").textContent=v.length?`${v.length}장면 중 맞음 ${v.filter(x=>x==="맞음").length}`:"";
   }};
 </script>
 <script>
