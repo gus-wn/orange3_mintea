@@ -204,7 +204,6 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
           <label>학습용 영상 (학습지 2 · ‘너랑 나’ 뮤직비디오)<input type="text" id="vidTrain" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
           <label>시험용 영상 · 가벼운 버전 (학습지 2 · 10초 · iu_test_10fps_half)<input type="text" id="vidTest" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
           <label>시험용 영상 · 원본 화질 (선택 · iu_test)<input type="text" id="vidTestFull" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
-          <label>그룹 무대 영상 (학습지 3 · 여러 명 그룹 공식 무대)<input type="text" id="vidGroup" autocomplete="off" placeholder="https://drive.google.com/file/d/.../view" style="width:100%"></label>
           <div class="inline"><button type="button" class="primary" id="vidSave">링크 저장</button></div>
           <p class="pubmsg" id="vidMsg" aria-live="polite"></p>
         </div>
@@ -317,9 +316,8 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     $("voteUrlState").textContent=cfg.voteUrl?"연결됨 · "+cfg.voteUrl.replace(/^https:\/\/script\.google\.com\/macros\/s\//,"…/").slice(0,40)+"…":"아직 연결 안 됨 (아래 순서대로 한 번만 설정)";
     if(cfg.voteUrl&&!$("voteUrl").value)$("voteUrl").value=cfg.voteUrl;
     const v=cfg.videos||{};
-    $("vidState").textContent=`학습용 ${v.train?"연결됨":"없음"} · 시험용 ${v.test?"연결됨":"없음"} · 원본 화질 ${v.testFull?"연결됨":"없음"} · 그룹 ${v.group?"연결됨":"없음"}`;
+    $("vidState").textContent=`학습용 ${v.train?"연결됨":"없음"} · 시험용 ${v.test?"연결됨":"없음"} · 원본 화질 ${v.testFull?"연결됨":"없음"}`;
     if(v.testFull&&!$("vidTestFull").value)$("vidTestFull").value=v.testFull;
-    if(v.group&&!$("vidGroup").value)$("vidGroup").value=v.group;
     const o4=!!(cfg.published&&cfg.published.worksheet7);
     $("od4State").textContent=o4?"학생에게 공개됨":"숨김 (학생 첫 화면에 안 보여요)";$("od4State").className="pstate "+(o4?"on":"off");
     $("od4Btn").textContent=o4?"다시 숨기기":"학생에게 공개하기";
@@ -358,10 +356,10 @@ footer{text-align:center;font-size:.75rem;color:#8b7a58}
     $("voteUrlSave").disabled=false;
   };
   $("vidSave").onclick=async()=>{
-    const tr=$("vidTrain").value.trim(),te=$("vidTest").value.trim(),tf=$("vidTestFull").value.trim(),gr=$("vidGroup").value.trim();
-    if([tr,te,tf,gr].some(u=>u&&!/^https:\/\//.test(u))){$("vidMsg").textContent="주소는 https://로 시작해야 해요.";return}
+    const tr=$("vidTrain").value.trim(),te=$("vidTest").value.trim(),tf=$("vidTestFull").value.trim();
+    if([tr,te,tf].some(u=>u&&!/^https:\/\//.test(u))){$("vidMsg").textContent="주소는 https://로 시작해야 해요.";return}
     $("vidSave").disabled=true;$("vidMsg").textContent="저장하는 중…";
-    const ok=await update(c=>{c.videos={train:tr,test:te,testFull:tf,group:gr}},"객체 탐지 수업 영상 링크 저장",$("vidMsg"));
+    const ok=await update(c=>{c.videos={train:tr,test:te,testFull:tf}},"객체 탐지 수업 영상 링크 저장",$("vidMsg"));
     if(ok)$("vidMsg").textContent="저장했어요. 1~2분 뒤부터 학생 학습지의 내려받기 버튼에 연결돼요.";
     $("vidSave").disabled=false;
   };
