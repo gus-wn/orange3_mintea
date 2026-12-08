@@ -325,7 +325,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <div class="sheet">
 <header class="head">
   <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>선생님 시연 · 1/3</span></div>
-  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><span class="now">1 직캠 ① 데이터</span><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 지화 단어 AI</a></nav>
+  <nav class="series" aria-label="객체 탐지 학습지"><a href="roboflow0.html">0 Roboflow 시작하기</a><span class="now">1 직캠 ① 데이터</span><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 그룹 직캠 AI</a></nav>
   <h1><small>활동 학습지 4 · 객체 탐지 1차시</small>아이유를 따라가자!<br>직캠 AI의 데이터 만들기</h1>
   <div class="idrow">
     <label for="sid">학번 <input id="sid" autocomplete="off"></label>
@@ -336,7 +336,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <b>학습 목표</b>
     <ul>
       <li>이미지 분류와 객체 탐지의 차이를 설명하고, 객체 탐지가 <b>분류 + 회귀</b>를 함께 한다는 것을 안다.</li>
-      <li>객체 탐지 모델이 돌려주는 값과 작동 과정, IoU, 모델의 종류를 설명할 수 있다.</li>
+      <li>4Ws로 문제를 정리하고, 객체 탐지 모델이 돌려주는 값과 작동 과정, 모델의 종류를 설명할 수 있다.</li>
       <li>선생님 시연을 보고 영상에서 학습 이미지를 뽑고 바운딩 박스(Annotation)를 표시하는 순서와 기준을 설명할 수 있다.</li>
       <li>학습·검증·테스트 데이터를 나누는 까닭과 과적합을 Orange3에서 배운 내용과 연결해 설명할 수 있다.</li>
     </ul>
@@ -380,6 +380,29 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <div class="check"><button type="button" data-check="pd-who,pd-where,pd-type">정답 확인</button><span class="result" id="r-pd-who"></span></div>
     <p class="result">이렇게 생활 속 문제를 AI가 다룰 수 있는 문제로 바꾸는 것을 <b>문제 정의</b>라고 해요.</p>
   </div>
+  <div class="concept">
+    <h3>함께 해보기 · 4Ws로 문제 찾기</h3>
+    <p>문제를 AI로 풀기 전에 <b>누가(Who) · 무엇이 문제인지(What) · 언제/어디서(Where) · 왜 해결하고 싶은지(Why)</b>를 정리하면 문제가 또렷해져요. 아래는 공공자전거 따릉이 관리자의 예시예요. (참고: Intel AI4Y)</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>따릉이 예시</th></tr></thead>
+    <tbody>
+      <tr><td><b>Who</b> 우리는</td><td>따릉이 관리자</td></tr>
+      <tr><td><b>What</b> 이런 문제가 있어</td><td>자전거를 고치고 준비하는 등 관리가 어렵다</td></tr>
+      <tr><td><b>Where</b> 언제·어디서</td><td>시민이 따릉이를 더 편하게 쓸 수 있도록 관리할 때</td></tr>
+      <tr><td><b>Why</b> 이렇게 되면 좋겠어</td><td>날씨와 환경에 따라 따릉이가 얼마나 필요할지 미리 알고 싶다</td></tr>
+    </tbody>
+  </table></div>
+  <div class="q">
+    <p class="qt" data-n="Q3.">‘직캠’ 문제를 4Ws로 정리해 봅시다. 시간이 남으면 SDGs(지속가능발전목표)와 관련된 다른 문제도 하나 찾아 써 봐요.</p>
+    <div class="plan">
+      <label>Who · 우리는<input class="line" id="w-who" aria-label="4Ws Who"></label>
+      <label>What · 이런 문제가 있어<input class="line" id="w-what" aria-label="4Ws What"></label>
+      <label>Where · 언제·어디서<input class="line" id="w-where" aria-label="4Ws Where"></label>
+      <label>Why · 이렇게 되면 좋겠어<input class="line" id="w-why" aria-label="4Ws Why"></label>
+      <label>(선택) SDGs와 관련된 다른 문제<input class="line" id="w-sdg" aria-label="SDGs 문제"></label>
+    </div>
+  </div>
 </section>
 
 <section class="act" id="a1">
@@ -389,7 +412,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>맞히려는 값이 <b>몇 가지 종류 중 하나</b>이면 분류, <b>숫자의 크기</b>이면 회귀였어요. Orange3에서는 둘을 따로 배웠지만, 객체 탐지 모델은 둘로 딱 나뉘지 않아요. <b>한 모델이 상자마다 두 가지를 동시에</b> 맞혀요. 요즘 AI 모델은 대부분 분류와 회귀를 함께 해요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q3.">각각 분류일까요, 회귀일까요?</p>
+    <p class="qt" data-n="Q4.">각각 분류일까요, 회귀일까요?</p>
     <div class="tbl"><table>
       <thead><tr><th>모델이 맞히는 것</th><th>문제 유형</th></tr></thead>
       <tbody>
@@ -405,7 +428,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>사진·영상은 픽셀 값을 모아도 정해진 열이 없어서 특징을 바로 꺼낼 수 없어요. 이런 데이터를 <b>비정형 데이터</b>라고 하고, 딥러닝 모델이 스스로 특징을 찾아내도록 학습시켜요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q4.">어떤 데이터일까요?</p>
+    <p class="qt" data-n="Q5.">어떤 데이터일까요?</p>
     <p>소득 예측에 쓴 CSV 표는 <select id="st-csv" data-ans="정형 데이터" aria-label="CSV 데이터 종류"><option value="">선택</option><option>정형 데이터</option><option>비정형 데이터</option></select>, 오늘 쓸 공연 영상은 <select id="st-vid" data-ans="비정형 데이터" aria-label="영상 데이터 종류"><option value="">선택</option><option>정형 데이터</option><option>비정형 데이터</option></select>이다.</p>
     <div class="check"><button type="button" data-check="st-csv,st-vid">정답 확인</button><span class="result" id="r-st-csv"></span></div>
   </div>
@@ -414,17 +437,39 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>Orange3에서는 표의 열마다 <b>feature</b>(단서)와 <b>target</b>(맞힐 정답)을 정했어요. 소득 예측에서는 소득 열이 target이었지요. 이미지 데이터에는 정답 열이 처음부터 있지 않아요. 그래서 <b>사람이 사진마다 정답 상자를 직접 그려 줘야</b> 하고, 이 일을 <b>Annotation(라벨링)</b>이라고 해요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q5.">빈칸을 채워 봅시다.</p>
+    <p class="qt" data-n="Q6.">빈칸을 채워 봅시다.</p>
     <p>객체 탐지에서 사진(픽셀)은 Orange3의 <select id="r-img" data-ans="feature" aria-label="사진의 Role"><option value="">선택</option><option>feature</option><option>target</option><option>meta</option></select>,
        사람이 그린 정답 상자와 클래스는 <select id="r-lab" data-ans="target" aria-label="라벨의 Role"><option value="">선택</option><option>feature</option><option>target</option><option>meta</option></select>에 해당한다.</p>
     <div class="check"><button type="button" data-check="r-img,r-lab">정답 확인</button><span class="result" id="r-r-img"></span></div>
+  </div>
+  <div class="q">
+    <p class="qt" data-n="Q7.">함께 해보기 · 인공지능 기초에서 배운 학습 유형(지도학습·비지도학습·강화학습) 중 객체 탐지 모델의 학습은 어디에 해당할까요?</p>
+    <p><select id="ml-type" data-ans="지도학습" aria-label="학습 유형"><option value="">선택</option><option>지도학습</option><option>비지도학습</option><option>강화학습</option></select></p>
+    <div class="check"><button type="button" data-check="ml-type">정답 확인</button><span class="result" id="r-ml-type"></span></div>
+    <p>그렇게 생각한 까닭과, 객체 탐지에서 <b>분류</b>와 <b>회귀</b>가 각각 무슨 일을 하는지 모둠에서 이야기하고 적어 봅시다.</p>
+    <textarea id="q-sup" aria-label="지도학습인 까닭과 분류·회귀의 역할"></textarea>
   </div>
 </section>
 
 <section class="act" id="a-model">
   <div class="act-h"><span class="no">개념 익히기</span><h2>객체 탐지 모델 자세히 보기</h2><span class="tool">12분</span></div>
 
-  <h3>① 객체 탐지 모델은 무엇을 돌려줄까?</h3>
+  <h3>① 이미지 분류와 객체 탐지 한눈에 보기</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>구분</th><th>이미지 분류</th><th>객체 탐지 (객체 인식)</th></tr></thead>
+    <tbody>
+      <tr><td><b>묻는 것</b></td><td>이 사진은 무엇인가?</td><td>사진 안에 무엇이 어디에, 몇 개 있는가?</td></tr>
+      <tr><td><b>결과</b></td><td>이름 1개 (예: 고양이 0.92)</td><td>대상마다 이름 + 상자 (예: 사람 x·y·w·h)</td></tr>
+      <tr><td><b>대상 수</b></td><td>보통 1개</td><td>여러 개도 가능</td></tr>
+      <tr><td><b>위치 정보</b></td><td>없음</td><td>있음</td></tr>
+      <tr><td><b>라벨 붙이기</b></td><td>사진마다 이름 1개 · 빠르고 쉬움</td><td>대상마다 상자 + 이름 · 오래 걸림</td></tr>
+      <tr><td><b>손실(틀린 정도)</b></td><td>분류 손실</td><td>분류 손실 + 위치 손실</td></tr>
+      <tr><td><b>어디에 쓰나</b></td><td>사진 분류, 사진 태그 달기</td><td>자율주행, CCTV, 의료 영상, 직캠</td></tr>
+    </tbody>
+  </table></div>
+  <p class="result">같은 사진이라도 ‘자동차 5대, 사람 3명’처럼 대상이 많을수록 상자를 하나하나 그려야 해서 라벨 붙이기가 훨씬 힘들어져요. 명절 고속도로 톨게이트 사진에 차마다 상자를 그린다고 생각해 보세요.</p>
+
+  <h3>② 객체 탐지 모델은 무엇을 돌려줄까?</h3>
   <div class="read">
     <p>객체 탐지 모델은 사진에서 관심 있는 대상을 <b>하나하나</b> 찾아 주위에 상자를 그려요. 찾은 대상마다 세 가지를 돌려줘요.</p>
   </div>
@@ -438,7 +483,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   </table></div>
   <p class="tip"><b>한계</b> 객체 탐지는 무엇이, 어디에, 몇 개 있는지는 알려 주지만 대상의 <b>정확한 모양(윤곽선)</b>은 알려 주지 않아요. 윤곽선까지 필요하면 <b>인스턴스 분할(Instance Segmentation)</b>을 써요.</p>
   <div class="q">
-    <p class="qt" data-n="Q6.">객체 탐지만으로 할 수 있는 일을 모두 골라 봅시다.</p>
+    <p class="qt" data-n="Q8.">객체 탐지만으로 할 수 있는 일을 모두 골라 봅시다.</p>
     <div class="tick">
       <label><input type="checkbox" id="od-c1"> 무대 위에 사람이 몇 명 있는지 세기</label>
       <label><input type="checkbox" id="od-c2"> 대상이 화면의 어느 쪽에 있는지 알아내기</label>
@@ -447,7 +492,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <div class="check"><button type="button" id="od-cbtn">정답 확인</button><span class="result" id="r-od-c"></span></div>
   </div>
 
-  <h3>② 모델 안에서는 무슨 일이 일어날까?</h3>
+  <h3>③ 모델 안에서는 무슨 일이 일어날까?</h3>
   <div class="flow4">
     <div><b>특징 찾기</b>사진의 픽셀에서 선·색·모양을 찾고, 이를 모아 눈·코·얼굴 같은 더 큰 특징을 만들어요. 이 부분을 <b>백본</b>이라고 해요.</div>
     <div><b>후보 상자 예측</b>찾은 특징으로 상자 후보를 여러 개 만들고, 후보마다 <b>클래스 확률</b>(분류)과 <b>x·y·너비·높이</b>(회귀)를 예측해요.</div>
@@ -459,13 +504,13 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>소득 예측 회귀에서는 예측값과 실제값의 차이(RMSE)로 모델을 평가했지요. 객체 탐지의 손실도 비슷해요. <b>이름을 틀린 정도(분류 손실)</b>와 <b>상자 위치가 어긋난 정도(위치 손실)</b>를 더해, 이 값이 작아지도록 학습해요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q7.">한 사람 얼굴에 상자 세 개가 겹쳐 나왔어요. (신뢰도 0.91, 0.78, 0.42) ‘상자 정리’ 단계가 끝나면 어떻게 될까요?</p>
+    <p class="qt" data-n="Q9.">한 사람 얼굴에 상자 세 개가 겹쳐 나왔어요. (신뢰도 0.91, 0.78, 0.42) ‘상자 정리’ 단계가 끝나면 어떻게 될까요?</p>
     <p><select id="nms" data-ans="0.91 상자 하나만 남는다" aria-label="상자 정리 결과"><option value="">선택</option><option>세 상자가 모두 남는다</option><option>0.91 상자 하나만 남는다</option><option>세 상자의 평균 위치에 새 상자를 그린다</option></select></p>
     <div class="check"><button type="button" data-check="nms">정답 확인</button><span class="result" id="r-nms"></span></div>
-    <p class="result">YOLO 같은 모델은 이 정리 과정(NMS)을 따로 거쳐요. 우리가 쓸 RF-DETR 같은 DETR 계열 모델은 처음부터 대상 하나에 상자 하나만 내도록 학습해서 이 과정이 필요 없어요.</p>
+    <p class="result">우리가 쓸 YOLOv11 같은 YOLO 계열 모델은 이 정리 과정(NMS)을 따로 거쳐요. RF-DETR 같은 DETR 계열 모델은 처음부터 대상 하나에 상자 하나만 내도록 학습해서 이 과정이 필요 없어요.</p>
   </div>
 
-  <h3>③ 상자가 ‘맞았다’는 기준: IoU</h3>
+  <h3>④ 상자가 ‘맞았다’는 기준: IoU</h3>
   <div class="read"><p>예측 상자가 정답 상자와 완전히 똑같기는 어려워요. 그래서 두 상자가 <b>얼마나 겹치는지</b>로 맞았는지 판단해요. <b>IoU = 겹친 넓이 ÷ 두 상자를 합친 넓이</b>이고, 0(안 겹침)~1(완전히 같음) 사이 값이에요. 보통 IoU가 <b>0.5 이상</b>이면 맞힌 것으로 봐요. 2차시 성적표의 <b>mAP@50</b>의 50이 바로 이 0.5예요.</p></div>
   <div class="iou">
     <div class="ctrl"><label>예측 상자 옮기기 <input type="range" class="live" id="iouDx" min="-100" max="100" step="5" value="25" aria-label="예측 상자 이동"></label> <span class="mono" id="iouV"></span></div>
@@ -478,29 +523,29 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     </svg>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q8.">정답 상자와 예측 상자가 둘 다 가로 100 × 세로 120이고, 예측 상자가 옆으로 <b>50</b>만큼 밀려 있어요.</p>
+    <p class="qt" data-n="Q10.">정답 상자와 예측 상자가 둘 다 가로 100 × 세로 120이고, 예측 상자가 옆으로 <b>50</b>만큼 밀려 있어요.</p>
     <p>겹친 넓이 = 50 × 120 = <input class="blank" id="iou-i" data-ans="6000" inputmode="numeric" aria-label="겹친 넓이">, 합친 넓이 = 12000 + 12000 − 6000 = <input class="blank" id="iou-u" data-ans="18000" inputmode="numeric" aria-label="합친 넓이">,
        IoU ≈ <input class="blank" id="iou-v" data-ans="0.33|0.333|.33|1/3" inputmode="decimal" aria-label="IoU">이므로 이 예측은 <select id="iou-j" data-ans="맞힌 것으로 보지 않는다" aria-label="판정"><option value="">선택</option><option>맞힌 것으로 본다</option><option>맞힌 것으로 보지 않는다</option></select>.</p>
     <div class="check"><button type="button" data-check="iou-i,iou-u,iou-v,iou-j">정답 확인</button><span class="result" id="r-iou-i"></span></div>
   </div>
 
-  <h3>④ Roboflow에서 고를 수 있는 객체 탐지 모델</h3>
+  <h3>⑤ Roboflow에서 고를 수 있는 객체 탐지 모델</h3>
   <div class="tbl"><table>
     <thead><tr><th>계열</th><th>대표 모델 (최신 릴리스)</th><th>특징</th><th>라이선스</th></tr></thead>
     <tbody>
-      <tr><td><b>DETR 계열</b><br>(트랜스포머)</td><td><b>RF-DETR</b> (2026)</td><td>Roboflow가 만든 모델. 상자 정리(NMS) 없이 대상마다 상자 하나씩. <b>우리 수업에서 사용</b></td><td>Apache 2.0, 상업적 용도도 무료 (일부 크기는 PML 1.0)</td></tr>
-      <tr><td><b>YOLO 계열</b><br>(한 번에 보기)</td><td>YOLO26 (2026), YOLOv12 (2025), YOLO11 (2024), YOLOv9, YOLOv5</td><td>사진을 한 번 훑어 상자를 바로 예측. 빠르고 널리 쓰임</td><td>대부분 AGPL-3.0 (상업용은 따로 라이선스, YOLOv9는 GPL-3.0)</td></tr>
+      <tr><td><b>YOLO 계열</b><br>(한 번에 보기)</td><td><b>YOLOv11</b> (2024), YOLO26 (2026), YOLOv12 (2025), YOLOv9, YOLOv5</td><td>대상의 위치와 이름을 한 번에 예측해요. 빠르고 안정적이라 실시간 영상에도 알맞아요. <b>우리 수업: YOLOv11 · Fast 크기(무료)</b></td><td>대부분 AGPL-3.0 (상업용은 따로 라이선스, YOLOv9는 GPL-3.0)</td></tr>
+      <tr><td><b>DETR 계열</b><br>(트랜스포머)</td><td>RF-DETR (2026)</td><td>Roboflow가 만든 모델. 상자 정리(NMS) 없이 대상마다 상자 하나씩. 정확하지만 학습이 더 오래 걸려요</td><td>Apache 2.0, 상업적 용도도 무료 (일부 크기는 PML 1.0)</td></tr>
       <tr><td><b>Roboflow 자체 모델</b></td><td>Roboflow 3.0 (2023), YOLOlite (2026), Roboflow Instant (2025)</td><td>Roboflow 안에서 쉽게 학습·배포</td><td>Roboflow 라이선스</td></tr>
       <tr><td><b>글로 찾는 모델</b><br>(파운데이션 모델)</td><td>Grounding DINO, OWLv2 (2023), PaliGemma 2 (2024)</td><td>“사람”, “병”처럼 글로 이름만 알려 줘도 미리 학습하지 않은 대상을 찾아요. 자동 라벨링에도 쓰여요</td><td>원본 프로젝트 라이선스</td></tr>
     </tbody>
   </table></div>
   <p class="result">모델마다 내보내기·배포 지원은 다를 수 있어요. 자세한 것은 Roboflow 문서의 ‘지원되는 모델’ 표에서 확인해요.</p>
   <div class="q">
-    <p class="qt" data-n="Q9.">우리 수업에서 RF-DETR을 쓰는 까닭으로 알맞은 것을 표에서 찾아 두 가지 써 봅시다.</p>
-    <textarea id="q-rfdetr" aria-label="RF-DETR을 쓰는 까닭" style="min-height:64px"></textarea>
+    <p class="qt" data-n="Q11.">우리 수업에서 YOLOv11(Fast)을 쓰는 까닭을 표에서 찾아 두 가지 써 봅시다.</p>
+    <textarea id="q-yolo" aria-label="YOLOv11을 쓰는 까닭" style="min-height:64px"></textarea>
   </div>
 
-  <h3>⑤ Roboflow로 모델을 만드는 순서</h3>
+  <h3>⑥ Roboflow로 모델을 만드는 순서</h3>
   <ol class="steps">
     <li><b>프로젝트 만들기</b>: 프로젝트 유형으로 ‘객체 감지(Object Detection)’를 골라요.</li>
     <li><b>사진 올리고 라벨 붙이기</b>: 직접 상자를 그리거나 AI의 도움을 받아요.
@@ -509,14 +554,14 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
         <li><b>라벨 지원</b>: 모델이 상자를 제안해요. · <b>스마트 선택</b>: 한 번 클릭하면 대상의 윤곽을 잡아 줘요. · <b>상자 프롬프트</b>: 내가 그린 상자와 닮은 대상을 모두 찾아 줘요.</li>
       </ul></li>
     <li><b>데이터셋 버전 만들기</b>: 학습·검증·테스트 나누기, 전처리, 증강 설정을 <b>고정한 스냅샷</b>이에요.</li>
-    <li><b>학습하기</b>: ‘학습’ → ‘사용자 지정 학습(Custom Train)’ → 아키텍처(모델 종류)와 크기를 골라요.</li>
+    <li><b>학습하기</b>: Train Model → 모델 계열(예: YOLOv11)과 크기(예: Fast)를 고르고, 미리 공부한 MS COCO 체크포인트에서 출발해요.</li>
   </ol>
   <div class="q">
-    <p class="qt" data-n="Q10.">자동 라벨링으로 상자 250개가 1분 만에 그려졌어요. 바로 학습에 써도 될까요? 대상이 있는데 상자가 빠지는 ‘라벨 누락’이나 엉뚱한 곳에 그려진 상자를 떠올리며 써 봅시다.</p>
+    <p class="qt" data-n="Q12.">자동 라벨링으로 상자 250개가 1분 만에 그려졌어요. 바로 학습에 써도 될까요? 대상이 있는데 상자가 빠지는 ‘라벨 누락’이나 엉뚱한 곳에 그려진 상자를 떠올리며 써 봅시다.</p>
     <textarea id="q-auto" aria-label="자동 라벨링 검토" style="min-height:64px"></textarea>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q11.">데이터셋 버전을 ‘고정된 스냅샷’으로 저장해 두면 어떤 점이 좋을까요?</p>
+    <p class="qt" data-n="Q13.">데이터셋 버전을 ‘고정된 스냅샷’으로 저장해 두면 어떤 점이 좋을까요?</p>
     <p><select id="snap" data-ans="같은 데이터로 여러 모델을 공정하게 비교할 수 있다" aria-label="스냅샷의 좋은 점"><option value="">선택</option><option>사진 용량이 줄어든다</option><option>같은 데이터로 여러 모델을 공정하게 비교할 수 있다</option><option>라벨을 붙이지 않아도 된다</option></select></p>
     <div class="check"><button type="button" data-check="snap">정답 확인</button><span class="result" id="r-snap"></span></div>
   </div>
@@ -526,9 +571,13 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   <div class="act-h"><span class="no">활동 1</span><h2>선생님 시연 ① 프로젝트 만들고 영상에서 사진 뽑기</h2><span class="tool">15분 · 선생님 화면</span></div>
   <p class="tip"><b>오늘은 보고 정리하기</b> 선생님이 직캠 AI를 만드는 과정을 화면으로 보여 줘요. 순서를 잘 보고 질문에 답해 두면, 다음 시간(학습지 2)에 내 손으로 똑같이 만들 수 있어요.</p>
   <ol class="steps">
-    <li>선생님이 <b>Projects → + New Project</b>를 눌러 이름을 적고(예: Object_Detection_IU), Visibility는 <b>Private</b>, Project Type은 <b>Object Detection</b>을 골라 <b>Create Private Project</b>를 눌러요. (학습지 0의 활동 4)</li>
-    <li>선생님이 학습용 영상(‘너랑 나’ 뮤직비디오, 4분 16초)을 <b>Upload Data</b>에 올리고, 프레임 추출 간격을 <b>1초에 1장</b>으로 정해요. 약 250장이 뽑혀요.</li>
-    <li>뽑힌 사진 중에서 <b>구도·거리·배경이 서로 다른</b> 장면을 골라 남겨요. 어떤 장면을 고르는지 잘 봐 두세요.</li>
+    <li>선생님이 <b>Projects → + New Project</b>를 누르고 아래처럼 정해요.
+      <div class="tbl"><table><tbody>
+        <tr><td>Project Name</td><td>직캠 만들기</td></tr><tr><td>Annotation Group</td><td>objects</td></tr>
+        <tr><td>Visibility</td><td>Private (막혀 있으면 Public)</td></tr><tr><td>Tool</td><td>Traditional</td></tr><tr><td>Project Type</td><td>Object Detection (객체 인식)</td></tr>
+      </tbody></table></div></li>
+    <li>선생님이 학습용 영상(‘너랑 나’ 뮤직비디오, 4분 16초)을 <b>Upload Data</b>에 올리고, 뽑을 사진이 <b>100장 안쪽</b>이 되도록 간격을 정해요. (예: 2.4초에 1장 → 약 107장) 그다음 <b>Choose Frame Rate</b>를 누르고, Batch Name을 <code>직캠 데이터 1</code>로 적어 <b>Save and Continue</b>를 눌러요.</li>
+    <li>뽑힌 사진에 <b>구도·거리·배경이 다른</b> 장면이 고루 들어 있는지 함께 살펴봐요.</li>
   </ol>
   <div class="figs">
     <figure class="fig"><img src="img/rf-new-project.jpg" alt="Roboflow 새 프로젝트 만들기 화면"><figcaption>[그림] 새 프로젝트: 이름 · Private · Object Detection</figcaption></figure>
@@ -536,12 +585,12 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   </div>
   <p class="tip"><b>자료 사용</b> 수업에 쓰는 영상은 실습용으로만 써요. 다음 시간에 내려받으면 다른 곳에 올리거나 공유하지 않고, 수업이 끝나면 지워요.</p>
   <div class="q">
-    <p class="qt" data-n="Q12.">1초에 30장을 뽑아 사진을 1,500장 모으면, 1초에 1장씩 뽑은 50장보다 무조건 좋은 데이터일까요? 까닭을 써 봅시다.</p>
+    <p class="qt" data-n="Q14.">1초에 30장을 뽑아 사진을 7,000장 넘게 모으면, 2.4초에 1장씩 뽑은 약 100장보다 무조건 좋은 데이터일까요? 까닭을 써 봅시다.</p>
     <textarea id="q4" aria-label="Q4 답"></textarea>
     <details class="hint"><summary>힌트</summary>바로 옆 프레임끼리는 얼마나 다를까요? 장수가 많은 것과 장면이 다양한 것은 같을까요?</details>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q13.">우리가 고른 사진에 이런 장면이 들어 있는지 확인해 봅시다.</p>
+    <p class="qt" data-n="Q15.">선생님이 뽑은 사진에 이런 장면이 들어 있는지 확인해 봅시다.</p>
     <div class="tick">
       <label><input type="checkbox" id="d1"> 대상이 <b>크게</b>(가까이) 나온 장면</label>
       <label><input type="checkbox" id="d2"> 대상이 <b>작게</b>(멀리) 나온 장면</label>
@@ -552,7 +601,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p class="result">대상이 없는 장면도 있어야 AI가 ‘없을 때는 상자를 그리지 않는다’를 배워요. 이런 사진을 <b>음성 예제</b>(라벨 없는 사진)라고 해요. 음성 예제가 없으면 대상이 없는 장면에도 상자를 그리는 <b>오탐</b>이 늘어요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q14.">백댄서가 찍힌 사진은 어떤 영향을 줄까요?</p>
+    <p class="qt" data-n="Q16.">백댄서가 찍힌 사진은 어떤 영향을 줄까요?</p>
     <div class="tbl"><table>
       <thead><tr><th>우리 데이터</th><th>AI에게는</th></tr></thead>
       <tbody>
@@ -571,22 +620,26 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   <div class="act-h"><span class="no">활동 2</span><h2>선생님 시연 ② 정답 상자 그리기 (Annotation)</h2><span class="tool">15분 · 모둠 토의</span></div>
   <div class="read"><p>정답 상자는 AI가 공부할 <b>정답지</b>예요. 사람마다 기준이 다르면 AI는 무엇이 정답인지 헷갈립니다. 그래서 그리기 전에 기준부터 정해요.</p></div>
   <div class="q">
-    <p class="qt" data-n="Q15.">선생님이 그리는 것을 보고, 다음 시간에 내가 쓸 라벨링 기준을 정해 봅시다.</p>
+    <p class="qt" data-n="Q17.">선생님이 그리는 것을 보고, 다음 시간에 내가 쓸 라벨링 기준을 정해 봅시다.</p>
     <div class="plan">
       <label>무엇에 상자를 그릴까?
         <select id="lb-what" aria-label="상자 대상"><option value="">선택</option><option>얼굴만</option><option>머리부터 발끝까지(전신)</option></select></label>
       <label>얼굴이 반쯤 가렸을 때는?<input class="line" id="lb-hide" aria-label="가려진 대상 기준"></label>
       <label>누구인지 사람도 알아볼 수 없는 장면은?<input class="line" id="lb-unk" aria-label="판별 불가 장면 기준"></label>
     </div>
+    <div class="concept"><h3>이번 실습의 상자 기준 (연수 교재)</h3><ul class="plain">
+      <li>대상은 <b>얼굴 영역</b>으로 정한다.</li><li>상자가 얼굴 둘레를 너무 넉넉하게 감싸지 않게 한다.</li>
+      <li>정면 얼굴과 옆얼굴 모두 같은 기준으로 그린다.</li><li>흐리거나 일부가 가려진 얼굴도 되도록 포함한다.</li></ul>
+      <p>기준을 미리 정해 두면 사람마다 다르게 그리는 일을 줄일 수 있어요.</p></div>
     <p class="tip"><b>꼭 지켜요</b> 아주 <b>멀리 있거나 작아도</b> 대상이 맞다면 반드시 상자를 그려요. 빠뜨리면 AI는 ‘작은 대상은 대상이 아니다’라고 배워요. <b>전신</b>으로 정했다면 머리부터 발끝까지 모두 들어가게 그려요. 그리고 상자마다 위치와 이름표가 모두 정확해야 해요.</p>
   </div>
   <ol class="steps">
-    <li>선생님이 <b>Annotate</b>에서 대상에 꼭 맞게 상자를 그려요. 배경이 너무 많이 들어가지 않게 하는 것을 봐 두세요.</li>
-    <li>모든 상자에 <b>같은 클래스 이름</b>을 붙여요. (예: Object-Detection-IU)</li>
+    <li>선생님이 왼쪽 <b>Annotate</b> 탭에서 <code>직캠 데이터 1</code>을 고르고 <b>Label Myself</b>를 눌러요. 오른쪽 <b>bounding box tool</b>로 대상의 얼굴에 상자를 그려요.</li>
+    <li>클래스 이름은 <b>IU</b>로 정하고, 모든 상자에 같은 이름을 붙여요.</li>
     <li>다음 시간에는 원리를 익히려고 <b>직접</b> 그려요. 실제 프로젝트에서는 자동 라벨링을 쓰고 사람이 검토하기도 해요.</li>
     <li>다음 시간에는 짝과 사진을 바꿔 보며 빠진 상자·너무 큰 상자를 고쳐요.</li>
   </ol>
-  <div class="shot">[캡처 넣을 자리] 얼굴에 바운딩 박스와 클래스 지정</div>
+  <div class="shot">[캡처 넣을 자리] Label Myself · 얼굴에 상자와 클래스 IU</div>
   <div class="concept">
     <h3>알아두기 · 정답을 표시하는 여러 방법</h3>
     <ul class="plain">
@@ -596,7 +649,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     </ul>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q16.">어떤 방법이 알맞을까요?</p>
+    <p class="qt" data-n="Q18.">어떤 방법이 알맞을까요?</p>
     <div class="tbl"><table>
       <thead><tr><th>하고 싶은 일</th><th>표시 방법</th></tr></thead>
       <tbody>
@@ -609,7 +662,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <div class="check"><button type="button" data-check="an-1,an-2,an-3,an-4">정답 확인</button><span class="result" id="r-an-1"></span></div>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q17.">다음 두 사진은 Roboflow에서 똑같이 ‘상자 0개’로 보여요. 무엇이 다른지 골라 봅시다.</p>
+    <p class="qt" data-n="Q19.">다음 두 사진은 Roboflow에서 똑같이 ‘상자 0개’로 보여요. 무엇이 다른지 골라 봅시다.</p>
     <div class="tbl"><table>
       <thead><tr><th>사진</th><th>무엇일까?</th></tr></thead>
       <tbody>
@@ -630,21 +683,22 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>태아 건강 분류에서 Random Forest의 CA는 Test and Score에서 0.923이었는데, Predictions에서는 0.970이 나왔어요. Predictions에 넣은 데이터가 <b>모델이 이미 공부한 데이터</b>였기 때문이에요. 실력은 <b>처음 보는 데이터</b>로 재야 해요.</p>
   </div>
   <div class="read"><p><b>Versions</b>에서 데이터 버전을 만들 때 사진을 세 묶음으로 나눕니다.</p></div>
+  <div class="read"><p>선생님이 Annotate 화면 위쪽의 <b>Add Images to Dataset</b>을 누르고, Method를 <b>Split Images Between Train/Valid/Test</b>로 두어요. 처음 값은 <b>Train 70% · Valid 20% · Test 10%</b>예요.</p></div>
   <div class="tbl"><table>
-    <thead><tr><th>묶음</th><th>하는 일</th><th class="num">예시(50장)</th></tr></thead>
+    <thead><tr><th>묶음</th><th>하는 일</th><th class="num">예시(81장)</th></tr></thead>
     <tbody>
-      <tr><td>Train (학습용)</td><td>모델이 보고 공부하는 사진</td><td class="num">40장</td></tr>
-      <tr><td>Validation (검증용)</td><td>공부하는 중간에 실력을 점검하는 사진. <b>과적합</b>이 시작되면 학습을 멈추고, 가장 좋은 설정을 고를 때 써요.</td><td class="num">5장</td></tr>
-      <tr><td>Test (테스트용)</td><td>다 배운 뒤 마지막으로 실력을 확인하는 사진</td><td class="num">5장</td></tr>
+      <tr><td>Train (학습용) 70%</td><td>모델이 보고 공부하는 사진</td><td class="num">57장</td></tr>
+      <tr><td>Validation (검증용) 20%</td><td>공부하는 중간에 실력을 점검하는 사진. <b>과적합</b>이 시작되면 학습을 멈추고, 가장 좋은 설정을 고를 때 써요.</td><td class="num">16장</td></tr>
+      <tr><td>Test (테스트용) 10%</td><td>다 배운 뒤 마지막으로 실력을 확인하는 사진</td><td class="num">8장</td></tr>
     </tbody>
   </table></div>
   <div class="q">
-    <p class="qt" data-n="Q18.">빈칸을 채워 봅시다.</p>
-    <p>50장 중 학습용 40장은 전체의 <input class="blank" id="b-pct" data-ans="80|80%|80퍼센트" inputmode="numeric" aria-label="학습용 비율">%이다. Orange3 Test and Score에서 데이터를 나눠 평가했던 것처럼, 테스트용 사진은 학습에 <select id="b-use" data-ans="쓰지 않는다" aria-label="테스트 사진 사용"><option value="">선택</option><option>함께 쓴다</option><option>쓰지 않는다</option></select>.</p>
+    <p class="qt" data-n="Q20.">빈칸을 채워 봅시다.</p>
+    <p>81장 중 학습용 57장은 전체의 약 <input class="blank" id="b-pct" data-ans="70|70%|70퍼센트" inputmode="numeric" aria-label="학습용 비율">%이다. Orange3 Test and Score에서 데이터를 나눠 평가했던 것처럼, 테스트용 사진은 학습에 <select id="b-use" data-ans="쓰지 않는다" aria-label="테스트 사진 사용"><option value="">선택</option><option>함께 쓴다</option><option>쓰지 않는다</option></select>.</p>
     <div class="check"><button type="button" data-check="b-pct,b-use">정답 확인</button><span class="result" id="r-b-pct"></span></div>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q19.">1초 간격으로 뽑은 바로 옆 장면 두 장이 하나는 Train, 하나는 Test에 들어갔어요. 테스트 점수를 믿어도 될까요?</p>
+    <p class="qt" data-n="Q21.">1초 간격으로 뽑은 바로 옆 장면 두 장이 하나는 Train, 하나는 Test에 들어갔어요. 테스트 점수를 믿어도 될까요?</p>
     <textarea id="q9" aria-label="Q9 답"></textarea>
     <details class="hint"><summary>힌트</summary>시험 문제와 거의 똑같은 문제를 미리 풀어 본 학생의 점수는 진짜 실력일까요?</details>
   </div>
@@ -653,7 +707,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p>학습용 사진만 통째로 외워서, 학습용에서는 잘 맞히는데 처음 보는 사진에서는 못 맞히는 상태를 <b>과적합</b>이라고 해요. 검증용 사진은 이런 상태를 찾아내는 감시자예요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q20.">테스트 사진이 꼭 필요한 까닭을 생각해 봅시다. 강아지 사진 5,000장과 고양이 사진 5,000장을 모았다면, 이 사진들이 세상의 모든 강아지와 고양이를 대표할까요?</p>
+    <p class="qt" data-n="Q22.">테스트 사진이 꼭 필요한 까닭을 생각해 봅시다. 강아지 사진 5,000장과 고양이 사진 5,000장을 모았다면, 이 사진들이 세상의 모든 강아지와 고양이를 대표할까요?</p>
     <textarea id="q-pop" aria-label="표본과 모집단"></textarea>
     <details class="hint"><summary>힌트</summary>우리가 모은 사진은 세상 전체(모집단)에서 일부만 뽑은 표본이에요. 표본이 전체를 얼마나 잘 닮았는지는 학습에 쓰지 않은 사진으로 시험해 봐야 알 수 있어요.</details>
   </div>
@@ -668,13 +722,13 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   <pre class="code">0 0.48828125 0.216796875 0.0625 0.1396484375
 # 클래스 번호 · 중심 x · 중심 y · 너비 · 높이  (사진 전체를 1로 본 비율)</pre>
   <div class="q">
-    <p class="qt" data-n="Q21.">정답 상자를 읽어 봅시다.</p>
+    <p class="qt" data-n="Q23.">정답 상자를 읽어 봅시다.</p>
     <p>상자 중심은 사진 왼쪽에서 약 <input class="blank" id="yl-x" data-ans="48.8|48.8%|49|49%|48.83" inputmode="decimal" aria-label="중심 x 퍼센트">%, 위에서 약 <input class="blank" id="yl-y" data-ans="21.7|21.7%|22|22%|21.68" inputmode="decimal" aria-label="중심 y 퍼센트">% 내려온 곳에 있다. 상자 너비는 사진 가로의 <input class="blank" id="yl-w" data-ans="6.25|6.25%|6.3|6.3%" inputmode="decimal" aria-label="너비 퍼센트">%이다.</p>
     <p>512×512로 바꾼 사진에서는 중심 x가 0.48828125 × 512 = <input class="blank" id="yl-px" data-ans="250|250픽셀|250px" inputmode="numeric" aria-label="중심 x 픽셀">픽셀, 너비가 0.0625 × 512 = <input class="blank" id="yl-pw" data-ans="32|32픽셀|32px" inputmode="numeric" aria-label="너비 픽셀">픽셀이다.</p>
     <div class="check"><button type="button" data-check="yl-x,yl-y,yl-w,yl-px,yl-pw">정답 확인</button><span class="result" id="r-yl-x"></span></div>
     <details class="hint"><summary>힌트</summary>비율에 100을 곱하면 퍼센트, 사진 크기를 곱하면 픽셀이 돼요. 0.0625 × 100 = 6.25</details>
   </div>
-  <div class="shot">[캡처 넣을 자리] Versions · Train/Valid/Test 나누기 · 전처리 설정</div>
+  <div class="shot">[캡처 넣을 자리] Add Images to Dataset · Train 70 / Valid 20 / Test 10</div>
 </section>
 
 <section class="act rq" id="read-quiz">
@@ -695,11 +749,11 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <section class="act" id="a5">
   <div class="act-h"><span class="no">정리하기</span><h2>오늘 만든 데이터</h2></div>
   <div class="concept">
-    <h3>영상 → 사진 뽑기 → 정답 상자(Annotation) → 학습·검증·테스트 나누기</h3>
+    <h3>영상 → 사진 뽑기(100장 안쪽) → 얼굴에 상자(Label Myself, 클래스 IU) → 학습·검증·테스트 나누기(70·20·10) → YOLOv11 Fast로 학습</h3>
     <p>다음 시간에는 오늘 본 순서 그대로 <b>내 손으로 직캠 AI를 만들어요</b>. 영상을 내려받아 사진을 고르고, 상자를 그리고, 학습시킨 뒤 처음 보는 장면으로 시험해요.</p>
   </div>
   <div class="q">
-    <p class="qt" data-n="Q22.">Orange3의 표 데이터와 오늘의 사진 데이터를 비교해, <b>정답(target)을 준비하는 방법</b>이 어떻게 달랐는지 써 봅시다.</p>
+    <p class="qt" data-n="Q24.">Orange3의 표 데이터와 오늘의 사진 데이터를 비교해, <b>정답(target)을 준비하는 방법</b>이 어떻게 달랐는지 써 봅시다.</p>
     <textarea id="q10" aria-label="Q10 답"></textarea>
   </div>
   <div class="q">

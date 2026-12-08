@@ -11,6 +11,7 @@
  "videos": {
   "train": "https://drive.google.com/file/d/1FEwXOT5gA4Qa6OGlt8V1-u7n-146V2oJ/view?usp=drive_link",
   "test": "https://drive.google.com/file/d/1wxY0Y6FnpsELwoA9NO7dOjiI4cepVlo0/view?usp=sharing",
-  "testFull": "https://drive.google.com/file/d/15jryNN6EjpUW7IKbiiCzo5dwHtTNeuYo/view?usp=sharing"
+  "testFull": "https://drive.google.com/file/d/15jryNN6EjpUW7IKbiiCzo5dwHtTNeuYo/view?usp=sharing",
+  "group": ""
  }
 }

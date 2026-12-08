@@ -325,7 +325,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 <div class="sheet">
 <header class="head">
   <div class="course"><a class="home" href="index.html">← 밍티의 수업 목록</a><span>정보 · 인공지능 수업 | 객체 탐지</span><span>Roboflow 준비</span></div>
-  <nav class="series" aria-label="객체 탐지 학습지"><span class="now">0 Roboflow 시작하기</span><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 지화 단어 AI</a></nav>
+  <nav class="series" aria-label="객체 탐지 학습지"><span class="now">0 Roboflow 시작하기</span><a href="worksheet4.html">1 직캠 ① 데이터</a><a href="worksheet5.html">2 직캠 ② 직접 만들기</a><a href="worksheet6.html">3 그룹 직캠 AI</a></nav>
   <h1><small>활동 학습지 0 · 준비하기</small>Roboflow<br>가입하고 둘러보기</h1>
   <div class="idrow">
     <label for="sid">학번 <input id="sid" autocomplete="off"></label>
@@ -336,7 +336,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <b>학습 목표</b>
     <ul>
       <li>Roboflow에 가입하고 내 워크스페이스를 만들 수 있다.</li>
-      <li>Roboflow의 주요 메뉴와 새 프로젝트 화면의 설정(Visibility, Project Type)을 알 수 있다.</li>
+      <li>Roboflow의 주요 메뉴와 새 프로젝트 화면의 설정(Project Name, Visibility, Project Type)을 알 수 있다.</li>
       <li>크레딧(사용량)의 뜻을 알고, 데이터를 안전하게 다루는 약속을 지킬 수 있다.</li>
     </ul>
   </div>
@@ -419,7 +419,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <p class="qt" data-n="Q3.">어느 메뉴에서 할까요?</p>
     <p>새 프로젝트를 만들고 사진을 올린다 → <select id="mn-1" data-ans="Projects" aria-label="사진 올리기 메뉴"><option value="">선택</option><option>Agent</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
     <p>남은 크레딧을 확인한다 → <select id="mn-2" data-ans="Plan &amp; Billing" aria-label="크레딧 확인 메뉴"><option value="">선택</option><option>Agent</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
-    <p>다른 사람이 공개한 지화 데이터셋을 찾아본다 → <select id="mn-3" data-ans="Universe" aria-label="공개 데이터 메뉴"><option value="">선택</option><option>Agent</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
+    <p>다른 사람이 공개한 얼굴·손 데이터셋을 찾아본다 → <select id="mn-3" data-ans="Universe" aria-label="공개 데이터 메뉴"><option value="">선택</option><option>Agent</option><option>Projects</option><option>Universe</option><option>Plan &amp; Billing</option></select></p>
     <div class="check"><button type="button" data-check="mn-1,mn-2,mn-3">정답 확인</button><span class="result" id="r-mn-1"></span></div>
   </div>
 </section>
@@ -436,17 +436,25 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     </span>
     <figcaption>[그림 0-2] 새 프로젝트 만들기 화면 (Let's create your project.)</figcaption>
   </figure>
-  <ol class="steps">
-    <li><b>Project Name</b>: 프로젝트 이름을 적어요. 비워 두면 ‘Name cannot be empty’가 떠요. (예: <code>Object_Detection_IU</code>)</li>
-    <li><b>Visibility</b>: 처음에는 <b>Public(공개)</b>이 골라져 있을 수 있어요. 반드시 <b>Private(비공개)</b>를 눌러요. Public으로 만들면 우리 사진이 Universe에 공개되고, 라이선스(CC BY 4.0)에 따라 누구나 가져다 쓸 수 있어요.</li>
-    <li><b>Project Type</b>: <b>Object Detection</b>을 골라요. ‘Bounding Boxes · Counts · Tracking’이라고 적혀 있지요. 사진 전체에 이름 하나를 붙이는 <b>Classification</b>, 모양까지 오려 내는 <b>Instance Segmentation</b>과 헷갈리지 않아요. 어떤 유형인지 모르겠으면 위쪽 <b>Roboflow Agent</b> 칸에 물어볼 수 있어요.</li>
-    <li>맨 아래 버튼 글씨가 <b>Create Private Project</b>로 바뀌었는지 확인하고 눌러요. <b>Create Public Project</b>라고 적혀 있다면 2번을 다시 확인해요.</li>
-  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>번호</th><th>항목</th><th>1차시에 넣을 값 (연수 교재)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Project Name</b></td><td>직캠 만들기 · 비워 두면 ‘Name cannot be empty’가 떠요</td></tr>
+      <tr><td>2</td><td><b>Visibility</b></td><td><b>Private</b>를 누를 수 있으면 Private, 막혀 있으면 Public 그대로</td></tr>
+      <tr><td>–</td><td><b>Annotation Group · Tool</b></td><td>objects · Traditional (처음 값 그대로)</td></tr>
+      <tr><td>3</td><td><b>Project Type</b></td><td><b>Object Detection</b> · ‘Bounding Boxes · Counts · Tracking’이라고 적혀 있어요</td></tr>
+      <tr><td>4</td><td><b>Create … Project</b></td><td>위를 다 정한 뒤 누르는 버튼</td></tr>
+    </tbody>
+  </table></div>
+  <p>사진 전체에 이름 하나만 붙이는 <b>Classification</b>, 모양까지 오려 내는 <b>Instance Segmentation</b>과 헷갈리지 않게 해요. 어떤 유형인지 모르겠으면 위쪽 <b>Roboflow Agent</b> 칸에 물어볼 수 있어요.</p>
+  <p class="tip"><b>Public이면</b> 프로젝트의 사진이 Roboflow Universe에 공개되고, 라이선스(CC BY 4.0)에 따라 다른 사람도 쓸 수 있어요. 그래서 Public 프로젝트에는 수업 영상 말고 내 얼굴, 친구 사진, 이름표가 보이는 사진은 올리지 않아요.</p>
   <p class="tip"><b>오늘은 여기까지</b> 프로젝트는 1차시에 영상과 함께 만들어요. 오늘은 화면만 살펴보고 Cancel을 눌러도 괜찮아요. 선생님이 오늘 만들어 두라고 하면 위 순서대로 만들어요.</p>
   <div class="q">
     <p class="qt" data-n="Q4.">새 프로젝트 화면에서 고를 것을 골라 봅시다.</p>
-    <p>Visibility는 <select id="pj-vis" data-ans="Private" aria-label="Visibility"><option value="">선택</option><option>Private</option><option>Public</option></select>, Project Type은 <select id="pj-type" data-ans="Object Detection" aria-label="Project Type"><option value="">선택</option><option>Object Detection</option><option>Classification</option><option>Instance Segmentation</option></select>, 마지막에 누를 버튼은 <select id="pj-btn" data-ans="Create Private Project" aria-label="누를 버튼"><option value="">선택</option><option>Create Private Project</option><option>Create Public Project</option></select>이다.</p>
-    <div class="check"><button type="button" data-check="pj-vis,pj-type,pj-btn">정답 확인</button><span class="result" id="r-pj-vis"></span></div>
+    <p>Project Name은 <input class="blank" id="pj-name" data-ans="직캠 만들기|직캠만들기" aria-label="Project Name" style="width:7em">, Project Type은 <select id="pj-type" data-ans="Object Detection" aria-label="Project Type"><option value="">선택</option><option>Object Detection</option><option>Classification</option><option>Instance Segmentation</option></select>, Tool은 <select id="pj-tool" data-ans="Traditional" aria-label="Tool"><option value="">선택</option><option>Traditional</option><option>Rapid</option></select>이다.</p>
+    <div class="check"><button type="button" data-check="pj-name,pj-type,pj-tool">정답 확인</button><span class="result" id="r-pj-name"></span></div>
+    <p>Public 프로젝트에 올리면 안 되는 사진을 하나 써 봅시다.</p>
+    <p class="plan"><label>올리면 안 되는 사진<input class="line" id="pj-no" aria-label="Public에 올리면 안 되는 사진"></label></p>
   </div>
 </section>
 
@@ -480,11 +488,11 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
   </div>
   <div class="concept">
     <h3>알아두기 · 공개와 비공개</h3>
-    <p>프로젝트를 <b>Private</b>로 만들면 비공개, <b>Public</b>으로 만들면 Universe에 공개돼요. 우리 수업의 공연 영상과 친구 손 사진은 반드시 <b>Private</b> 프로젝트에 올리고, Universe에 게시하지 않아요.</p>
+    <p>프로젝트를 <b>Private</b>로 만들면 비공개, <b>Public</b>으로 만들면 Universe에 공개돼요. Private를 고를 수 없으면 Public으로 진행하되, 수업 영상 외의 사진(얼굴, 친구 사진, 이름표)은 올리지 않아요.</p>
   </div>
   <div class="q">
     <p class="qt" data-n="Q6.">빈칸을 채워 봅시다.</p>
-    <p>무료 요금제는 크레딧이 매달 <input class="blank" id="cr-n" data-ans="10|10크레딧|열" inputmode="numeric" aria-label="매달 크레딧">씩 채워지고, 결제 카드는 <select id="cr-card" data-ans="필요 없다" aria-label="카드 필요 여부"><option value="">선택</option><option>필요하다</option><option>필요 없다</option></select>. 우리 프로젝트는 Universe에 <select id="cr-pub" data-ans="게시하지 않는다" aria-label="게시 여부"><option value="">선택</option><option>게시한다</option><option>게시하지 않는다</option></select>.</p>
+    <p>무료 요금제는 크레딧이 매달 <input class="blank" id="cr-n" data-ans="10|10크레딧|열" inputmode="numeric" aria-label="매달 크레딧">씩 채워지고, 결제 카드는 <select id="cr-card" data-ans="필요 없다" aria-label="카드 필요 여부"><option value="">선택</option><option>필요하다</option><option>필요 없다</option></select>. 학습할 때는 모델 크기를 무료인 <select id="cr-pub" data-ans="Fast" aria-label="무료 모델 크기"><option value="">선택</option><option>Fast</option><option>Accurate</option></select>로 고른다.</p>
     <div class="check"><button type="button" data-check="cr-n,cr-card,cr-pub">정답 확인</button><span class="result" id="r-cr-n"></span></div>
   </div>
   <div class="q">
@@ -492,7 +500,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
     <div class="tick">
       <label><input type="checkbox" id="pm1"> 결제 정보는 입력하지 않는다.</label>
       <label><input type="checkbox" id="pm2"> 얼굴·이름표 등 개인 정보가 담긴 사진은 올리지 않는다.</label>
-      <label><input type="checkbox" id="pm3"> 프로젝트는 Private로 만들고, 수업 영상과 친구 사진을 Universe나 다른 곳에 공개하지 않는다.</label>
+      <label><input type="checkbox" id="pm3"> 수업 영상 외의 사진(얼굴, 친구 사진, 이름표)은 프로젝트에 올리지 않고, 다른 곳에 공개하지 않는다.</label>
       <label><input type="checkbox" id="pm4"> 비밀번호와 API 키는 누구에게도 알려 주지 않는다.</label>
     </div>
   </div>
@@ -520,7 +528,7 @@ pre.code,pre.yolo{border-radius:2px;background:#1f3347}
 </div>
 <script>
 window.PAGE={key:"od-ws0-v1",title:"Roboflow 시작하기",file:"Roboflow_시작하기",
-  selfItems:["Roboflow에 가입하고 워크스페이스를 만들 수 있다.","Roboflow의 주요 메뉴가 하는 일을 말할 수 있다.","새 프로젝트를 Private · Object Detection으로 만드는 방법을 안다.","크레딧의 뜻과 데이터 약속을 설명할 수 있다."]};
+  selfItems:["Roboflow에 가입하고 워크스페이스를 만들 수 있다.","Roboflow의 주요 메뉴가 하는 일을 말할 수 있다.","교재 설정대로 Object Detection 프로젝트를 만드는 방법을 안다.","크레딧의 뜻과 데이터 약속을 설명할 수 있다."]};
 </script>
 <script>
 (function(){
