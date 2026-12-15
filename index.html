@@ -100,6 +100,12 @@ h1 .en{display:block;font-size:.4em;color:var(--blue-deep);text-shadow:none;lett
 .tips div{background:var(--white);padding:10px 12px;border-left:4px solid var(--blue)}
 .tips b{color:var(--brown)}
 
+.window.game .titlebar{background:var(--pink)}
+.window.game .quest .no{background:var(--pink);font-size:1.6rem}
+.window.game .quest:hover{background:var(--pink-soft)}
+.window.game .intro{margin:0;padding:16px 20px 0;font-size:.85rem}
+.window.game .intro b{color:var(--brown)}
+
 footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relative;z-index:1}
 
 @media (max-width:680px){
@@ -133,6 +139,25 @@ footer{text-align:center;font-size:.75rem;color:var(--blue-deep);position:relati
       <div class="name">밍티<small>Mingti</small></div>
     </div>
   </header>
+
+  <section class="window game" aria-labelledby="game-title">
+    <div class="titlebar"><span id="game-title">1학기 복습 게임 · 밍티의 AI 섬</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <p class="intro"><b>약 1시간</b> 섬 주민 8명의 부탁을 들어주며 1학기 인공지능기초를 복습하고, 부엉 퀴즈 학당·낚시 퀴즈로 별과 도토리를 모아요.</p>
+    <ul class="menu">
+      <li>
+        <a class="quest" href="island.html">
+          <span class="no">🏝</span>
+          <span class="t"><b>밍티의 AI 섬에서 1학기 복습하기</b><span>탐색 · 기계학습 · 데이터 편향 · 분류와 평가 · AI 윤리 · 생성형 AI</span></span>
+          <span class="go">시작</span>
+        </a>
+      </li>
+    </ul>
+    <div class="tips">
+      <div><b>저장</b> <br>진행 상황은 이 브라우저에 자동으로 저장돼요.</div>
+      <div><b>조작</b> <br>방향키·WASD로 이동, 스페이스로 말 걸기</div>
+      <div><b>제출</b> <br>배지 8개를 모으면 밍티가 주는 수료증을 캡처해요.</div>
+    </div>
+  </section>
 
   <section class="window" aria-labelledby="menu-title">
     <div class="titlebar"><span id="menu-title">학습지 고르기</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
